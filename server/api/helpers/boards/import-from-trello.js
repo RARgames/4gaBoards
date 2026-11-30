@@ -128,7 +128,7 @@ module.exports = {
         getUsedTrelloLabels().map(async (trelloLabel, index) => {
           const boardsLabel = await Label.create({
             boardId: inputs.board.id,
-            name: trelloLabel.name || null,
+            name: trelloLabel.name || 'label',
             color: isValidColor(trelloLabel.color) ? trelloLabel.color : '#e04556',
             position: sails.config.custom.positionGap * (index + 1),
             createdById: currentUser.id,
