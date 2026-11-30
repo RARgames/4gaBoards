@@ -10,10 +10,26 @@ const ImportStep = React.memo(({ onSelect, onBack }) => {
   const [t] = useTranslation();
 
   const handleFileSelect = useCallback(
-    (type, file) => {
+    async (type, file) => {
+      let suggestedBoardName;
+
+      if (type === 'trello') {
+        try {
+          const trelloBoard = JSON.parse(await file.text());
+          suggestedBoardName = trelloBoard.name || undefined;
+        } catch {
+          // Keep the upload flow
+        }
+      }
+
+      if (!suggestedBoardName) {
+        suggestedBoardName = file.name.replace(/\.(json|tgz)$/i, '');
+      }
+
       onSelect({
         type,
         file,
+        suggestedBoardName,
       });
 
       onBack();

@@ -104,6 +104,7 @@ const BoardAddStep = React.memo(({ projects, projectId, skipProjectDropdown, isA
     (nextImport) => {
       setData((prevData) => ({
         ...prevData,
+        ...(prevData.name.trim() || !nextImport.suggestedBoardName ? {} : { name: nextImport.suggestedBoardName }),
         import: nextImport,
       }));
     },
