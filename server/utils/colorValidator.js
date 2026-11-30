@@ -7,8 +7,7 @@ const isValidColor = (value) => {
   return validator.isHexColor(value) || validator.isRgbColor(value, { allowSpaces: true });
 };
 
-// Colour names used by 4ga Boards before May 2026 (same table as the
-// 20260512203740 migration) and by Trello exports
+// Color names used by 4ga Boards before May 2026 (same table as the 20260512203740 migration) and by Trello exports
 const LABEL_COLOR_NAMES = {
   'berry-red': '#e04556',
   'pumpkin-orange': '#f0982d',
@@ -47,8 +46,7 @@ const LABEL_COLOR_NAMES = {
   black: '#355263',
 };
 
-// Color for an imported label: kept if valid, mapped if it is a known colour
-// name (Trello's `_dark`/`_light` variants use the base colour), else the default
+// Color for an imported label: kept if valid, mapped if it is a known color name (Trello's `_dark`/`_light` variants use the base color), else the default
 const toLabelColor = (value) => {
   if (isValidColor(value)) {
     return value;
