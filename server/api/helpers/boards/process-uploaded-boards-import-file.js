@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const tar = require('tar');
+const { extract, list } = require('tar');
 
 const createLimitError = (code) => {
   const error = new Error(code);
@@ -21,9 +21,9 @@ const validateArchive = async (filePath, limits) => {
   let entriesCount = 0;
   let totalUncompressedBytes = 0;
 
-  await tar.t({
+  await list({
     file: filePath,
-    onentry: (entry) => {
+    onEntry: (entry) => {
       ensureSafeArchiveEntry(entry);
 
       entriesCount += 1;
@@ -47,7 +47,7 @@ const extractArchiveWithTimeout = async (filePath, destinationPath, maxExtractio
   }, maxExtractionMs);
 
   try {
-    await tar.extract({
+    await extract({
       file: filePath,
       cwd: destinationPath,
       signal: abortController.signal,

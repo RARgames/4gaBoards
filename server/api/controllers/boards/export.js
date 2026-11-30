@@ -1,7 +1,7 @@
 const fastcsv = require('fast-csv');
 const fs = require('fs');
 const path = require('path');
-const tar = require('tar');
+const { create } = require('tar');
 
 const sanitizeItem = require('../../utils/sanitize-item');
 
@@ -207,7 +207,7 @@ module.exports = {
         copyProjectImage(board.thumbnailImage, 'board-thumbnail-images');
       }
 
-      await tar.c(
+      await create(
         {
           gzip: true,
           file: tarPath,
