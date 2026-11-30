@@ -189,6 +189,7 @@ const mapDispatchToProps = (dispatch) =>
       onUserFromTaskRemove: entryActions.removeUserFromTask,
       onAttachmentCreate: entryActions.createAttachmentInCurrentCard,
       onAttachmentUpdate: entryActions.updateAttachment,
+      onAttachmentThumbnailRegenerate: entryActions.regenerateAttachmentThumbnail,
       onAttachmentDelete: entryActions.deleteAttachment,
       onActivitiesFetch: entryActions.fetchActivitiesInCurrentCard,
       onAttachmentActivitiesFetch: (attachmentId) => entryActions.fetchAttachmentActivities(attachmentId),

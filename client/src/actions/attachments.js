@@ -60,6 +60,28 @@ const handleAttachmentUpdate = (attachment) => ({
   },
 });
 
+const regenerateAttachmentThumbnail = (id) => ({
+  type: ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE,
+  payload: {
+    id,
+  },
+});
+
+regenerateAttachmentThumbnail.success = (attachment) => ({
+  type: ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE__SUCCESS,
+  payload: {
+    attachment,
+  },
+});
+
+regenerateAttachmentThumbnail.failure = (id, error) => ({
+  type: ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE__FAILURE,
+  payload: {
+    id,
+    error,
+  },
+});
+
 const deleteAttachment = (id) => ({
   type: ActionTypes.ATTACHMENT_DELETE,
   payload: {
@@ -94,6 +116,7 @@ export default {
   handleAttachmentCreate,
   updateAttachment,
   handleAttachmentUpdate,
+  regenerateAttachmentThumbnail,
   deleteAttachment,
   handleAttachmentDelete,
 };

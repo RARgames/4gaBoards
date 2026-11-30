@@ -60,6 +60,20 @@ export function* handleAttachmentUpdate(attachment) {
   yield put(actions.handleAttachmentUpdate(attachment));
 }
 
+export function* regenerateAttachmentThumbnail(id) {
+  yield put(actions.regenerateAttachmentThumbnail(id));
+
+  let attachment;
+  try {
+    ({ item: attachment } = yield call(request, api.regenerateAttachmentThumbnail, id));
+  } catch (error) {
+    yield put(actions.regenerateAttachmentThumbnail.failure(id, error));
+    return;
+  }
+
+  yield put(actions.regenerateAttachmentThumbnail.success(attachment));
+}
+
 export function* deleteAttachment(id) {
   yield put(actions.deleteAttachment(id));
 
@@ -84,6 +98,7 @@ export default {
   handleAttachmentCreate,
   updateAttachment,
   handleAttachmentUpdate,
+  regenerateAttachmentThumbnail,
   deleteAttachment,
   handleAttachmentDelete,
 };

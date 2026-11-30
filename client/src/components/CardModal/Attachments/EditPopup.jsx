@@ -8,7 +8,7 @@ import { Button, ButtonVariant, Form, Input, InputVariant, Popup, withPopup } fr
 
 import * as gs from '../../../global.module.scss';
 
-const EditStep = React.memo(({ defaultData, onUpdate, onClose }) => {
+export const EditStep = React.memo(({ defaultData, onUpdate, onBack, onClose }) => {
   const [t] = useTranslation();
   const [isError, setIsError] = useState(false);
 
@@ -48,7 +48,7 @@ const EditStep = React.memo(({ defaultData, onUpdate, onClose }) => {
 
   return (
     <>
-      <Popup.Header>{t('common.editAttachmentName')}</Popup.Header>
+      <Popup.Header onBack={onBack}>{t('common.editAttachmentName')}</Popup.Header>
       <Popup.Content>
         <Form>
           <Input
@@ -73,7 +73,12 @@ const EditStep = React.memo(({ defaultData, onUpdate, onClose }) => {
 EditStep.propTypes = {
   defaultData: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   onUpdate: PropTypes.func.isRequired,
+  onBack: PropTypes.func,
   onClose: PropTypes.func.isRequired,
+};
+
+EditStep.defaultProps = {
+  onBack: undefined,
 };
 
 export default withPopup(EditStep);

@@ -506,6 +506,7 @@ export default {
       reason: 'Powód: {{reason}}',
       refactor: 'Refaktoryzacja',
       regenerateSecret: 'Regeneruj sekret',
+      regenerateThumbnail: 'Wygeneruj miniaturę',
       remove: 'Usuń',
       removeBackground: 'Usuń tło',
       removeCover_title: 'Usuń wyróżnienie',

@@ -129,6 +129,7 @@ module.exports.custom = {
     cacheItems: Math.max(parseInt(process.env.SHARP_CACHE_ITEMS, 10) || 100, 0),
     cacheFiles: Math.max(parseInt(process.env.SHARP_CACHE_FILES, 10) || 20, 0),
   },
+  thumbnailGenerationTimeoutMs: Math.max(parseInt(process.env.THUMBNAIL_GENERATION_TIMEOUT_MS, 10) || 15_000, 1000),
 
   positionGap: 65535,
   requiredPasswordStrength: 2,

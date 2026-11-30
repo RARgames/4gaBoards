@@ -506,6 +506,7 @@ export default {
       reason: 'Důvod: {{reason}}',
       refactor: 'Refaktoring',
       regenerateSecret: 'Obnovit tajný klíč',
+      regenerateThumbnail: 'Znovu vygenerovat náhled',
       remove: 'Odebrat',
       removeBackground: 'Odebrat pozadí',
       removeCover_title: 'Odebrat titulní obrázek',

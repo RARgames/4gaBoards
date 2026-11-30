@@ -9,6 +9,7 @@ export default function* attachmentsWatchers() {
     takeEvery(EntryActionTypes.ATTACHMENT_CREATE_HANDLE, ({ payload: { attachment, requestId } }) => services.handleAttachmentCreate(attachment, requestId)),
     takeEvery(EntryActionTypes.ATTACHMENT_UPDATE, ({ payload: { id, data } }) => services.updateAttachment(id, data)),
     takeEvery(EntryActionTypes.ATTACHMENT_UPDATE_HANDLE, ({ payload: { attachment } }) => services.handleAttachmentUpdate(attachment)),
+    takeEvery(EntryActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE, ({ payload: { id } }) => services.regenerateAttachmentThumbnail(id)),
     takeEvery(EntryActionTypes.ATTACHMENT_DELETE, ({ payload: { id } }) => services.deleteAttachment(id)),
     takeEvery(EntryActionTypes.ATTACHMENT_DELETE_HANDLE, ({ payload: { attachment } }) => services.handleAttachmentDelete(attachment)),
   ]);

@@ -105,6 +105,7 @@ module.exports.routes = {
 
   'POST /api/cards/:cardId/attachments': 'attachments/create',
   'PATCH /api/attachments/:id': 'attachments/update',
+  'POST /api/attachments/:id/thumbnail': 'attachments/regenerate-thumbnail',
   'DELETE /api/attachments/:id': 'attachments/delete',
 
   'GET /api/attachments/:attachmentId/actions': 'actions/index-attachment-actions',

@@ -491,6 +491,7 @@ export default {
       reason: 'Orsak: {{reason}}',
       refactor: 'Refaktorering',
       regenerateSecret: 'Generera om hemlighet',
+      regenerateThumbnail: 'Återskapa miniatyr',
       remove: 'Ta bort',
       removeBackground: 'Ta bort bakgrund',
       removeCover_title: 'Ta bort omslag',

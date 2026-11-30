@@ -476,6 +476,7 @@ export default {
       reason: '理由: {{reason}}',
       refactor: 'リファクタリング',
       regenerateSecret: 'シークレットを再生成',
+      regenerateThumbnail: 'サムネイルを再生成',
       remove: '削除',
       removeBackground: '背景を削除',
       removeCover_title: 'カバーを削除',

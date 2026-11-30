@@ -30,6 +30,13 @@ const handleAttachmentUpdate = (attachment) => ({
   },
 });
 
+const regenerateAttachmentThumbnail = (id) => ({
+  type: EntryActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE,
+  payload: {
+    id,
+  },
+});
+
 const deleteAttachment = (id) => ({
   type: EntryActionTypes.ATTACHMENT_DELETE,
   payload: {
@@ -49,6 +56,7 @@ export default {
   handleAttachmentCreate,
   updateAttachment,
   handleAttachmentUpdate,
+  regenerateAttachmentThumbnail,
   deleteAttachment,
   handleAttachmentDelete,
 };

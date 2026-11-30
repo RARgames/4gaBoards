@@ -476,6 +476,7 @@ export default {
       reason: '原因: {{reason}}',
       refactor: '重构',
       regenerateSecret: '重新生成密钥',
+      regenerateThumbnail: '重新生成缩略图',
       remove: '删除',
       removeBackground: '删除背景',
       removeCover_title: '移除封面',

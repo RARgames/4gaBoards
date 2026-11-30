@@ -24,6 +24,9 @@ export default class extends BaseModel {
     isAllActivitiesFetched: attr({
       getDefault: () => false,
     }),
+    isThumbnailRegenerating: attr({
+      getDefault: () => false,
+    }),
     lastActivityId: attr(),
     createdAt: attr(),
     createdById: fk({
@@ -98,6 +101,25 @@ export default class extends BaseModel {
         break;
       case ActionTypes.ATTACHMENT_UPDATE:
         Attachment.withId(payload.id).update(payload.data);
+
+        break;
+      case ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE:
+        Attachment.withId(payload.id).update({
+          isThumbnailRegenerating: true,
+        });
+
+        break;
+      case ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE__SUCCESS:
+        Attachment.upsert(payload.attachment);
+        Attachment.withId(payload.attachment.id).update({
+          isThumbnailRegenerating: false,
+        });
+
+        break;
+      case ActionTypes.ATTACHMENT_THUMBNAIL_REGENERATE__FAILURE:
+        Attachment.withId(payload.id).update({
+          isThumbnailRegenerating: false,
+        });
 
         break;
       case ActionTypes.ATTACHMENT_DELETE:

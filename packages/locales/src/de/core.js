@@ -491,6 +491,7 @@ export default {
       reason: 'Grund: {{reason}}',
       refactor: 'Refactoring',
       regenerateSecret: 'Geheimnis neu generieren',
+      regenerateThumbnail: 'Vorschaubild neu generieren',
       remove: 'Entfernen',
       removeBackground: 'Hintergrund entfernen',
       removeCover_title: 'Titelbild entfernen',

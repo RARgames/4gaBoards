@@ -118,6 +118,7 @@ const CardModal = React.memo(
     onUserFromTaskRemove,
     onAttachmentCreate,
     onAttachmentUpdate,
+    onAttachmentThumbnailRegenerate,
     onAttachmentDelete,
     onActivitiesFetch,
     onAttachmentActivitiesFetch,
@@ -851,7 +852,9 @@ const CardModal = React.memo(
                 items={attachments}
                 canEdit={canEdit}
                 boardMemberships={boardMemberships}
+                rightClickContextMenu={rightClickContextMenu}
                 onUpdate={onAttachmentUpdate}
+                onThumbnailRegenerate={onAttachmentThumbnailRegenerate}
                 onDelete={onAttachmentDelete}
                 onCoverUpdate={handleCoverUpdate}
                 onGalleryOpen={handleGalleryOpen}
@@ -1024,6 +1027,7 @@ CardModal.propTypes = {
   onUserFromTaskRemove: PropTypes.func.isRequired,
   onAttachmentCreate: PropTypes.func.isRequired,
   onAttachmentUpdate: PropTypes.func.isRequired,
+  onAttachmentThumbnailRegenerate: PropTypes.func.isRequired,
   onAttachmentDelete: PropTypes.func.isRequired,
   onActivitiesFetch: PropTypes.func.isRequired,
   onAttachmentActivitiesFetch: PropTypes.func.isRequired,

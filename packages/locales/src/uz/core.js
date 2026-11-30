@@ -491,6 +491,7 @@ export default {
       reason: 'Sabab: {{reason}}',
       refactor: 'Refaktor',
       regenerateSecret: 'Sirni qayta yaratish',
+      regenerateThumbnail: 'Miniatyurani qayta yaratish',
       remove: 'Olib tashlash',
       removeBackground: 'Fonni olib tashlash',
       removeCover_title: 'Qopqoqni olib tashlash',

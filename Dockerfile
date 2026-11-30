@@ -36,7 +36,7 @@ RUN DISABLE_ESLINT_PLUGIN=true pnpm client:build
 FROM node:26-alpine
 
 RUN apk -U upgrade
-RUN apk add --no-cache bash shadow su-exec
+RUN apk add --no-cache bash ffmpeg poppler-utils shadow su-exec
 
 USER node
 WORKDIR /app

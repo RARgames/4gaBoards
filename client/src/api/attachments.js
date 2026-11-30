@@ -16,6 +16,12 @@ const updateAttachment = (id, data, headers) =>
     item: transformAttachment(body.item),
   }));
 
+const regenerateAttachmentThumbnail = (id, headers) =>
+  socket.post(`/attachments/${id}/thumbnail`, undefined, headers).then((body) => ({
+    ...body,
+    item: transformAttachment(body.item),
+  }));
+
 const deleteAttachment = (id, headers) =>
   socket.delete(`/attachments/${id}`, undefined, headers).then((body) => ({
     ...body,
@@ -38,6 +44,7 @@ const makeHandleAttachmentDelete = makeHandleAttachmentCreate;
 export default {
   createAttachment,
   updateAttachment,
+  regenerateAttachmentThumbnail,
   deleteAttachment,
   makeHandleAttachmentCreate,
   makeHandleAttachmentUpdate,

@@ -282,7 +282,7 @@ const Card = React.memo(
           return;
         }
 
-        e.preventDefault();
+        e.preventDefault(); // Prevent browser context menu from opening
         if (shouldOpenNameEdit) {
           handleNameEdit();
         }

@@ -476,6 +476,7 @@ export default {
       reason: '사유: {{reason}}',
       refactor: '리팩터링',
       regenerateSecret: '시크릿 재생성',
+      regenerateThumbnail: '미리보기 이미지 다시 생성',
       remove: '제거',
       removeBackground: '배경 제거',
       removeCover_title: '커버 제거',

@@ -506,6 +506,7 @@ export default {
       reason: 'Dôvod: {{reason}}',
       refactor: 'Refaktoring',
       regenerateSecret: 'Znovu vygenerovať tajomstvo',
+      regenerateThumbnail: 'Znova vygenerovať miniatúru',
       remove: 'Odstrániť',
       removeBackground: 'Odstrániť pozadie',
       removeCover_title: 'Odstrániť titulný',

@@ -3309,6 +3309,40 @@ paths:
         - bearerAuth: []
         - clientId: []
           clientSecret: []
+  /api/attachments/{id}/thumbnail:
+    post:
+      tags:
+        - attachments
+      summary: 'attachments: regenerate thumbnail'
+      operationId: attachmentsRegenerateThumbnail
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9]+$
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
   /api/attachments/{id}:
     patch:
       tags:

@@ -92,6 +92,7 @@ const Permissions = {
 
   ATTACHMENT_CREATE: 'attachments.create',
   ATTACHMENT_UPDATE: 'attachments.update',
+  ATTACHMENT_REGENERATE_THUMBNAIL: 'attachments.regenerate-thumbnail',
   ATTACHMENT_DELETE: 'attachments.delete',
 
   ACTION_ATTACHMENT_LIST: 'actions.index-attachment-actions',

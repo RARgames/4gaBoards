@@ -1,8 +1,6 @@
 const { default: filenamify } = require('filenamify');
 const fs = require('fs');
 const path = require('path');
-const rimraf = require('rimraf');
-const sharp = require('sharp');
 const { v4: uuid } = require('uuid');
 
 const moveFile = async (...args) => {
@@ -35,57 +33,13 @@ module.exports = {
       await moveFile(inputs.file.fd, filePath);
     }
 
-    const image = sharp(filePath, {
-      animated: true,
-      limitInputPixels: sails.config.custom.sharpLimits.maxInputPixels,
-    });
+    const image = await sails.helpers.attachments.generateThumbnail.with({ filePath });
 
-    let metadata;
-    try {
-      metadata = await image.metadata();
-    } catch {} // eslint-disable-line no-empty
-    const fileData = {
+    return {
       dirname,
       filename,
-      image: null,
+      image,
       name: inputs.file.filename,
     };
-
-    if (metadata && !['svg', 'pdf'].includes(metadata.format)) {
-      const thumbnailsPath = path.join(rootPath, 'thumbnails');
-      fs.mkdirSync(thumbnailsPath);
-
-      const { width, pageHeight: height = metadata.height } = metadata;
-      const isPortrait = height > width;
-      const thumbnailsExtension = metadata.format === 'jpeg' ? 'jpg' : metadata.format;
-
-      try {
-        await image
-          .resize(
-            256,
-            isPortrait ? 320 : undefined,
-            width < 256 || (isPortrait && height < 320)
-              ? {
-                  kernel: sharp.kernel.nearest,
-                }
-              : undefined,
-          )
-          .toFile(path.join(thumbnailsPath, `cover-256.${thumbnailsExtension}`));
-
-        fileData.image = {
-          width,
-          height,
-          thumbnailsExtension,
-        };
-      } catch {
-        try {
-          rimraf.sync(thumbnailsPath);
-        } catch (error2) {
-          sails.log.warn(error2.stack);
-        }
-      }
-    }
-
-    return fileData;
   },
 };

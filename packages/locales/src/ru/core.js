@@ -521,6 +521,7 @@ export default {
       reason: 'Причина: {{reason}}',
       refactor: 'Рефакторинг',
       regenerateSecret: 'Перегенерировать секрет',
+      regenerateThumbnail: 'Перегенерировать миниатюру',
       remove: 'Удалить',
       removeBackground: 'Удалить фон',
       removeCover_title: 'Убрать обложку',

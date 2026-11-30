@@ -20,13 +20,17 @@ module.exports = {
       type: 'boolean',
       defaultsTo: false,
     },
+    skipActions: {
+      type: 'boolean',
+      defaultsTo: false,
+    },
     request: {
       type: 'ref',
     },
   },
 
   async fn(inputs) {
-    const { values, currentUser, skipMetaUpdate } = inputs;
+    const { values, currentUser, skipMetaUpdate, skipActions } = inputs;
 
     const attachment = await Attachment.updateOne(inputs.record.id).set({ updatedById: currentUser.id, ...values });
 
@@ -40,23 +44,25 @@ module.exports = {
         inputs.request,
       );
 
-      const card = await Card.findOne(attachment.cardId);
-      if (card) {
-        await sails.helpers.actions.createOne.with({
-          values: {
-            attachment,
-            card,
-            scope: Action.Scopes.ATTACHMENT,
-            type: Action.Types.CARD_ATTACHMENT_UPDATE,
-            data: {
-              attachmentId: attachment.id,
-              attachmentPrevName: inputs.record.name,
-              attachmentName: attachment.name,
+      if (!skipActions) {
+        const card = await Card.findOne(attachment.cardId);
+        if (card) {
+          await sails.helpers.actions.createOne.with({
+            values: {
+              attachment,
+              card,
+              scope: Action.Scopes.ATTACHMENT,
+              type: Action.Types.CARD_ATTACHMENT_UPDATE,
+              data: {
+                attachmentId: attachment.id,
+                attachmentPrevName: inputs.record.name,
+                attachmentName: attachment.name,
+              },
             },
-          },
-          currentUser,
-          request: inputs.request,
-        });
+            currentUser,
+            request: inputs.request,
+          });
+        }
       }
 
       await sails.helpers.cards.updateMeta.with({ id: attachment.cardId, currentUser, skipMetaUpdate });

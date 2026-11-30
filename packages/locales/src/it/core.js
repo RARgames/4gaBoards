@@ -491,6 +491,7 @@ export default {
       reason: 'Motivo: {{reason}}',
       refactor: 'Refactoring',
       regenerateSecret: 'Rigenera Segreto',
+      regenerateThumbnail: 'Rigenera miniatura',
       remove: 'Rimuovi',
       removeBackground: 'Rimuovi sfondo',
       removeCover_title: 'Rimuovi copertina',

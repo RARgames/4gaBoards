@@ -1,12 +1,10 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import PropTypes from 'prop-types';
 
-import ActivityPopup from '../../ActivityPopup';
-import DeletePopup from '../../DeletePopup';
 import { Button, ButtonVariant, Icon, IconType, IconSize, Loader, LoaderSize } from '../../Utils';
-import EditPopup from './EditPopup';
+import AttachmentActionsPopup from './AttachmentActionsPopup';
 
 import * as s from './Attachment.module.scss';
 
@@ -22,22 +20,26 @@ const Attachment = React.forwardRef(
       activities,
       isActivitiesFetching,
       isAllActivitiesFetched,
+      isThumbnailRegenerating,
       lastActivityId,
       createdAt,
       createdBy,
       updatedAt,
       updatedBy,
       boardMemberships,
+      rightClickContextMenu,
       onCoverSelect,
       onCoverDeselect,
       onClick,
       onUpdate,
+      onThumbnailRegenerate,
       onDelete,
       onActivitiesFetch,
     },
     ref,
   ) => {
     const [t] = useTranslation();
+    const attachmentActionsPopupRef = useRef(null);
 
     const handleClick = useCallback(() => {
       if (onClick) {
@@ -55,6 +57,18 @@ const Attachment = React.forwardRef(
       }
     }, [isCover, onCoverSelect, onCoverDeselect]);
 
+    const handleContextMenu = useCallback(
+      (e) => {
+        if (!rightClickContextMenu || !isPersisted) {
+          return;
+        }
+
+        e.preventDefault(); // Prevent browser context menu from opening
+        attachmentActionsPopupRef.current?.openAt(e.clientX, e.clientY);
+      },
+      [isPersisted, rightClickContextMenu],
+    );
+
     if (!isPersisted) {
       return (
         <div className={clsx(s.wrapper, s.wrapperSubmitting)}>
@@ -67,7 +81,7 @@ const Attachment = React.forwardRef(
     const extension = filename.slice((Math.max(0, filename.lastIndexOf('.')) || Infinity) + 1);
 
     return (
-      <div ref={ref} className={s.wrapper}>
+      <div ref={ref} className={s.wrapper} onContextMenu={handleContextMenu}>
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div className={s.thumbnail} style={{ background: coverUrl && `url("${coverUrl}") center / cover` }} onClick={handleClick}>
           {coverUrl ? (
@@ -96,48 +110,32 @@ const Attachment = React.forwardRef(
           )}
         </div>
         <div className={s.buttons}>
-          <ActivityPopup
-            title={t('common.activityFor', { name })}
+          <AttachmentActionsPopup
+            ref={attachmentActionsPopupRef}
+            name={name}
+            canEdit={canEdit}
+            isThumbnailRegenerating={isThumbnailRegenerating}
+            activities={activities}
+            isActivitiesFetching={isActivitiesFetching}
+            isAllActivitiesFetched={isAllActivitiesFetched}
+            lastActivityId={lastActivityId}
             createdAt={createdAt}
             createdBy={createdBy}
             updatedAt={updatedAt}
             updatedBy={updatedBy}
-            memberships={boardMemberships}
-            isNotMemberTitle={t('common.noLongerBoardMember')}
-            activities={activities}
-            isFetching={isActivitiesFetching}
-            isAllFetched={isAllActivitiesFetched}
-            lastActivityId={lastActivityId}
-            hideCardDetails
-            onFetch={onActivitiesFetch}
-            position="left-start"
+            boardMemberships={boardMemberships}
+            onUpdate={onUpdate}
+            onThumbnailRegenerate={onThumbnailRegenerate}
+            onDelete={onDelete}
+            onActivitiesFetch={onActivitiesFetch}
+            hideCloseButton
+            position="bottom-start"
             offset={0}
           >
-            <Button variant={ButtonVariant.Icon} title={t('common.checkActivity')} disabled={!isPersisted} className={s.target}>
-              <Icon type={IconType.Activity} size={IconSize.Size10} />
+            <Button variant={ButtonVariant.Icon} title={t('common.editAttachment')} className={s.target}>
+              <Icon type={IconType.EllipsisVertical} size={IconSize.Size10} />
             </Button>
-          </ActivityPopup>
-          {canEdit && (
-            <EditPopup defaultData={{ name }} onUpdate={onUpdate} position="left-start" offset={0}>
-              <Button variant={ButtonVariant.Icon} title={t('common.editAttachmentName')} className={s.target}>
-                <Icon type={IconType.Pencil} size={IconSize.Size10} />
-              </Button>
-            </EditPopup>
-          )}
-          {canEdit && (
-            <DeletePopup
-              title={t('common.deleteAttachment', { context: 'title' })}
-              content={t('common.areYouSureYouWantToDeleteThisAttachment')}
-              buttonContent={t('common.deleteAttachment')}
-              onConfirm={onDelete}
-              position="left-start"
-              offset={0}
-            >
-              <Button variant={ButtonVariant.Icon} title={t('common.deleteAttachment', { context: 'title' })} disabled={!isPersisted} className={s.target}>
-                <Icon type={IconType.Trash} size={IconSize.Size10} />
-              </Button>
-            </DeletePopup>
-          )}
+          </AttachmentActionsPopup>
         </div>
       </div>
     );
@@ -154,16 +152,19 @@ Attachment.propTypes = {
   activities: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   isActivitiesFetching: PropTypes.bool.isRequired,
   isAllActivitiesFetched: PropTypes.bool.isRequired,
+  isThumbnailRegenerating: PropTypes.bool.isRequired,
   lastActivityId: PropTypes.string,
   createdAt: PropTypes.instanceOf(Date),
   createdBy: PropTypes.object, // eslint-disable-line react/forbid-prop-types
   updatedAt: PropTypes.instanceOf(Date),
   updatedBy: PropTypes.object, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  rightClickContextMenu: PropTypes.bool.isRequired,
   onClick: PropTypes.func,
   onCoverSelect: PropTypes.func.isRequired,
   onCoverDeselect: PropTypes.func.isRequired,
   onUpdate: PropTypes.func.isRequired,
+  onThumbnailRegenerate: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   onActivitiesFetch: PropTypes.func.isRequired,
 };

@@ -15,7 +15,7 @@ const INITIALLY_VISIBLE = 4;
 // Formats the server streams with a video content type (see attachments/download)
 const VIDEO_EXTENSIONS_REGEX = /\.(mp4|m4v|webm|mkv|mov)$/i;
 
-const Attachments = React.memo(({ items, canEdit, boardMemberships, onUpdate, onDelete, onCoverUpdate, onGalleryOpen, onGalleryClose, onActivitiesFetch }) => {
+const Attachments = React.memo(({ items, canEdit, boardMemberships, rightClickContextMenu, onUpdate, onThumbnailRegenerate, onDelete, onCoverUpdate, onGalleryOpen, onGalleryClose, onActivitiesFetch }) => {
   const [t] = useTranslation();
   const [isAllVisible, toggleAllVisible] = useToggle();
 
@@ -76,7 +76,7 @@ const Attachments = React.memo(({ items, canEdit, boardMemberships, onUpdate, on
     const isVideo = item.url && VIDEO_EXTENSIONS_REGEX.test(item.url);
 
     let props;
-    if (item.image) {
+    if (item.image && !isPdf && !isVideo) {
       props = item.image;
     } else if (isPdf) {
       props = {
@@ -115,16 +115,19 @@ const Attachments = React.memo(({ items, canEdit, boardMemberships, onUpdate, on
               activities={item.activities}
               isActivitiesFetching={item.isActivitiesFetching}
               isAllActivitiesFetched={item.isAllActivitiesFetched}
+              isThumbnailRegenerating={item.isThumbnailRegenerating}
               lastActivityId={item.lastActivityId}
               createdAt={item.createdAt}
               createdBy={item.createdBy}
               updatedAt={item.updatedAt}
               updatedBy={item.updatedBy}
               boardMemberships={boardMemberships}
+              rightClickContextMenu={rightClickContextMenu}
               onClick={item.image || isPdf || isVideo ? open : undefined}
               onCoverSelect={() => handleCoverSelect(item.id)}
               onCoverDeselect={handleCoverDeselect}
               onUpdate={(data) => handleUpdate(item.id, data)}
+              onThumbnailRegenerate={() => onThumbnailRegenerate(item.id)}
               onDelete={() => handleDelete(item.id)}
               onActivitiesFetch={() => onActivitiesFetch(item.id)}
             />
@@ -170,7 +173,9 @@ Attachments.propTypes = {
   items: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   canEdit: PropTypes.bool.isRequired,
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  rightClickContextMenu: PropTypes.bool.isRequired,
   onUpdate: PropTypes.func.isRequired,
+  onThumbnailRegenerate: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   onCoverUpdate: PropTypes.func.isRequired,
   onGalleryOpen: PropTypes.func.isRequired,

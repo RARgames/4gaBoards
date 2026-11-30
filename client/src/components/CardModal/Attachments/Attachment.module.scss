@@ -45,10 +45,13 @@
 
   .name {
     color: var(--text1);
+    display: block;
     font-size: 14px;
     font-weight: 700;
     line-height: 20px;
-    overflow-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .optionButton {

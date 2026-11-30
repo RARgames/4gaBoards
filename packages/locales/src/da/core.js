@@ -491,6 +491,7 @@ export default {
       reason: 'Årsag: {{reason}}',
       refactor: 'Refaktorering',
       regenerateSecret: 'Genskab hemmelighed',
+      regenerateThumbnail: 'Gendan miniaturebillede',
       remove: 'Fjern',
       removeBackground: 'Fjern baggrund',
       removeCover_title: 'Fjern forside',
