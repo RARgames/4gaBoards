@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Numero allegati',
       attachments: 'Allegati',
       authentication: 'Autenticazione',
+      autoCapitalizeCardTitle: 'Inserisci automaticamente la maiuscola nei titoli delle nuove schede',
       avatar: 'Avatar',
       avatarText: 'Foto profilo',
       back: 'Indietro',

@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Liczba załączników',
       attachments: 'Załączniki',
       authentication: 'Uwierzytelnianie',
+      autoCapitalizeCardTitle: 'Automatycznie rozpoczynaj tytuły nowych kart wielką literą',
       avatar: 'Awatar',
       avatarText: 'Zdjęcie profilowe',
       back: 'Powrót',

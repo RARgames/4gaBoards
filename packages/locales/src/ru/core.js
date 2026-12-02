@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Вложений',
       attachments: 'Вложения',
       authentication: 'Аутентификация',
+      autoCapitalizeCardTitle: 'Автоматически писать названия новых карточек с заглавной буквы',
       avatar: 'Аватар',
       avatarText: 'Фото профиля',
       back: 'Назад',

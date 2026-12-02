@@ -69,6 +69,7 @@ export default {
       attachmentCount: '첨부파일 수',
       attachments: '첨부파일',
       authentication: '인증',
+      autoCapitalizeCardTitle: '새 카드 제목의 첫 글자를 자동으로 대문자로 표시',
       avatar: '아바타',
       avatarText: '프로필 사진',
       back: '뒤로',

@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Antal bilagor',
       attachments: 'Bilagor',
       authentication: 'Autentisering',
+      autoCapitalizeCardTitle: 'Skriv automatiskt nya kortrubriker med stor begynnelsebokstav',
       avatar: 'Profilbild',
       avatarText: 'Profilbild',
       back: 'Tillbaka',

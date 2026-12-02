@@ -69,6 +69,7 @@ export default {
       attachmentCount: '添付ファイル数',
       attachments: '添付ファイル',
       authentication: '認証',
+      autoCapitalizeCardTitle: '新しいカードのタイトルの先頭を自動的に大文字にする',
       avatar: 'アバター',
       avatarText: 'プロフィール画像',
       back: '戻る',
