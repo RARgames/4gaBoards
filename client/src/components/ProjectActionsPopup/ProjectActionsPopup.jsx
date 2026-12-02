@@ -8,9 +8,7 @@ import { useSteps } from '../../hooks';
 import { ActivityStep } from '../ActivityPopup';
 import { BoardAddStep } from '../BoardAddPopup';
 import RenameStep from '../RenameStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, withPopup } from '../Utils';
-
-import * as s from './ProjectActionsPopup.module.scss';
+import { Button, ButtonVariant, IconType, withPopup } from '../Utils';
 
 const StepTypes = {
   RENAME: 'RENAME',
@@ -100,30 +98,14 @@ const ProjectActionsStep = React.memo(
 
     return (
       <>
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.renameProject', { context: 'title' })} onClick={() => openStep(StepTypes.RENAME)}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.renameProject', { context: 'title' })}
-          </Button>
-        )}
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.renameProject', { context: 'title' })} icon={IconType.Pencil} onClick={() => openStep(StepTypes.RENAME)} />}
         {isProjectManager && (
           <Link to={Paths.SETTINGS_PROJECT.replace(':id', projectId)}>
-            <Button variant={ButtonVariant.PopupContext} title={t('common.projectSettings', { context: 'title' })} onClick={onClose}>
-              <Icon type={IconType.ProjectSettings} size={IconSize.Size13} className={s.icon} />
-              {t('common.projectSettings', { context: 'title' })}
-            </Button>
+            <Button variant={ButtonVariant.PopupContext} content={t('common.projectSettings', { context: 'title' })} icon={IconType.ProjectSettings} onClick={onClose} />
           </Link>
         )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={() => openStep(StepTypes.ACTIVITY)}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.addBoard', { context: 'title' })} onClick={() => openStep(StepTypes.ADD)}>
-            <Icon type={IconType.Plus} size={IconSize.Size13} className={s.icon} />
-            {t('common.addBoard', { context: 'title' })}
-          </Button>
-        )}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={() => openStep(StepTypes.ACTIVITY)} />
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.addBoard', { context: 'title' })} icon={IconType.Plus} onClick={() => openStep(StepTypes.ADD)} />}
       </>
     );
   },

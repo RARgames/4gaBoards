@@ -5,10 +5,8 @@ import PropTypes from 'prop-types';
 import { useSteps } from '../../../hooks';
 import { ActivityStep } from '../../ActivityPopup';
 import DeleteStep from '../../DeleteStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../../Utils';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../../Utils';
 import { EditStep } from './EditPopup';
-
-import * as s from './AttachmentActionsPopup.module.scss';
 
 const StepTypes = {
   DELETE: 'DELETE',
@@ -102,29 +100,11 @@ const AttachmentActionsStep = React.memo(
 
     return (
       <>
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editAttachmentName', { context: 'title' })} onClick={handleEditClick}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.editAttachmentName', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.regenerateThumbnail')} disabled={isThumbnailRegenerating} onClick={handleThumbnailRegenerateClick}>
-            <Icon type={IconType.Reset} size={IconSize.Size13} className={s.icon} />
-            {t('common.regenerateThumbnail')}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={handleActivityClick}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editAttachmentName', { context: 'title' })} icon={IconType.Pencil} onClick={handleEditClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.regenerateThumbnail')} icon={IconType.Reset} disabled={isThumbnailRegenerating} onClick={handleThumbnailRegenerateClick} />}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={handleActivityClick} />
         {canEdit && <Popup.Separator />}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteAttachment', { context: 'title' })} onClick={handleDeleteClick}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteAttachment', { context: 'title' })}
-          </Button>
-        )}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteAttachment', { context: 'title' })} icon={IconType.Trash} onClick={handleDeleteClick} />}
       </>
     );
   },

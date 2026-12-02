@@ -7,9 +7,7 @@ import { ActivityStep } from '../ActivityPopup';
 import DeleteStep from '../DeleteStep';
 import DueDateEditStep from '../DueDateEditStep';
 import MembershipsStep from '../MembershipsStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../Utils';
-
-import * as s from './TaskActionsPopup.module.scss';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../Utils';
 
 const StepTypes = {
   DELETE: 'DELETE',
@@ -132,41 +130,17 @@ const TaskActionsStep = React.memo(
 
     return (
       <>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editDescription', { context: 'title' })} icon={IconType.Pencil} onClick={handleEditNameClick} />}
         {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editDescription', { context: 'title' })} onClick={handleEditNameClick}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.editDescription', { context: 'title' })}
-          </Button>
+          <Button variant={ButtonVariant.PopupContext} content={t(dueDate ? 'common.editDueDate' : 'common.addDueDate', { context: 'title' })} icon={IconType.Calendar} onClick={handleDueDateEditClick} />
         )}
         {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t(dueDate ? 'common.editDueDate' : 'common.addDueDate', { context: 'title' })} onClick={handleDueDateEditClick}>
-            <Icon type={IconType.Calendar} size={IconSize.Size13} className={s.icon} />
-            {t(dueDate ? 'common.editDueDate' : 'common.addDueDate', { context: 'title' })}
-          </Button>
+          <Button variant={ButtonVariant.PopupContext} content={t(users.length > 0 ? 'common.editMembers' : 'common.addMembers', { context: 'title' })} icon={IconType.Users} onClick={handleMembersEditClick} />
         )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t(users.length > 0 ? 'common.editMembers' : 'common.addMembers', { context: 'title' })} onClick={handleMembersEditClick}>
-            <Icon type={IconType.Users} size={IconSize.Size13} className={s.icon} />
-            {t(users.length > 0 ? 'common.editMembers' : 'common.addMembers', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.duplicateTask', { context: 'title' })} onClick={handleDuplicateClick}>
-            <Icon type={IconType.Duplicate} size={IconSize.Size13} className={s.icon} />
-            {t('common.duplicateTask', { context: 'title' })}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={handleActivityClick}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.duplicateTask', { context: 'title' })} icon={IconType.Duplicate} onClick={handleDuplicateClick} />}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={handleActivityClick} />
         {canEdit && <Popup.Separator />}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteTask', { context: 'title' })} onClick={handleDeleteClick}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteTask', { context: 'title' })}
-          </Button>
-        )}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteTask', { context: 'title' })} icon={IconType.Trash} onClick={handleDeleteClick} />}
       </>
     );
   },

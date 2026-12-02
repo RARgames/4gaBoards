@@ -29,18 +29,10 @@ const NotificationActionsStep = React.memo(({ onMarkAllAs, onDeleteAll, onClose 
 
   return (
     <>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.markAllAsRead')} onClick={handleMarkAllAsRead}>
-        {t('common.markAllAsRead')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.markAllAsUnread')} onClick={handleMarkAllAsUnread}>
-        {t('common.markAllAsUnread')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.deleteAll')} onClick={handleDeleteAll}>
-        {t('common.deleteAll')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.deleteAllRead')} onClick={handleDeleteAllRead}>
-        {t('common.deleteAllRead')}
-      </Button>
+      <Button variant={ButtonVariant.PopupContext} content={t('common.markAllAsRead')} onClick={handleMarkAllAsRead} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.markAllAsUnread')} onClick={handleMarkAllAsUnread} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.deleteAll')} onClick={handleDeleteAll} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.deleteAllRead')} onClick={handleDeleteAllRead} />
     </>
   );
 });

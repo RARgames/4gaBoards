@@ -12,7 +12,7 @@ import DeleteStep from '../DeleteStep';
 import ExportStep from '../ExportStep';
 import MailTokenListStep from '../MailTokenListStep';
 import RenameStep from '../RenameStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../Utils';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../Utils';
 
 import * as s from './BoardActionsPopup.module.scss';
 
@@ -207,62 +207,32 @@ const BoardActionsStep = React.memo(
 
     return (
       <>
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.renameBoard', { context: 'title' })} onClick={() => openStep(StepTypes.RENAME)}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.renameBoard', { context: 'title' })}
-          </Button>
-        )}
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.connections', { context: 'title' })} onClick={() => openStep(StepTypes.GITHUB)}>
-            <Icon type={IconType.GitHub} size={IconSize.Size13} className={s.icon} />
-            {t('common.connections', { context: 'title' })}
-          </Button>
-        )}
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.setBackgroundAndThumbnail')} onClick={() => openStep(StepTypes.BACKGROUND)}>
-            <Icon type={IconType.Image} size={IconSize.Size13} className={s.icon} />
-            {t('common.setBackgroundAndThumbnail')}
-          </Button>
-        )}
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.exportBoard', { context: 'title' })} onClick={() => openStep(StepTypes.EXPORT)}>
-            <Icon type={IconType.Board} size={IconSize.Size13} className={s.icon} />
-            {t('common.exportBoard', { context: 'title' })}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={() => openStep(StepTypes.ACTIVITY)}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
-        <Button variant={ButtonVariant.PopupContext} title={hideCompletedLists ? t('common.showCompletedLists') : t('common.hideCompletedLists')} onClick={handleToggleHideCompletedClick}>
-          <Icon type={hideCompletedLists ? IconType.Eye : IconType.EyeSlash} size={IconSize.Size13} className={s.icon} />
-          {hideCompletedLists ? t('common.showCompletedLists') : t('common.hideCompletedLists')}
-        </Button>
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.renameBoard', { context: 'title' })} icon={IconType.Pencil} onClick={() => openStep(StepTypes.RENAME)} />}
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.connections', { context: 'title' })} icon={IconType.GitHub} onClick={() => openStep(StepTypes.GITHUB)} />}
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.setBackgroundAndThumbnail')} icon={IconType.Image} onClick={() => openStep(StepTypes.BACKGROUND)} />}
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.exportBoard', { context: 'title' })} icon={IconType.Board} onClick={() => openStep(StepTypes.EXPORT)} />}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={() => openStep(StepTypes.ACTIVITY)} />
+        <Button
+          variant={ButtonVariant.PopupContext}
+          content={hideCompletedLists ? t('common.showCompletedLists') : t('common.hideCompletedLists')}
+          icon={hideCompletedLists ? IconType.Eye : IconType.EyeSlash}
+          onClick={handleToggleHideCompletedClick}
+        />
         {canEdit && (
           <Button
             variant={ButtonVariant.PopupContext}
             title={mailServiceAvailable ? t('common.emailCardToBoard') : t('common.emailServiceUnavailable')}
+            content={t('common.emailCardToBoard')}
+            icon={IconType.Envelope}
             onClick={() => openStep(StepTypes.MAILTOKEN_LIST)}
             disabled={!mailServiceAvailable}
-          >
-            <Icon type={IconType.Envelope} size={IconSize.Size13} className={s.icon} />
-            {t('common.emailCardToBoard')}
-          </Button>
+          />
         )}
         {(canEdit || isProjectManager) && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.convertToTemplate', { context: 'title' })} onClick={() => openStep(StepTypes.CREATE_TEMPLATE)}>
-            <Icon type={IconType.Plus} size={IconSize.Size13} className={s.icon} />
-            {t('common.convertToTemplate', { context: 'title' })}
-          </Button>
+          <Button variant={ButtonVariant.PopupContext} content={t('common.convertToTemplate', { context: 'title' })} icon={IconType.Plus} onClick={() => openStep(StepTypes.CREATE_TEMPLATE)} />
         )}
         {isProjectManager && <Popup.Separator />}
-        {isProjectManager && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteBoard', { context: 'title' })} onClick={() => openStep(StepTypes.DELETE)}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteBoard', { context: 'title' })}
-          </Button>
-        )}
+        {isProjectManager && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteBoard', { context: 'title' })} icon={IconType.Trash} onClick={() => openStep(StepTypes.DELETE)} />}
       </>
     );
   },

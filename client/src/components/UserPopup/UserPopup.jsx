@@ -3,9 +3,7 @@ import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 
 import Paths from '../../constants/Paths';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../Utils';
-
-import * as s from './UserPopup.module.scss';
+import { Button, ButtonVariant, IconType, IconSize, Popup, withPopup } from '../Utils';
 
 const UserStep = React.memo(({ canEditProject, projectId, isAdmin, isLogouting, onLogout, onNavigatePush, onClose }) => {
   const [t] = useTranslation();
@@ -20,43 +18,15 @@ const UserStep = React.memo(({ canEditProject, projectId, isAdmin, isLogouting, 
 
   return (
     <>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.profile')} onClick={() => handleClick(Paths.SETTINGS_PROFILE)}>
-        <Icon type={IconType.User} size={IconSize.Size14} className={s.icon} />
-        {t('common.profile')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.preferences')} onClick={() => handleClick(Paths.SETTINGS_PREFERENCES)}>
-        <Icon type={IconType.Sliders} size={IconSize.Size14} className={s.icon} />
-        {t('common.preferences')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.account')} onClick={() => handleClick(Paths.SETTINGS_ACCOUNT)}>
-        <Icon type={IconType.AddressCard} size={IconSize.Size14} className={s.icon} />
-        {t('common.account')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.authentication')} onClick={() => handleClick(Paths.SETTINGS_AUTHENTICATION)}>
-        <Icon type={IconType.Key} size={IconSize.Size14} className={s.icon} />
-        {t('common.authentication')}
-      </Button>
-      <Button variant={ButtonVariant.PopupContext} title={t('common.aboutShort')} onClick={() => handleClick(Paths.SETTINGS_ABOUT)}>
-        <Icon type={IconType.Info} size={IconSize.Size14} className={s.icon} />
-        {t('common.aboutShort')}
-      </Button>
-      {isAdmin && (
-        <Button variant={ButtonVariant.PopupContext} title={t('common.instanceSettings')} onClick={() => handleClick(Paths.SETTINGS_INSTANCE)}>
-          <Icon type={IconType.Server} size={IconSize.Size14} className={s.icon} />
-          {t('common.instanceSettings')}
-        </Button>
-      )}
-      {isAdmin && (
-        <Button variant={ButtonVariant.PopupContext} title={t('common.users')} onClick={() => handleClick(Paths.SETTINGS_USERS)}>
-          <Icon type={IconType.Users} size={IconSize.Size14} className={s.icon} />
-          {t('common.users')}
-        </Button>
-      )}
+      <Button variant={ButtonVariant.PopupContext} content={t('common.profile')} icon={IconType.User} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_PROFILE)} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.preferences')} icon={IconType.Sliders} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_PREFERENCES)} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.account')} icon={IconType.AddressCard} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_ACCOUNT)} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.authentication')} icon={IconType.Key} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_AUTHENTICATION)} />
+      <Button variant={ButtonVariant.PopupContext} content={t('common.aboutShort')} icon={IconType.Info} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_ABOUT)} />
+      {isAdmin && <Button variant={ButtonVariant.PopupContext} content={t('common.instanceSettings')} icon={IconType.Server} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_INSTANCE)} />}
+      {isAdmin && <Button variant={ButtonVariant.PopupContext} content={t('common.users')} icon={IconType.Users} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_USERS)} />}
       {canEditProject && projectId && (
-        <Button variant={ButtonVariant.PopupContext} title={t('common.projectSettings')} onClick={() => handleClick(Paths.SETTINGS_PROJECT)}>
-          <Icon type={IconType.ProjectSettings} size={IconSize.Size14} className={s.icon} />
-          {t('common.projectSettings')}
-        </Button>
+        <Button variant={ButtonVariant.PopupContext} content={t('common.projectSettings')} icon={IconType.ProjectSettings} iconSize={IconSize.Size14} onClick={() => handleClick(Paths.SETTINGS_PROJECT)} />
       )}
       <Popup.Separator />
       <Button variant={ButtonVariant.PopupContext} content={t('common.logOut', { context: 'title' })} onClick={onLogout} disabled={isLogouting} />

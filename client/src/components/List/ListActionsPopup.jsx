@@ -6,7 +6,7 @@ import { useSteps } from '../../hooks';
 import { ActivityStep } from '../ActivityPopup';
 import DeleteStep from '../DeleteStep';
 import MailTokenListStep from '../MailTokenListStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../Utils';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../Utils';
 
 import * as s from './ListActionsPopup.module.scss';
 
@@ -133,46 +133,29 @@ const ListActionsStep = React.memo(
 
     return (
       <>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editName', { context: 'title' })} icon={IconType.Pencil} onClick={handleEditNameClick} />}
         {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editName', { context: 'title' })} onClick={handleEditNameClick}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.editName', { context: 'title' })}
-          </Button>
+          <Button
+            variant={ButtonVariant.PopupContext}
+            content={isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')}
+            icon={isCompleted ? IconType.Reset : IconType.Check}
+            onClick={handleToggleCompletedClick}
+          />
         )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')} onClick={handleToggleCompletedClick}>
-            <Icon type={isCompleted ? IconType.Reset : IconType.Check} size={IconSize.Size13} className={s.icon} />
-            {isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={handleActivityClick}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.addCard', { context: 'title' })} onClick={handleAddCardClick}>
-            <Icon type={IconType.Plus} size={IconSize.Size13} className={s.icon} />
-            {t('common.addCard', { context: 'title' })}
-          </Button>
-        )}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={handleActivityClick} />
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.addCard', { context: 'title' })} icon={IconType.Plus} onClick={handleAddCardClick} />}
         {canEdit && (
           <Button
             variant={ButtonVariant.PopupContext}
             title={mailServiceAvailable ? t('common.emailCardToList') : t('common.emailServiceUnavailable')}
+            content={t('common.emailCardToList')}
+            icon={IconType.Envelope}
             onClick={handleMailTokenListClick}
             disabled={!mailServiceAvailable}
-          >
-            <Icon type={IconType.Envelope} size={IconSize.Size13} className={s.icon} />
-            {t('common.emailCardToList')}
-          </Button>
+          />
         )}
         {canEdit && <Popup.Separator />}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteList', { context: 'title' })} onClick={handleDeleteClick}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteList', { context: 'title' })}
-          </Button>
-        )}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteList', { context: 'title' })} icon={IconType.Trash} onClick={handleDeleteClick} />}
       </>
     );
   },

@@ -11,9 +11,7 @@ import DueDateEditStep from '../DueDateEditStep';
 import LabelsStep from '../LabelsStep';
 import MembershipsStep from '../MembershipsStep';
 import TimerEditStep from '../TimerEditStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../Utils';
-
-import * as s from './CardActionsPopup.module.scss';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../Utils';
 
 const StepTypes = {
   USERS: 'USERS',
@@ -217,68 +215,24 @@ const CardActionsStep = React.memo(
     return (
       <>
         {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={card.isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')} onClick={handleToggleCompletedClick}>
-            <Icon type={card.isCompleted ? IconType.Reset : IconType.Check} size={IconSize.Size13} className={s.icon} />
-            {card.isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')}
-          </Button>
+          <Button
+            variant={ButtonVariant.PopupContext}
+            content={card.isCompleted ? t('common.markAsNotDone') : t('common.markAsDone')}
+            icon={card.isCompleted ? IconType.Reset : IconType.Check}
+            onClick={handleToggleCompletedClick}
+          />
         )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editName', { context: 'title' })} onClick={handleEditNameClick}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.editName', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editMembers', { context: 'title' })} onClick={handleUsersClick}>
-            <Icon type={IconType.Users} size={IconSize.Size13} className={s.icon} />
-            {t('common.editMembers', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editLabels', { context: 'title' })} onClick={handleLabelsClick}>
-            <Icon type={IconType.Label} size={IconSize.Size13} className={s.icon} />
-            {t('common.editLabels', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editDueDate', { context: 'title' })} onClick={handleEditDueDateClick}>
-            <Icon type={IconType.Calendar} size={IconSize.Size13} className={s.icon} />
-            {t('common.editDueDate', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editTimer', { context: 'title' })} onClick={handleEditTimerClick}>
-            <Icon type={IconType.Timer} size={IconSize.Size13} className={s.icon} />
-            {t('common.editTimer', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.moveCard', { context: 'title' })} onClick={handleMoveClick}>
-            <Icon type={IconType.ArrowRight} size={IconSize.Size13} className={s.icon} />
-            {t('common.moveCard', { context: 'title' })}
-          </Button>
-        )}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.duplicateCard', { context: 'title' })} onClick={handleDuplicateClick}>
-            <Icon type={IconType.Duplicate} size={IconSize.Size13} className={s.icon} />
-            {t('common.duplicateCard', { context: 'title' })}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.linkCard', { context: 'title' })} onClick={handleCopyLink}>
-          <Icon type={IconType.Link} size={IconSize.Size13} className={s.icon} />
-          {t('common.linkCard', { context: 'title' })}
-        </Button>
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={handleActivityClick}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editName', { context: 'title' })} icon={IconType.Pencil} onClick={handleEditNameClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editMembers', { context: 'title' })} icon={IconType.Users} onClick={handleUsersClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editLabels', { context: 'title' })} icon={IconType.Label} onClick={handleLabelsClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editDueDate', { context: 'title' })} icon={IconType.Calendar} onClick={handleEditDueDateClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editTimer', { context: 'title' })} icon={IconType.Timer} onClick={handleEditTimerClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.moveCard', { context: 'title' })} icon={IconType.ArrowRight} onClick={handleMoveClick} />}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.duplicateCard', { context: 'title' })} icon={IconType.Duplicate} onClick={handleDuplicateClick} />}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.linkCard', { context: 'title' })} icon={IconType.Link} onClick={handleCopyLink} />
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={handleActivityClick} />
         {canEdit && <Popup.Separator />}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteCard', { context: 'title' })} onClick={handleDeleteClick}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteCard', { context: 'title' })}
-          </Button>
-        )}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteCard', { context: 'title' })} icon={IconType.Trash} onClick={handleDeleteClick} />}
       </>
     );
   },

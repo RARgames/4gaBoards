@@ -5,9 +5,7 @@ import PropTypes from 'prop-types';
 import { useSteps } from '../../../hooks';
 import { ActivityStep } from '../../ActivityPopup';
 import DeleteStep from '../../DeleteStep';
-import { Button, ButtonVariant, Icon, IconType, IconSize, Popup, withPopup } from '../../Utils';
-
-import * as s from './CommentActionsPopup.module.scss';
+import { Button, ButtonVariant, IconType, Popup, withPopup } from '../../Utils';
 
 const StepTypes = {
   DELETE: 'DELETE',
@@ -97,27 +95,11 @@ const CommentActionsStep = React.memo(
 
     return (
       <>
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.editComment', { context: 'title' })} onClick={handleEditClick}>
-            <Icon type={IconType.Pencil} size={IconSize.Size13} className={s.icon} />
-            {t('common.editComment', { context: 'title' })}
-          </Button>
-        )}
-        <Button variant={ButtonVariant.PopupContext} title={t('common.copyComment', { context: 'title' })} onClick={handleCopyTextClick}>
-          <Icon type={IconType.Copy} size={IconSize.Size13} className={s.icon} />
-          {t('common.copyComment', { context: 'title' })}
-        </Button>
-        <Button variant={ButtonVariant.PopupContext} title={t('common.checkActivity', { context: 'title' })} onClick={handleActivityClick}>
-          <Icon type={IconType.Activity} size={IconSize.Size13} className={s.icon} />
-          {t('common.checkActivity', { context: 'title' })}
-        </Button>
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editComment', { context: 'title' })} icon={IconType.Pencil} onClick={handleEditClick} />}
+        <Button variant={ButtonVariant.PopupContext} content={t('common.copyComment', { context: 'title' })} icon={IconType.Copy} onClick={handleCopyTextClick} />
+        <Button variant={ButtonVariant.PopupContext} content={t('common.checkActivity', { context: 'title' })} icon={IconType.Activity} onClick={handleActivityClick} />
         {canEdit && <Popup.Separator />}
-        {canEdit && (
-          <Button variant={ButtonVariant.PopupContext} title={t('common.deleteComment', { context: 'title' })} onClick={handleDeleteClick}>
-            <Icon type={IconType.Trash} size={IconSize.Size13} className={s.icon} />
-            {t('common.deleteComment', { context: 'title' })}
-          </Button>
-        )}
+        {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.deleteComment', { context: 'title' })} icon={IconType.Trash} onClick={handleDeleteClick} />}
       </>
     );
   },

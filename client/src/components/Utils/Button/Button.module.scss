@@ -6,6 +6,10 @@
     cursor: pointer;
   }
 
+  .buttonIcon {
+    margin-right: 6px;
+  }
+
   .default {
     background: var(--backgroundButtonDefault);
     color: var(--text1);
