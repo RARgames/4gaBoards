@@ -19,7 +19,9 @@ Most recent release.
 
 ### Reporting a Vulnerability
 
-Please report any security issues you discovered to us using [Github private vulnerability reporting](https://github.com/RARgames/4gaBoards/security). If the issue is confirmed, we will release a patch as soon as possible depending on complexity.**Please keep the report consise, you can use AI, but make it short, with example and if possible a recommended fix.**
+Please report any security issues you discovered to us using [Github private vulnerability reporting](https://github.com/RARgames/4gaBoards/security). If the issue is confirmed, we will release a patch as soon as possible depending on complexity.
+
+**Please keep the report consise, you can use AI, but make it short, with example and if possible a recommended fix.**
 
 **Do NOT create public issues on GitHub for security vulnerabilities.**
 
