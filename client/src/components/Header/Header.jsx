@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import clsx from 'clsx';
@@ -38,6 +38,11 @@ const Header = React.memo(
     onNavigatePush,
   }) => {
     const [t] = useTranslation();
+    const [isDemoModeExpanded, setIsDemoModeExpanded] = useState(true);
+
+    const handleDemoModeToggle = useCallback(() => {
+      setIsDemoModeExpanded((isExpanded) => !isExpanded);
+    }, []);
 
     const getPageHeaderTitle = useCallback(() => {
       switch (path) {
@@ -82,21 +87,29 @@ const Header = React.memo(
         </div>
         {demoMode && (
           <div className={s.demoMode}>
-            <ExternalLink href="https://github.com/RARgames/4gaBoards" className={clsx(s.demoModeNotice, s.hideOnSmallGithub)}>
-              <Icon type={IconType.GitHub} size={IconSize.Size20} />
-              <div className={s.demoModeNoticeTexts}>
-                <span className={s.demoModeNoticeTextMain}>{t('common.demoModeGithubMain')}</span>
-                <span className={s.demoModeNoticeTextExtra}>{t('common.demoModeGithubExtra')}</span>
+            <Button variant={ButtonVariant.NoBackground} title={t('common.demoMode')} className={s.demoModeToggle} aria-expanded={isDemoModeExpanded} onClick={handleDemoModeToggle}>
+              {t('common.demoMode')}
+              <Icon type={IconType.TriangleDown} size={IconSize.Size10} className={clsx(s.demoModeToggleIcon, isDemoModeExpanded && s.demoModeToggleIconExpanded)} />
+            </Button>
+            {isDemoModeExpanded && (
+              <div className={s.demoModeContent}>
+                <ExternalLink href="https://github.com/RARgames/4gaBoards" className={s.demoModeNotice}>
+                  <Icon type={IconType.GitHub} size={IconSize.Size20} />
+                  <div className={s.demoModeNoticeTexts}>
+                    <span className={s.demoModeNoticeTextMain}>{t('common.demoModeGithubMain')}</span>
+                    <span className={s.demoModeNoticeTextExtra}>{t('common.demoModeGithubExtra')}</span>
+                  </div>
+                </ExternalLink>
+                <div className={s.demoModeNoticeSeparator} />
+                <ExternalLink href="https://forms.gle/FqjR7uhBp9Gn2fu26" className={s.demoModeNotice}>
+                  <Icon type={IconType.StarHalf} size={IconSize.Size20} />
+                  <div className={s.demoModeNoticeTexts}>
+                    <span className={s.demoModeNoticeTextMain}>{t('common.feedbackMain')}</span>
+                    <span className={s.demoModeNoticeTextExtra}>{t('common.feedbackExtra')}</span>
+                  </div>
+                </ExternalLink>
               </div>
-            </ExternalLink>
-            <div className={clsx(s.demoModeNoticeSeparator, s.hideOnSmallFeedback)} />
-            <ExternalLink href="https://forms.gle/FqjR7uhBp9Gn2fu26" className={clsx(s.demoModeNotice, s.hideOnSmallFeedback)}>
-              <Icon type={IconType.StarHalf} size={IconSize.Size20} />
-              <div className={s.demoModeNoticeTexts}>
-                <span className={s.demoModeNoticeTextMain}>{t('common.feedbackMain')}</span>
-                <span className={s.demoModeNoticeTextExtra}>{t('common.feedbackExtra')}</span>
-              </div>
-            </ExternalLink>
+            )}
           </div>
         )}
         <div className={s.menuRight}>
