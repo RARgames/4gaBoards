@@ -20,8 +20,9 @@
   - `pnpm -C server exec mocha test/lifecycle.test.js <path>`
   - `pnpm -C client exec jest <path> --runInBand --watchAll=false`
   - `pnpm -C client exec eslint <path>` (also `stylelint`, and `-C server` for eslint)
-- For scoped lint checks, run `eslint --fix` on the changed files before analyzing remaining diagnostics, then review the resulting diff.
-- Finish cross-cutting changes with package-level lint/tests and `git diff --check`.
+- When implementation is complete, run these commands separately:
+  - Format changed JS/JSX files with the owning workspace: e.g. `pnpm -C client eslint --fix <files>` or `pnpm -C server eslint --fix <files>`; use the same `-C <workspace>` pattern for other packages.
+  - Run the owning workspace's lint command, preferably its root alias when available: e.g. `pnpm client:lint`, `pnpm server:lint`, or `pnpm packages:lint`.
 - If PostgreSQL or the running app is unavailable, report a missing prerequisite, not a regression.
 
 ## Server architecture
