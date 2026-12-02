@@ -34,9 +34,9 @@
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "rimraf": "^6.1.4",
-    "rollup": "^4.69.0",
+    "rollup": "^4.69.2",
     "rollup-plugin-dts": "^6.5.1"
   },
   "scripts": {
