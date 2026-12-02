@@ -299,6 +299,11 @@ module.exports = {
       defaultsTo: 'shiftClick',
       columnName: 'card_name_edit_mode',
     },
+    autoCapitalizeCardTitle: {
+      type: 'boolean',
+      defaultsTo: false,
+      columnName: 'auto_capitalize_card_title',
+    },
   },
 
   tableName: 'user_prefs',

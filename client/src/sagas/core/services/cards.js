@@ -9,6 +9,11 @@ import { addLabelToCard } from './labels';
 import { goToBoard, goToCard } from './router';
 import { addUserToCard } from './users';
 
+const capitalizeCardTitle = (name) => {
+  const firstCharacter = Array.from(name)[0];
+  return firstCharacter ? firstCharacter.toUpperCase() + name.slice(firstCharacter.length) : name;
+};
+
 let descriptionOpenHandler = null;
 
 export const registerDescriptionOpenHandler = (fn) => {
@@ -17,9 +22,11 @@ export const registerDescriptionOpenHandler = (fn) => {
 
 export function* createCard(listId, data, autoOpen, index) {
   const { boardId } = yield select(selectors.selectListById, listId);
+  const { autoCapitalizeCardTitle } = yield select(selectors.selectCurrentUserPrefs);
 
   const nextData = {
     ...data,
+    name: autoCapitalizeCardTitle ? capitalizeCardTitle(data.name) : data.name,
     position: yield select(selectors.selectNextCardPosition, listId, index),
   };
 
