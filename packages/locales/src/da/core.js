@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Antal vedhæftede filer',
       attachments: 'Vedhæftede filer',
       authentication: 'Godkendelse',
+      autoCapitalizeCardTitle: 'Skriv automatisk titler på nye kort med stort begyndelsesbogstav',
       avatar: 'Avatar',
       avatarText: 'Profilbillede',
       back: 'Tilbage',

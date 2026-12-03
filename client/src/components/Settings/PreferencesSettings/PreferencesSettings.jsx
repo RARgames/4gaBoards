@@ -67,6 +67,7 @@ const PreferencesSettings = React.memo(
     selfAssignBySpacebar,
     rightClickContextMenu,
     cardNameEditMode,
+    autoCapitalizeCardTitle,
   }) => {
     const [t] = useTranslation();
     const tableRef = useRef(null);
@@ -375,6 +376,12 @@ const PreferencesSettings = React.memo(
       [onUpdate],
     );
 
+    const handleAutoCapitalizeCardTitleChange = useCallback(() => {
+      onUpdate({
+        autoCapitalizeCardTitle: !autoCapitalizeCardTitle,
+      });
+    }, [onUpdate, autoCapitalizeCardTitle]);
+
     const data = useMemo(
       () =>
         [
@@ -511,6 +518,15 @@ const PreferencesSettings = React.memo(
             modifySettingsProps: { onChange: handleCardNameEditModeChange, options: cardNameEditModes, placeholder: selectedCardNameEditMode.name },
             currentValue: selectedCardNameEditMode.name,
             description: t('common.descriptionCardNameEditMode'),
+            group: Groups.GENERAL,
+          },
+          {
+            id: 'autoCapitalizeCardTitle',
+            preferences: t('common.autoCapitalizeCardTitle'),
+            modifySettings: autoCapitalizeCardTitle,
+            modifySettingsProps: { onChange: handleAutoCapitalizeCardTitleChange, title: t('common.toggleItem', { item: t('common.autoCapitalizeCardTitle', { postProcess: 'lowercase' }) }) },
+            currentValue: autoCapitalizeCardTitle ? t('common.enabled') : t('common.disabled'),
+            description: t('common.autoCapitalizeCardTitle'),
             group: Groups.GENERAL,
           },
           {
@@ -668,6 +684,8 @@ const PreferencesSettings = React.memo(
         selectedCardNameEditMode,
         handleCardNameEditModeChange,
         cardNameEditModes,
+        autoCapitalizeCardTitle,
+        handleAutoCapitalizeCardTitleChange,
         subscribeToOwnCards,
         handleSubscribeToOwnCardsChange,
         subscribeToNewBoards,
@@ -856,6 +874,7 @@ PreferencesSettings.propTypes = {
   selfAssignBySpacebar: PropTypes.bool.isRequired,
   rightClickContextMenu: PropTypes.bool.isRequired,
   cardNameEditMode: PropTypes.oneOf(Object.values(CardNameEditModes)).isRequired,
+  autoCapitalizeCardTitle: PropTypes.bool.isRequired,
 };
 
 PreferencesSettings.defaultProps = {

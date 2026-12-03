@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Počet príloh',
       attachments: 'Prílohy',
       authentication: 'Autentifikácia',
+      autoCapitalizeCardTitle: 'Automaticky písať názvy nových kariet s veľkým začiatočným písmenom',
       avatar: 'Avatar',
       avatarText: 'Profilová fotka',
       back: 'Späť',

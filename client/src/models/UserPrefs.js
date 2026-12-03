@@ -47,6 +47,7 @@ export default class extends BaseModel {
     selfAssignBySpacebar: attr(),
     rightClickContextMenu: attr(),
     cardNameEditMode: attr(),
+    autoCapitalizeCardTitle: attr(),
   };
 
   static reducer({ type, payload }, UserPrefs) {

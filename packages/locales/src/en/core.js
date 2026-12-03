@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Attachment Count',
       attachments: 'Attachments',
       authentication: 'Authentication',
+      autoCapitalizeCardTitle: 'Automatically capitalize new card titles',
       avatar: 'Avatar',
       avatarText: 'Profile picture',
       back: 'Back',

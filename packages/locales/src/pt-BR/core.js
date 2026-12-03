@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Contagem de Anexos',
       attachments: 'Anexos',
       authentication: 'Autenticação',
+      autoCapitalizeCardTitle: 'Usar letra maiúscula automaticamente nos títulos de novos cartões',
       avatar: 'Avatar',
       avatarText: 'Foto de perfil',
       back: 'Voltar',

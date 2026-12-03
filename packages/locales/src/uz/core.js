@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Ilova soni',
       attachments: 'Ilovalar',
       authentication: 'Autentifikatsiya',
+      autoCapitalizeCardTitle: 'Yangi kartalar sarlavhasini avtomatik bosh harf bilan boshlash',
       avatar: 'Avatar',
       avatarText: 'Profil rasmi',
       back: 'Orqaga',

@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Nombre de pièces jointes',
       attachments: 'Pièces jointes',
       authentication: 'Authentification',
+      autoCapitalizeCardTitle: 'Mettre automatiquement une majuscule aux titres des nouvelles cartes',
       avatar: 'Avatar',
       avatarText: 'Photo de profil',
       back: 'Retour',

@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Cantidad de Adjuntos',
       attachments: 'Adjuntos',
       authentication: 'Autenticación',
+      autoCapitalizeCardTitle: 'Poner automáticamente en mayúscula la primera letra de los títulos de tarjetas nuevas',
       avatar: 'Avatar',
       avatarText: 'Foto de perfil',
       back: 'Volver',

@@ -173,6 +173,9 @@ module.exports = {
       isIn: UserPrefs.CARD_NAME_EDIT_MODES,
       isNotEmptyString: true,
     },
+    autoCapitalizeCardTitle: {
+      type: 'boolean',
+    },
   },
 
   exits: {
@@ -234,6 +237,7 @@ module.exports = {
         'selfAssignBySpacebar',
         'rightClickContextMenu',
         'cardNameEditMode',
+        'autoCapitalizeCardTitle',
       ]),
     };
 

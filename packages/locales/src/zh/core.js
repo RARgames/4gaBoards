@@ -69,6 +69,7 @@ export default {
       attachmentCount: '附件数量',
       attachments: '附件',
       authentication: '认证',
+      autoCapitalizeCardTitle: '自动将新卡片标题的首字母大写',
       avatar: '头像',
       avatarText: '头像',
       back: '返回',

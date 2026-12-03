@@ -1097,6 +1097,8 @@ paths:
                 cardNameEditMode:
                   type: string
                   enum: [shiftClick, rightClick, leftClick]
+                autoCapitalizeCardTitle:
+                  type: boolean
       responses:
         '200':
           description: Success

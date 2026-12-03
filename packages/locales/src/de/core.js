@@ -69,6 +69,7 @@ export default {
       attachmentCount: 'Anzahl Anhänge',
       attachments: 'Anhänge',
       authentication: 'Authentifizierung',
+      autoCapitalizeCardTitle: 'Titel neuer Karten automatisch großschreiben',
       avatar: 'Avatar',
       avatarText: 'Profilbild',
       back: 'Zurück',
