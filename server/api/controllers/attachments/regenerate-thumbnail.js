@@ -1,5 +1,3 @@
-const path = require('path');
-
 const Errors = {
   NOT_ENOUGH_RIGHTS: { notEnoughRights: 'Not enough rights' },
   ATTACHMENT_NOT_FOUND: { attachmentNotFound: 'Attachment not found' },
@@ -38,7 +36,7 @@ module.exports = {
       throw Errors.NOT_ENOUGH_RIGHTS;
     }
 
-    const filePath = path.join(sails.config.custom.attachmentsPath, attachment.dirname, attachment.filename);
+    const filePath = await sails.helpers.attachments.resolvePath.with({ dirname: attachment.dirname, filename: attachment.filename }).intercept('invalidFile', () => Errors.ATTACHMENT_NOT_FOUND);
     const image = await sails.helpers.attachments.generateThumbnail.with({ filePath });
 
     if (!image) {

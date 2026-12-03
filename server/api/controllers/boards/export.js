@@ -170,10 +170,11 @@ module.exports = {
       if (!inputs.skipAttachments) {
         await Promise.all(
           attachments.map(async (attachment) => {
-            const attachmentDir = path.join(tempDir, 'attachments', attachment.dirname);
+            const attachmentDir = sails.helpers.utils.resolveWithinDir(tempDir, ['attachments', attachment.dirname]);
             fs.mkdirSync(attachmentDir, { recursive: true });
-            const attachmentPath = path.join(sails.config.custom.attachmentsPath, attachment.dirname, attachment.filename);
-            fs.copyFileSync(attachmentPath, path.join(attachmentDir, attachment.filename));
+            const attachmentPath = await sails.helpers.attachments.resolvePath.with({ dirname: attachment.dirname, filename: attachment.filename });
+            const targetPath = sails.helpers.utils.resolveWithinDir(attachmentDir, [attachment.filename]);
+            fs.copyFileSync(attachmentPath, targetPath);
           }),
         );
       }

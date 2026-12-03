@@ -45,7 +45,7 @@ module.exports = {
       }
     }
 
-    const filePath = path.join(sails.config.custom.attachmentsPath, attachment.dirname, attachment.filename);
+    const filePath = await sails.helpers.attachments.resolvePath.with({ dirname: attachment.dirname, filename: attachment.filename }).intercept('invalidFile', () => Errors.ATTACHMENT_NOT_FOUND);
 
     let size;
 

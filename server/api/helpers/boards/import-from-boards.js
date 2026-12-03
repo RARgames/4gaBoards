@@ -322,8 +322,8 @@ module.exports = {
         return {
           cardId: newCard.id,
           name: attachment.name,
-          image: parseJSON(attachment.image),
-          filename: attachment.filename,
+          image: filesData[i].image,
+          filename: filesData[i].filename,
           dirname: filesData[i].dirname,
           createdAt: parseJSON(attachment.createdAt),
           createdById: allUsers[attachment.createdById]?.id ?? currentUser.id,

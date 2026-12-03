@@ -1,5 +1,4 @@
 const fs = require('fs');
-const path = require('path');
 
 const Errors = {
   ATTACHMENT_NOT_FOUND: { attachmentNotFound: 'Attachment not found' },
@@ -37,7 +36,9 @@ module.exports = {
       throw Errors.ATTACHMENT_NOT_FOUND;
     }
 
-    const filePath = path.join(sails.config.custom.attachmentsPath, attachment.dirname, 'thumbnails', `cover-256.${attachment.image.thumbnailsExtension}`);
+    const filePath = await sails.helpers.attachments.resolvePath
+      .with({ dirname: attachment.dirname, thumbnailExtension: attachment.image.thumbnailsExtension })
+      .intercept('invalidFile', () => Errors.ATTACHMENT_NOT_FOUND);
 
     if (!fs.existsSync(filePath)) {
       throw Errors.ATTACHMENT_NOT_FOUND;

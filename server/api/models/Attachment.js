@@ -14,10 +14,14 @@ module.exports = {
     dirname: {
       type: 'string',
       required: true,
+      // New/updated attachment records cannot store path components that later become filesystem traversal
+      regex: /^(?!\.{1,2}$)[^/\\\0]+$/,
     },
     filename: {
       type: 'string',
       required: true,
+      // New/updated attachment records cannot store path components that later become filesystem traversal
+      regex: /^(?!\.{1,2}$)[^/\\\0]+$/,
     },
     image: {
       type: 'json',

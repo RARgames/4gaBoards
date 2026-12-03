@@ -1,4 +1,3 @@
-const path = require('path');
 const rimraf = require('rimraf');
 
 module.exports = {
@@ -51,7 +50,8 @@ module.exports = {
       });
       if (sameDirnameAttachments.length === 0) {
         try {
-          rimraf.sync(path.join(sails.config.custom.attachmentsPath, attachment.dirname));
+          const attachmentDir = sails.helpers.utils.resolveWithinDir(sails.config.custom.attachmentsPath, [attachment.dirname]);
+          rimraf.sync(attachmentDir);
         } catch (error) {
           sails.log.warn(error.stack);
         }
