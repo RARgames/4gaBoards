@@ -70,7 +70,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^8.1.2",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "confusing-browser-globals": "^1.0.11",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
@@ -84,7 +84,7 @@
     "postcss-scss": "^4.0.9",
     "prettier": "^3.10.1",
     "start-server-and-test": "^3.0.13",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.2.0",
     "stylelint-config-recommended-scss": "^18.0.0"
   },
   "devEngines": {
