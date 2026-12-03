@@ -591,7 +591,8 @@ module.exports = {
             name: list.name,
             position: list.position,
             isCollapsed: list.isCollapsed,
-            isCompleted: list.isCompleted === true || isKeywordCompleted ? true : undefined,
+            // CSV fields are strings, so the export's `true` arrives as 'true'
+            isCompleted: parseJSON(list.isCompleted) === true || isKeywordCompleted ? true : undefined,
             createdAt: parseJSON(list.createdAt),
             createdById: allUsers[list.createdById]?.id ?? currentUser.id,
             updatedAt,
