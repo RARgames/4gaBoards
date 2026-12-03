@@ -99,7 +99,7 @@ const Attachments = React.memo(({ items, canEdit, boardMemberships, rightClickCo
       <GalleryItem
         {...props} // eslint-disable-line react/jsx-props-no-spreading
         key={item.id}
-        original={item.url}
+        original={isPdf || isVideo ? `${item.url}?download=true` : item.url}
         caption={item.name}
       >
         {({ ref, open }) =>

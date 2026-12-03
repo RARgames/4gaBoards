@@ -22,6 +22,10 @@ module.exports = {
       regex: /^[0-9]+$/,
       required: true,
     },
+    download: {
+      type: 'boolean',
+      defaultsTo: false,
+    },
   },
 
   exits: {
@@ -65,7 +69,7 @@ module.exports = {
     const mimeType = VIDEO_TYPES.get(fileType) || (isPdf ? 'application/pdf' : 'application/octet-stream');
 
     this.res.type(mimeType);
-    this.res.set('Content-Disposition', isVideo || isPdf ? 'inline' : 'attachment');
+    this.res.set('Content-Disposition', !inputs.download && (isVideo || isPdf) ? 'inline' : 'attachment');
     this.res.set('X-Content-Type-Options', 'nosniff');
     this.res.set('Content-Security-Policy', "sandbox; default-src 'none'");
     this.res.set('Cache-Control', `private, max-age=${sails.config.custom.cacheMaxAge}`);
