@@ -61,7 +61,7 @@
 - Translations live in `packages/locales/src/<lang>/{core,activity,login,error}.js`; `en` is the source of truth.
 - When a change needs new or changed text, first add only the English version and propose it to the user. After the user accepts it, add the other languages.
 - Keep every locale structurally complete (same keys in all languages). Preserve placeholders, interpolation variables, plural forms, HTML-like tags and escapes.
-- Locale files are sorted by key (`perfectionist/sort-objects`) and exempt from the 210 print width. Preserve the existing object/file format rather than bulk-reformatting translations.
+- Insert locale keys in `perfectionist/sort-objects` order. Locale files are exempt from the 210 print width. Preserve the existing object/file format rather than bulk-reformatting translations. After bulk translation, run `pnpm -C client exec eslint --fix` on changed locale files if sorting or formatting was not applied manually.
 - Validate with `pnpm client:lang:test`. For bulk translation work follow `.github/agents/translations.agent.md`.
 
 ## Conventions
