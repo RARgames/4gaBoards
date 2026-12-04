@@ -16,13 +16,12 @@
 - Packages build to `dist/`: run `pnpm packages:build` before running or testing code that depends on package changes.
 - `pnpm client:ci:test` runs the client tests once (`client:test` is watch mode). `pnpm test:e2e` needs the app at `http://localhost:3000` and signs in with `ADMIN_USER` / `ADMIN_PASS` or the demo account.
 - `pnpm api-docs:check` validates the API docs.
+- Preserve LF line endings for all edited and newly created text files.
 - Prefer narrow checks while iterating:
   - `pnpm -C server exec mocha test/lifecycle.test.js <path>`
   - `pnpm -C client exec jest <path> --runInBand --watchAll=false`
   - `pnpm -C client exec eslint <path>` (also `stylelint`, and `-C server` for eslint)
-- When implementation is complete, run these commands separately:
-  - Format changed JS/JSX files with the owning workspace: e.g. `pnpm -C client eslint --fix <files>` or `pnpm -C server eslint --fix <files>`; use the same `-C <workspace>` pattern for other packages.
-  - Run the owning workspace's lint command, preferably its root alias when available: e.g. `pnpm client:lint`, `pnpm server:lint`, or `pnpm packages:lint`.
+- When all edits are complete, format/fix each changed workspace once with e.g. `pnpm -C client exec eslint --fix <files>` or `pnpm -C server exec eslint --fix <files>`. Then run the owning lint command once, preferably its root alias when available: e.g. `pnpm client:lint`, `pnpm server:lint`, or `pnpm packages:lint`. Do not rerun lint between individual edits unless diagnosing a specific lint error.
 - If PostgreSQL or the running app is unavailable, report a missing prerequisite, not a regression.
 
 ## Server architecture
