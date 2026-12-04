@@ -24,6 +24,12 @@ const updateCard = (id, data, headers) =>
   socket.patch(`/cards/${id}`, transformCardData(data), headers).then((body) => ({
     ...body,
     item: transformCard(body.item),
+    ...(body.included?.tasks && {
+      included: {
+        ...body.included,
+        tasks: body.included.tasks.map(transformTask),
+      },
+    }),
   }));
 
 const createCardMention = (id, userId, headers) => socket.post(`/cards/${id}/mentions`, { userId }, headers);
@@ -32,6 +38,12 @@ const markCardCompleted = (id, isCompleted, headers) =>
   socket.post(`/cards/${id}/mark-completed`, { isCompleted }, headers).then((body) => ({
     ...body,
     item: transformCard(body.item),
+    ...(body.included?.tasks && {
+      included: {
+        ...body.included,
+        tasks: body.included.tasks.map(transformTask),
+      },
+    }),
   }));
 
 const deleteCard = (id, headers) =>

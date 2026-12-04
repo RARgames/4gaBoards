@@ -91,6 +91,7 @@ module.exports = {
 
     let { card } = path;
     const { list, board } = path;
+    const wasCompleted = card.isCompleted;
 
     let boardMembership = await BoardMembership.findOne({
       boardId: board.id,
@@ -172,8 +173,11 @@ module.exports = {
       throw Errors.CARD_NOT_FOUND;
     }
 
+    const included = card.isCompleted && !wasCompleted ? { tasks: await sails.helpers.cards.getTasks(card.id) } : undefined;
+
     return {
       item: card,
+      ...(included && { included }),
     };
   },
 };

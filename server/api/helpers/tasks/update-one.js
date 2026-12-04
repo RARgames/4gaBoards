@@ -33,13 +33,17 @@ module.exports = {
       type: 'boolean',
       defaultsTo: false,
     },
+    skipStatsUpdate: {
+      type: 'boolean',
+      defaultsTo: false,
+    },
     request: {
       type: 'ref',
     },
   },
 
   async fn(inputs) {
-    const { values, currentUser, skipMetaUpdate } = inputs;
+    const { values, currentUser, skipMetaUpdate, skipStatsUpdate } = inputs;
 
     if (!_.isUndefined(values.position)) {
       const tasks = await sails.helpers.cards.getTasks(inputs.record.cardId, inputs.record.id);
@@ -107,7 +111,7 @@ module.exports = {
       }
 
       await sails.helpers.cards.updateMeta.with({ id: task.cardId, currentUser, skipMetaUpdate });
-      if (values.isCompleted !== undefined) {
+      if (values.isCompleted !== undefined && !skipStatsUpdate) {
         await sails.helpers.boards.updateStats.with({ boardId: inputs.board.id });
       }
     }

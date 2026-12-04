@@ -48,6 +48,7 @@ export default class extends BaseModel {
     rightClickContextMenu: attr(),
     cardNameEditMode: attr(),
     autoCapitalizeCardTitle: attr(),
+    completeTasksWithCard: attr(),
   };
 
   static reducer({ type, payload }, UserPrefs) {

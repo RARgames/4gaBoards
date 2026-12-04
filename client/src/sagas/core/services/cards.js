@@ -76,14 +76,18 @@ export function* updateCard(id, data) {
   yield put(actions.updateCard(id, data));
 
   let card;
+  let tasks;
   try {
-    ({ item: card } = yield call(request, api.updateCard, id, data));
+    ({ item: card, included: { tasks } = {} } = yield call(request, api.updateCard, id, data));
   } catch (error) {
     yield put(actions.updateCard.failure(id, error));
     return;
   }
 
   yield put(actions.updateCard.success(card));
+  if (tasks) {
+    yield all(tasks.map((task) => put(actions.handleTaskUpdate(task))));
+  }
 }
 
 export function* updateCurrentCard(data) {
@@ -101,14 +105,18 @@ export function* markCardCompleted(id, isCompleted) {
   yield put(actions.updateCard(id, { isCompleted }));
 
   let card;
+  let tasks;
   try {
-    ({ item: card } = yield call(request, api.markCardCompleted, id, isCompleted));
+    ({ item: card, included: { tasks } = {} } = yield call(request, api.markCardCompleted, id, isCompleted));
   } catch (error) {
     yield put(actions.updateCard.failure(id, error));
     return;
   }
 
   yield put(actions.updateCard.success(card));
+  if (tasks) {
+    yield all(tasks.map((task) => put(actions.handleTaskUpdate(task))));
+  }
 }
 
 export function* markCurrentCardCompleted(isCompleted) {

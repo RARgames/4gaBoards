@@ -68,6 +68,7 @@ const PreferencesSettings = React.memo(
     rightClickContextMenu,
     cardNameEditMode,
     autoCapitalizeCardTitle,
+    completeTasksWithCard,
   }) => {
     const [t] = useTranslation();
     const tableRef = useRef(null);
@@ -382,6 +383,12 @@ const PreferencesSettings = React.memo(
       });
     }, [onUpdate, autoCapitalizeCardTitle]);
 
+    const handleCompleteTasksWithCardChange = useCallback(() => {
+      onUpdate({
+        completeTasksWithCard: !completeTasksWithCard,
+      });
+    }, [onUpdate, completeTasksWithCard]);
+
     const data = useMemo(
       () =>
         [
@@ -527,6 +534,15 @@ const PreferencesSettings = React.memo(
             modifySettingsProps: { onChange: handleAutoCapitalizeCardTitleChange, title: t('common.toggleItem', { item: t('common.autoCapitalizeCardTitle', { postProcess: 'lowercase' }) }) },
             currentValue: autoCapitalizeCardTitle ? t('common.enabled') : t('common.disabled'),
             description: t('common.autoCapitalizeCardTitle'),
+            group: Groups.GENERAL,
+          },
+          {
+            id: 'completeTasksWithCard',
+            preferences: t('common.completeTasksWithCard'),
+            modifySettings: completeTasksWithCard,
+            modifySettingsProps: { onChange: handleCompleteTasksWithCardChange, title: t('common.toggleItem', { item: t('common.completeTasksWithCard', { postProcess: 'lowercase' }) }) },
+            currentValue: completeTasksWithCard ? t('common.enabled') : t('common.disabled'),
+            description: t('common.descriptionCompleteTasksWithCard'),
             group: Groups.GENERAL,
           },
           {
@@ -686,6 +702,8 @@ const PreferencesSettings = React.memo(
         cardNameEditModes,
         autoCapitalizeCardTitle,
         handleAutoCapitalizeCardTitleChange,
+        completeTasksWithCard,
+        handleCompleteTasksWithCardChange,
         subscribeToOwnCards,
         handleSubscribeToOwnCardsChange,
         subscribeToNewBoards,
@@ -875,6 +893,7 @@ PreferencesSettings.propTypes = {
   rightClickContextMenu: PropTypes.bool.isRequired,
   cardNameEditMode: PropTypes.oneOf(Object.values(CardNameEditModes)).isRequired,
   autoCapitalizeCardTitle: PropTypes.bool.isRequired,
+  completeTasksWithCard: PropTypes.bool.isRequired,
 };
 
 PreferencesSettings.defaultProps = {

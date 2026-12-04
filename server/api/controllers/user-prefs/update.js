@@ -176,6 +176,9 @@ module.exports = {
     autoCapitalizeCardTitle: {
       type: 'boolean',
     },
+    completeTasksWithCard: {
+      type: 'boolean',
+    },
   },
 
   exits: {
@@ -238,6 +241,7 @@ module.exports = {
         'rightClickContextMenu',
         'cardNameEditMode',
         'autoCapitalizeCardTitle',
+        'completeTasksWithCard',
       ]),
     };
 

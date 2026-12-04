@@ -179,6 +179,15 @@ module.exports = {
         return card;
       }
 
+      if (values.list && card.isCompleted && !prevCard.isCompleted) {
+        await sails.helpers.cards.completeTasks.with({
+          card,
+          board,
+          currentUser,
+          request: inputs.request,
+        });
+      }
+
       if (!onlyBoardAndListArePresentAndUndefined) {
         await sails.helpers.lists.updateMeta.with({ id: card.listId, currentUser, skipMetaUpdate });
       }

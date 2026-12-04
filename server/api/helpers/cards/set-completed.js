@@ -83,6 +83,15 @@ module.exports = {
       return card;
     }
 
+    if (isCompleted) {
+      await sails.helpers.cards.completeTasks.with({
+        card,
+        board,
+        currentUser,
+        request,
+      });
+    }
+
     sails.sockets.broadcast(`board:${card.boardId}`, 'cardUpdate', {
       item: card,
     });

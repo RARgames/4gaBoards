@@ -304,6 +304,11 @@ module.exports = {
       defaultsTo: false,
       columnName: 'auto_capitalize_card_title',
     },
+    completeTasksWithCard: {
+      type: 'boolean',
+      defaultsTo: true,
+      columnName: 'complete_tasks_with_card',
+    },
   },
 
   tableName: 'user_prefs',

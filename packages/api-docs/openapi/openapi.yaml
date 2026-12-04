@@ -1099,6 +1099,8 @@ paths:
                   enum: [shiftClick, rightClick, leftClick]
                 autoCapitalizeCardTitle:
                   type: boolean
+                completeTasksWithCard:
+                  type: boolean
       responses:
         '200':
           description: Success

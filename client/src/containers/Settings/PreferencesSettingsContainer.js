@@ -33,6 +33,7 @@ const mapStateToProps = (state) => {
     rightClickContextMenu,
     cardNameEditMode,
     autoCapitalizeCardTitle,
+    completeTasksWithCard,
   } = selectors.selectCurrentUserPrefs(state);
   const { isAdmin, isVerified } = selectors.selectCurrentUser(state);
 
@@ -65,6 +66,7 @@ const mapStateToProps = (state) => {
     rightClickContextMenu,
     cardNameEditMode,
     autoCapitalizeCardTitle,
+    completeTasksWithCard,
   };
 };
 

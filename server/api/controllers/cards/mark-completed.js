@@ -52,8 +52,11 @@ module.exports = {
       throw Errors.CARD_NOT_FOUND;
     }
 
+    const included = inputs.isCompleted ? { tasks: await sails.helpers.cards.getTasks(updatedCard.id) } : undefined;
+
     return {
       item: updatedCard,
+      ...(included && { included }),
     };
   },
 };
