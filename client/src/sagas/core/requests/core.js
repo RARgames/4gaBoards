@@ -30,6 +30,8 @@ export function* fetchCore() {
   let tasks;
   let taskMemberships;
   let attachments;
+  let customFields;
+  let cardCustomFields;
 
   try {
     ({
@@ -47,6 +49,8 @@ export function* fetchCore() {
       tasks,
       taskMemberships,
       attachments,
+      customFields,
+      cardCustomFields,
     } = yield call(fetchBoardByCurrentPath));
   } catch {} // eslint-disable-line no-empty
 
@@ -104,6 +108,8 @@ export function* fetchCore() {
     userPrefs,
     apiClients,
     boardTemplates,
+    customFields,
+    cardCustomFields,
   };
 }
 

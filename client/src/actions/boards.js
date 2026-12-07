@@ -38,7 +38,7 @@ const fetchBoard = (id) => ({
   },
 });
 
-fetchBoard.success = (board, users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments) => ({
+fetchBoard.success = (board, users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, customFields, cardCustomFields) => ({
   type: ActionTypes.BOARD_FETCH__SUCCESS,
   payload: {
     board,
@@ -54,6 +54,8 @@ fetchBoard.success = (board, users, projects, boardMemberships, labels, lists, m
     tasks,
     taskMemberships,
     attachments,
+    customFields,
+    cardCustomFields,
   },
 });
 

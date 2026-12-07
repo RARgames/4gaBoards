@@ -119,5 +119,10 @@ module.exports = {
       collection: 'Action',
       via: 'cardId',
     },
+    customFields: {
+      collection: 'CustomField',
+      via: 'cardId',
+      through: 'CardCustomField',
+    },
   },
 };

@@ -119,6 +119,18 @@ module.exports = {
       await sails.helpers.boards.importFromTrello.with({ currentUser, board, trelloBoard: inputs.import.board, request: inputs.request });
     }
 
+    await CustomField.findOrCreate(
+      { boardId: board.id, preset: 'priority' },
+      {
+        boardId: board.id,
+        name: 'Priority',
+        description: 'Indicates the importance of this card.',
+        type: 'single_select',
+        preset: 'priority',
+        createdById: currentUser.id,
+      },
+    );
+
     const userPrefs = await sails.helpers.userPrefs.getOne.with({ criteria: { id: currentUser.id }, currentUser });
     await BoardMembership.findOrCreate(
       {

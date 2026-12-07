@@ -76,6 +76,8 @@ export function* handleLocationChange() {
   let taskMemberships;
   let attachments;
   let notifications;
+  let customFields;
+  let cardCustomFields;
 
   switch (pathsMatch.pattern.path) {
     case Paths.BOARDS:
@@ -88,7 +90,7 @@ export function* handleLocationChange() {
         try {
           ({
             item: board,
-            included: { users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments },
+            included: { users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, customFields, cardCustomFields },
           } = yield call(request, api.getBoard, currentBoard.id, true));
         } catch {} // eslint-disable-line no-empty
       }
@@ -110,7 +112,26 @@ export function* handleLocationChange() {
     default:
   }
 
-  yield put(actions.handleLocationChange(board, users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, notifications));
+  yield put(
+    actions.handleLocationChange(
+      board,
+      users,
+      projects,
+      boardMemberships,
+      labels,
+      lists,
+      mailTokens,
+      cards,
+      cardMemberships,
+      cardLabels,
+      tasks,
+      taskMemberships,
+      attachments,
+      notifications,
+      customFields,
+      cardCustomFields,
+    ),
+  );
 }
 
 export default {

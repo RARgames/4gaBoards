@@ -25,6 +25,8 @@ const initializeCore = (
   userPrefs,
   apiClients,
   boardTemplates,
+  customFields,
+  cardCustomFields,
 ) => ({
   type: ActionTypes.CORE_INITIALIZE,
   payload: {
@@ -52,6 +54,8 @@ const initializeCore = (
     userPrefs,
     apiClients,
     boardTemplates,
+    customFields,
+    cardCustomFields,
   },
 });
 
