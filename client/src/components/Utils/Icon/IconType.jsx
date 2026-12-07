@@ -47,6 +47,7 @@ import { ReactComponent as Pencil } from '../../../assets/icons/Pencil.svg';
 import { ReactComponent as Play } from '../../../assets/icons/Play.svg';
 import { ReactComponent as Plus } from '../../../assets/icons/Plus.svg';
 import { ReactComponent as PlusMath } from '../../../assets/icons/PlusMath.svg';
+import { ReactComponent as Priority } from '../../../assets/icons/Priority.svg';
 import { ReactComponent as ProjectSettings } from '../../../assets/icons/ProjectSettings.svg';
 import { ReactComponent as Reset } from '../../../assets/icons/Reset.svg';
 import { ReactComponent as Server } from '../../../assets/icons/Server.svg';
@@ -119,6 +120,7 @@ const IconType = {
   Play,
   Plus,
   PlusMath,
+  Priority,
   ProjectSettings,
   Reset,
   Server,

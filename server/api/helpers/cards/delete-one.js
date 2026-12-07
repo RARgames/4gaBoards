@@ -24,6 +24,7 @@ module.exports = {
     const card = await Card.archiveOne(inputs.record.id);
 
     if (card) {
+      await CardCustomField.destroy({ cardId: card.id }); // delete references to card to avoid dangling references
       sails.sockets.broadcast(
         `board:${card.boardId}`,
         'cardDelete',

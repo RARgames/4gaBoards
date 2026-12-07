@@ -22,7 +22,17 @@ import { withPathView, getPathView } from '../../../utils/path-view';
 import CardAddPopup from '../../CardAddPopup';
 import ListAddPopup from '../../ListAddPopup';
 import { Button, ButtonVariant, Icon, IconType, IconSize, Table } from '../../Utils';
-import { NameCellRenderer, LabelsCellRenderer, MembersCellRenderer, ListNameCellRenderer, DueDateCellRenderer, TimerCellRenderer, TasksCellRenderer, ActionsCellRenderer } from './Renderers';
+import {
+  PriorityCellRenderer,
+  NameCellRenderer,
+  LabelsCellRenderer,
+  MembersCellRenderer,
+  ListNameCellRenderer,
+  DueDateCellRenderer,
+  TimerCellRenderer,
+  TasksCellRenderer,
+  ActionsCellRenderer,
+} from './Renderers';
 
 import * as gs from '../../../global.module.scss';
 import * as s from './ListView.module.scss';
@@ -39,6 +49,7 @@ const DEFAULT_COLUMN_VISIBILITY = {
   attachmentsCount: true,
   commentCount: true,
   dueDate: true,
+  priority: true,
   closestDueDate: true,
   timer: true,
   tasks: true,
@@ -269,6 +280,15 @@ const ListView = React.memo(
           enableSorting: true,
           sortFn: sortFunctions.recursiveNameSortFn,
           meta: { headerTitle: t('common.labels') },
+        },
+        {
+          id: 'priority',
+          accessorFn: ({ priority }) => (priority.assignment ? t(`common.priorityValues.${priority.assignment.value}`) : t('common.noPriority')),
+          header: t('common.priority'),
+          cell: PriorityCellRenderer,
+          enableSorting: false,
+          meta: { headerTitle: t('common.priority') },
+          cellProps: { variant: 'card' },
         },
         {
           accessorKey: 'users',

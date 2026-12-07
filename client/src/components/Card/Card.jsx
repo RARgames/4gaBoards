@@ -21,6 +21,7 @@ import DueDateEditPopup from '../DueDateEditPopup';
 import Label from '../Label';
 import LabelsPopup from '../LabelsPopup';
 import MembershipsPopup from '../MembershipsPopup';
+import Priority from '../Priority';
 import Tasks from '../Tasks';
 import Timer from '../Timer';
 import User from '../User';
@@ -52,6 +53,7 @@ const Card = React.memo(
     notificationsTotal,
     users,
     labels,
+    priority,
     tasks,
     description,
     attachmentsCount,
@@ -93,6 +95,7 @@ const Card = React.memo(
     onLabelCreate,
     onLabelUpdate,
     onLabelDelete,
+    onPrioritySelect,
     onTaskUpdate,
     onTaskDuplicate,
     onTaskDelete,
@@ -243,6 +246,8 @@ const Card = React.memo(
       [onUpdate],
     );
 
+    const handlePrioritySelect = useCallback((value) => onPrioritySelect(id, priority, value), [id, priority, onPrioritySelect]);
+
     const handleNameUpdate = useCallback(
       (newName, submitData) => {
         if (newName !== name) {
@@ -311,8 +316,13 @@ const Card = React.memo(
           {notificationsTotal > 9 && <span className={clsx(s.notification, s.notificationFull)}>9+</span>}
         </div>
         {coverUrl && <img src={coverUrl} alt="" className={s.cover} draggable={false} />}
-        {(labels.length > 0 || tasks.length > 0 || description || attachmentsCount > 0 || commentCount > 0 || dueDate || timer || users.length > 0 || userDropPlaceholder) && (
+        {(priority.assignment || labels.length > 0 || tasks.length > 0 || description || attachmentsCount > 0 || commentCount > 0 || dueDate || timer || users.length > 0 || userDropPlaceholder) && (
           <div className={s.details}>
+            {priority.assignment && (
+              <div>
+                <Priority definition={priority.definition} assignment={priority.assignment} variant="card" canEdit={canEdit} wrapperClassName={s.attachment} onSelect={handlePrioritySelect} />
+              </div>
+            )}
             {labels.length > 0 && (
               <span className={s.labels}>
                 {labels.map((label) => (
@@ -483,6 +493,7 @@ const Card = React.memo(
                     name,
                     isCompleted,
                     dueDate,
+                    priority,
                     timer,
                     boardId,
                     listId,
@@ -521,6 +532,7 @@ const Card = React.memo(
                   onLabelCreate={onLabelCreate}
                   onLabelUpdate={onLabelUpdate}
                   onLabelDelete={onLabelDelete}
+                  onPrioritySelect={handlePrioritySelect}
                   position={cardNameEditMode === CardNameEditModes.RIGHT_CLICK ? 'right-start' : 'left-start'}
                   offset={0}
                   hideCloseButton
@@ -557,6 +569,7 @@ Card.propTypes = {
   notificationsTotal: PropTypes.number.isRequired,
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  priority: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   tasks: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   description: PropTypes.string,
   attachmentsCount: PropTypes.number.isRequired,
@@ -598,6 +611,7 @@ Card.propTypes = {
   onLabelCreate: PropTypes.func.isRequired,
   onLabelUpdate: PropTypes.func.isRequired,
   onLabelDelete: PropTypes.func.isRequired,
+  onPrioritySelect: PropTypes.func.isRequired,
   onTaskUpdate: PropTypes.func.isRequired,
   onTaskDuplicate: PropTypes.func.isRequired,
   onTaskDelete: PropTypes.func.isRequired,

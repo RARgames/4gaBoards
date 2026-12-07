@@ -37,6 +37,8 @@ export function* handleSocketReconnect() {
     notifications,
     userPrefs,
     apiClients,
+    customFields,
+    cardCustomFields,
   } = yield call(requests.fetchCore); // TODO: handle error
   yield put(
     actions.handleSocketReconnect(
@@ -63,6 +65,8 @@ export function* handleSocketReconnect() {
       notifications,
       userPrefs,
       apiClients,
+      customFields,
+      cardCustomFields,
     ),
   );
 }

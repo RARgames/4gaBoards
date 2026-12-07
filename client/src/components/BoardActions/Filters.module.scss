@@ -86,4 +86,48 @@
       background: var(--backgroundFilterSelectedHover);
     }
   }
+
+  .priorityFilter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .filterItem {
+      display: flex;
+      margin: 0;
+      min-width: 0;
+    }
+  }
+
+  .priorityItem {
+    display: flex;
+    position: relative;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 24px;
+    padding: 0;
+
+    &:hover .priorityItemValue {
+      opacity: 0.45;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      content: '×';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--text0);
+      font-size: 23px;
+      font-weight: 300;
+      line-height: 24px;
+    }
+  }
+
+  .priorityItemValue {
+    display: flex;
+    max-width: 100%;
+    transition: opacity 100ms ease;
+  }
 }

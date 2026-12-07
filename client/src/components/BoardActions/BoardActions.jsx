@@ -124,6 +124,7 @@ const BoardActions = React.memo(
             boardLabels={labels}
             canEdit={canEdit}
             dueDate={boardSearchParams?.dueDate}
+            priorities={boardSearchParams?.priorities}
             justSelectedDay={boardSearchParams?.justSelectedDay}
             includeTaskDueDates={boardSearchParams?.includeTaskDueDates}
             onlyWithNotifications={boardSearchParams?.onlyWithNotifications}

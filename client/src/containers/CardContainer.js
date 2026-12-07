@@ -12,6 +12,7 @@ const makeMapStateToProps = () => {
   const selectUsersByCardId = selectors.makeSelectUsersByCardId();
   const selectLabelsByCardId = selectors.makeSelectLabelsByCardId();
   const selectTasksByCardId = selectors.makeSelectTasksByCardId();
+  const selectCustomFieldByPreset = selectors.makeSelectCustomFieldByPreset();
   const selectNotificationsTotalByCardId = selectors.makeSelectNotificationsTotalByCardId();
   const selectAttachmentsCountByCardId = selectors.makeSelectAttachmentsCountByCardId();
   const selectClosestDueDateByCardId = selectors.makeSelectClosestTaskDueDateByCardId();
@@ -58,6 +59,7 @@ const makeMapStateToProps = () => {
       users: selectUsersForTaskById(state, task.id),
       activities: selectTaskActivitiesById(state, task.id),
     }));
+    const priority = selectCustomFieldByPreset(state, id, 'priority');
     const notificationsTotal = selectNotificationsTotalByCardId(state, id);
     const attachmentsCount = selectAttachmentsCountByCardId(state, id);
     const closestDueDate = selectClosestDueDateByCardId(state, id);
@@ -86,6 +88,7 @@ const makeMapStateToProps = () => {
       notificationsTotal,
       users,
       labels,
+      priority,
       tasks,
       description,
       attachmentsCount,
@@ -137,6 +140,7 @@ const mapDispatchToProps = (dispatch, { id }) =>
       onTaskUpdate: (taskId, data) => entryActions.updateTask(taskId, data),
       onTaskDuplicate: (taskId) => entryActions.duplicateTask(taskId),
       onTaskDelete: (taskId) => entryActions.deleteTask(taskId),
+      onPrioritySelect: entryActions.setCardPriority,
       onUserToTaskAdd: (userId, taskId, cardId) => entryActions.addUserToTask(userId, taskId, cardId),
       onUserFromTaskRemove: (userId, taskId) => entryActions.removeUserFromTask(userId, taskId),
       onTaskCreate: (data) => entryActions.createTask(id, data),

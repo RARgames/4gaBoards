@@ -42,6 +42,8 @@ const handleProjectManagerCreate = (
   attachments,
   notifications,
   mailTokens,
+  customFields,
+  cardCustomFields,
 ) => ({
   type: ActionTypes.PROJECT_MANAGER_CREATE_HANDLE,
   payload: {
@@ -62,6 +64,8 @@ const handleProjectManagerCreate = (
     attachments,
     notifications,
     mailTokens,
+    customFields,
+    cardCustomFields,
   },
 });
 

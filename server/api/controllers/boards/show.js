@@ -37,6 +37,7 @@ module.exports = {
     const sanitizedUsers = await sails.helpers.users.sanitize(users, currentUser);
 
     const labels = await sails.helpers.boards.getLabels(board.id);
+    const customFields = await sails.helpers.boards.getCustomFields(board.id);
     const lists = await sails.helpers.boards.getLists(board.id);
     const listIds = sails.helpers.utils.mapRecords(lists);
 
@@ -57,6 +58,7 @@ module.exports = {
 
     const cardMemberships = await sails.helpers.cards.getCardMemberships(cardIds);
     const cardLabels = await sails.helpers.cards.getCardLabels(cardIds);
+    const cardCustomFields = await sails.helpers.cards.getCardCustomFields(cardIds);
     const tasks = await sails.helpers.cards.getTasks(cardIds);
     const taskIds = sails.helpers.utils.mapRecords(tasks);
     const taskMemberships = await sails.helpers.cards.getTaskMemberships(taskIds);
@@ -92,6 +94,8 @@ module.exports = {
         tasks,
         taskMemberships,
         attachments,
+        customFields,
+        cardCustomFields,
         projects: [project],
       },
     };

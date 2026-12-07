@@ -7,6 +7,7 @@ import boards from './boards';
 import cards from './cards';
 import comments from './comments';
 import core from './core';
+import customFields from './custom-fields';
 import labels from './labels';
 import lists from './lists';
 import mailTokens from './mail-tokens';
@@ -31,6 +32,7 @@ export default {
   ...cards,
   ...comments,
   ...core,
+  ...customFields,
   ...labels,
   ...lists,
   ...mailTokens,

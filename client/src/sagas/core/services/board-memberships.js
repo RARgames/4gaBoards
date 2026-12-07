@@ -60,6 +60,8 @@ export function* handleBoardMembershipCreate(boardMembership) {
   let attachments;
   let notifications;
   let projectMembership;
+  let customFields;
+  let cardCustomFields;
 
   if (isCurrentUser) {
     let board2;
@@ -88,7 +90,22 @@ export function* handleBoardMembershipCreate(boardMembership) {
     } catch {} // eslint-disable-line no-empty
 
     if (body && body.project && body.project.id === board2.projectId) {
-      ({ project, board: board1, users: users2, boardMemberships: boardMemberships2, labels, lists, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments } = body);
+      ({
+        project,
+        board: board1,
+        users: users2,
+        boardMemberships: boardMemberships2,
+        labels,
+        lists,
+        cards,
+        cardMemberships,
+        cardLabels,
+        tasks,
+        taskMemberships,
+        attachments,
+        customFields,
+        cardCustomFields,
+      } = body);
 
       if (body.card) {
         notifications = yield select(selectors.selectNotificationsByCardId, body.card.id);
@@ -126,6 +143,8 @@ export function* handleBoardMembershipCreate(boardMembership) {
       taskMemberships,
       attachments,
       notifications,
+      customFields,
+      cardCustomFields,
     ),
   );
 }
