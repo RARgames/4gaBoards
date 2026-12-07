@@ -25,6 +25,7 @@ module.exports = {
 
     if (list) {
       await MailToken.destroy({ listId: list.id });
+      await Card.archive({ listId: list.id });
 
       sails.sockets.broadcast(
         `board:${list.boardId}`,
@@ -50,6 +51,7 @@ module.exports = {
       });
 
       await sails.helpers.boards.updateMeta.with({ id: list.boardId, currentUser, skipMetaUpdate });
+      await sails.helpers.boards.updateStats.with({ boardId: list.boardId });
     }
 
     return list;
