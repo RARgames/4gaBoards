@@ -9,10 +9,12 @@ module.exports = {
     p256dh: {
       type: 'string',
       required: true,
+      columnName: 'p_256_dh',
     },
     auth: {
       type: 'string',
       required: true,
+      columnName: 'auth',
     },
     userAgent: {
       type: 'string',
