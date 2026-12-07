@@ -24,6 +24,8 @@ export default class extends BaseModel {
     syncSsoDataOnAuth: attr(),
     syncSsoAdminOnAuth: attr(),
     allowedRegisterDomains: attr(),
+    pushNotificationsAvailable: attr(),
+    pushNotificationsPublicKey: attr(),
     demoMode: attr(),
     createdAt: attr(),
     createdById: fk({

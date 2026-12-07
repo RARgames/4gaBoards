@@ -19,6 +19,7 @@ import PropTypes from 'prop-types';
 
 import { CardNameEditModes, ThemeShapes, Themes, NotificationsDeliveryModes } from '../../../constants/Enums';
 import { useForm } from '../../../hooks';
+import { isPushNotificationSupported } from '../../../utils/push-notifications';
 import { Table } from '../../Utils';
 import CustomThemeButton from './CustomThemeButton';
 import NotificationTypesSelector from './NotificationTypesSelector';
@@ -57,11 +58,12 @@ const PreferencesSettings = React.memo(
     showFullDueDates,
     theme,
     themeShape,
-    onUpdate,
+    pushNotificationsAvailable,
     emailNotificationsEnabled,
     emailNotificationsTypes,
     emailNotificationsDeliveryMode,
     emailNotificationsMarkReadAsDelivered,
+    pushNotificationsEnabled,
     notificationTypes,
     suppressedSystemNotificationTags,
     selfAssignBySpacebar,
@@ -69,6 +71,8 @@ const PreferencesSettings = React.memo(
     cardNameEditMode,
     autoCapitalizeCardTitle,
     completeTasksWithCard,
+    onUpdate,
+    onPushNotificationsUpdate,
   }) => {
     const [t] = useTranslation();
     const tableRef = useRef(null);
@@ -304,6 +308,10 @@ const PreferencesSettings = React.memo(
         emailNotificationsEnabled: !emailNotificationsEnabled,
       });
     }, [onUpdate, emailNotificationsEnabled]);
+
+    const handlePushNotificationsEnabledChange = useCallback(() => {
+      onPushNotificationsUpdate(!pushNotificationsEnabled);
+    }, [onPushNotificationsUpdate, pushNotificationsEnabled]);
 
     const handleNotificationTypesChange = useCallback(
       (value) => {
@@ -599,6 +607,19 @@ const PreferencesSettings = React.memo(
             description: t('common.descriptionNotificationTypes'),
             group: Groups.NOTIFICATIONS,
           },
+          pushNotificationsAvailable &&
+            isPushNotificationSupported() && {
+              id: 'pushNotificationsEnabled',
+              preferences: t('common.pushNotifications'),
+              modifySettings: pushNotificationsEnabled,
+              modifySettingsProps: {
+                onChange: handlePushNotificationsEnabledChange,
+                title: t('common.toggleItem', { item: t('common.pushNotifications', { postProcess: 'lowercase' }) }),
+              },
+              currentValue: pushNotificationsEnabled ? t('common.enabled') : t('common.disabled'),
+              description: '',
+              group: Groups.NOTIFICATIONS,
+            },
           {
             id: 'suppressedSystemNotificationTags',
             preferences: t('common.suppressedSystemNotificationTags'),
@@ -718,6 +739,9 @@ const PreferencesSettings = React.memo(
         selectedNotificationTypes,
         handleNotificationTypesChange,
         notificationTypesOptions,
+        pushNotificationsAvailable,
+        pushNotificationsEnabled,
+        handlePushNotificationsEnabledChange,
         suppressedSystemNotificationTagsData.text,
         handleSuppressedSystemNotificationTagsSubmit,
         handleSuppressedSystemNotificationTagsFieldChange,
@@ -882,11 +906,12 @@ PreferencesSettings.propTypes = {
   showFullDueDates: PropTypes.bool.isRequired,
   theme: PropTypes.string.isRequired,
   themeShape: PropTypes.string.isRequired,
-  onUpdate: PropTypes.func.isRequired,
+  pushNotificationsAvailable: PropTypes.bool.isRequired,
   emailNotificationsEnabled: PropTypes.bool.isRequired,
   emailNotificationsTypes: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   emailNotificationsDeliveryMode: PropTypes.string.isRequired,
   emailNotificationsMarkReadAsDelivered: PropTypes.bool.isRequired,
+  pushNotificationsEnabled: PropTypes.bool.isRequired,
   notificationTypes: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   suppressedSystemNotificationTags: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   selfAssignBySpacebar: PropTypes.bool.isRequired,
@@ -894,6 +919,8 @@ PreferencesSettings.propTypes = {
   cardNameEditMode: PropTypes.oneOf(Object.values(CardNameEditModes)).isRequired,
   autoCapitalizeCardTitle: PropTypes.bool.isRequired,
   completeTasksWithCard: PropTypes.bool.isRequired,
+  onUpdate: PropTypes.func.isRequired,
+  onPushNotificationsUpdate: PropTypes.func.isRequired,
 };
 
 PreferencesSettings.defaultProps = {

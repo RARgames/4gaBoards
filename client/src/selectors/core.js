@@ -12,6 +12,8 @@ export const selectIsCoreInitializing = ({ core: { isInitializing } }) => isInit
 
 export const selectIsLogouting = ({ core: { isLogouting } }) => isLogouting;
 
+export const selectIsPushNotificationsEnabled = ({ core: { pushNotificationsEnabled } }) => pushNotificationsEnabled;
+
 export const selectCoreSettings = createSelector(orm, ({ Core }) => {
   let coreModel = Core.withId(0);
 
@@ -39,6 +41,8 @@ export const selectCoreSettings = createSelector(orm, ({ Core }) => {
       demoMode: false,
       mailServiceAvailable: false,
       mailServiceInboundEmail: '',
+      pushNotificationsAvailable: false,
+      pushNotificationsPublicKey: undefined,
     };
     return coreModel;
   }
@@ -233,6 +237,7 @@ export const selectUsersNotificationsTotal = makeSelectUsersNotificationsTotal()
 export default {
   selectIsCoreInitializing,
   selectIsLogouting,
+  selectIsPushNotificationsEnabled,
   selectCoreSettings,
   selectNextProjectPosition,
   selectNextBoardPosition,

@@ -100,6 +100,7 @@ module.exports = {
               systemTargetUsers: systemNotification.targetUsers,
             },
           });
+          await sails.helpers.notifications.sendPush.with({ notification: created, systemNotification });
           createdCount += 1;
         } catch (err) {
           sails.log.error(`SystemNotifications: Failed to create notification for user ${user.id}:`, err);

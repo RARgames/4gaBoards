@@ -521,6 +521,7 @@ export default {
       projects_title_other: '{{count}} Проектов',
       projectSettings: 'Настройки проекта',
       published: 'Опубликовано',
+      pushNotifications: 'Push-уведомления',
       reason: 'Причина: {{reason}}',
       refactor: 'Рефакторинг',
       regenerateSecret: 'Перегенерировать секрет',

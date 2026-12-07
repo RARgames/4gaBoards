@@ -68,6 +68,10 @@ module.exports.custom = {
 
   mailServiceAvailable: false,
   mailServiceInboundEmail: process.env.MAIL_SERVICE_INBOUND_EMAIL,
+  pushNotificationsPublicKey: process.env.PUSH_NOTIFICATIONS_PUBLIC_KEY,
+  pushNotificationsPrivateKey: process.env.PUSH_NOTIFICATIONS_PRIVATE_KEY,
+  pushNotificationsSubject: process.env.PUSH_NOTIFICATIONS_SUBJECT,
+  pushNotificationsTtl: Math.min(Math.max(parseInt(process.env.PUSH_NOTIFICATIONS_TTL, 10) || 60 * 60, 1), 4 * 7 * 24 * 60 * 60),
   notificationsInternalApiClientLabel: 'internal:4gaBoardsNotifications',
   notificationsInternalApiClientPermissions: [
     'mail-tokens.get-list-id',

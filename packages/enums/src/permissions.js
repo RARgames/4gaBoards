@@ -118,6 +118,9 @@ const Permissions = {
   NOTIFICATION_MARK_ALL_AS: 'notifications.mark-all-as',
   NOTIFICATION_DELETE: 'notifications.delete',
   NOTIFICATION_DELETE_ALL: 'notifications.delete-all',
+  NOTIFICATION_PUSH_STATUS: 'notifications.push-status',
+  NOTIFICATION_PUSH_SUBSCRIBE: 'notifications.push-subscribe',
+  NOTIFICATION_PUSH_UNSUBSCRIBE: 'notifications.push-unsubscribe',
   NOTIFICATION_SUBMIT_SYSTEM_NOTIFICATION_RESPONSE: 'notifications.submit-system-notification-response',
 
   ATTACHMENT_DOWNLOAD: 'attachments.download',

@@ -60,6 +60,13 @@ const logout = () => ({
   payload: {},
 });
 
+const updatePushNotificationsDevice = (enabled) => ({
+  type: ActionTypes.PUSH_NOTIFICATIONS_DEVICE_UPDATE,
+  payload: {
+    enabled,
+  },
+});
+
 logout.invalidateAccessToken = () => ({
   type: ActionTypes.LOGOUT__ACCESS_TOKEN_INVALIDATE,
   payload: {},
@@ -104,6 +111,7 @@ const handleCoreSettingsUpdate = (data) => ({
 export default {
   initializeCore,
   logout,
+  updatePushNotificationsDevice,
   fetchCoreSettingsPublic,
   updateCoreSettings,
   handleCoreSettingsUpdate,

@@ -40,6 +40,8 @@ module.exports = {
         demoMode: sails.config.custom.demoMode,
         mailServiceAvailable: sails.config.custom.mailServiceAvailable,
         mailServiceInboundEmail: sails.config.custom.mailServiceInboundEmail,
+        pushNotificationsPublicKey: sails.config.custom.pushNotificationsPublicKey,
+        pushNotificationsAvailable: !!(sails.config.custom.pushNotificationsPublicKey && sails.config.custom.pushNotificationsPrivateKey),
         hyperdxEnabled: sails.config.custom.hyperdxEnabled,
         hyperdxApiKey: sails.config.custom.hyperdxApiKey,
         hyperdxInstanceName: sails.config.custom.hyperdxInstanceName,

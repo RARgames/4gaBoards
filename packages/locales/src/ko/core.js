@@ -476,6 +476,7 @@ export default {
       projects_title_other: '프로젝트 {{count}}개',
       projectSettings: '프로젝트 설정',
       published: '게시됨',
+      pushNotifications: '푸시 알림',
       reason: '사유: {{reason}}',
       refactor: '리팩터링',
       regenerateSecret: '시크릿 재생성',

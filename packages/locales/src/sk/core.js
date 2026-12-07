@@ -506,6 +506,7 @@ export default {
       projects_title_other: '{{count}} Projektov',
       projectSettings: 'Nastavenia projektu',
       published: 'Publikované',
+      pushNotifications: 'Push oznámenia',
       reason: 'Dôvod: {{reason}}',
       refactor: 'Refaktoring',
       regenerateSecret: 'Znovu vygenerovať tajomstvo',

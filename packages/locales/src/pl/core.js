@@ -506,6 +506,7 @@ export default {
       projects_title_one: '{{count}} projekt',
       projectSettings: 'Ustawienia projektu',
       published: 'Opublikowane',
+      pushNotifications: 'Powiadomienia push',
       reason: 'Powód: {{reason}}',
       refactor: 'Refaktoryzacja',
       regenerateSecret: 'Regeneruj sekret',

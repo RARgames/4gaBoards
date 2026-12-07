@@ -63,6 +63,8 @@ module.exports = {
       item: notification,
     });
 
+    await sails.helpers.notifications.sendPush.with({ notification, action: values.action });
+
     if (markAsDelivered) return notification;
 
     const mode = userPrefs.emailNotificationsDeliveryMode;

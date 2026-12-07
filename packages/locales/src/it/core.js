@@ -491,6 +491,7 @@ export default {
       projects_title_other: '{{count}} Progetti',
       projectSettings: 'Impostazioni progetto',
       published: 'Pubblicato',
+      pushNotifications: 'Notifiche push',
       reason: 'Motivo: {{reason}}',
       refactor: 'Refactoring',
       regenerateSecret: 'Rigenera Segreto',

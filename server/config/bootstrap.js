@@ -10,6 +10,7 @@
  */
 const { setupNotifications } = require('./notifications');
 const { setupOIDC } = require('./passport');
+const { setupPushNotifications } = require('./push-notifications');
 const { setupSharp } = require('./sharp');
 const { setupSystemNotifications } = require('./system-notifications');
 
@@ -18,4 +19,5 @@ module.exports.bootstrap = async () => {
   setupOIDC();
   setupNotifications();
   setupSystemNotifications();
+  await setupPushNotifications();
 };

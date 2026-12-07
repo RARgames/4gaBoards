@@ -66,6 +66,16 @@ module.exports = {
       allowNull: true,
       columnName: 'system_notification_responses_private_key',
     },
+    pushNotificationsPublicKey: {
+      type: 'string',
+      allowNull: true,
+      columnName: 'push_notifications_public_key',
+    },
+    pushNotificationsPrivateKey: {
+      type: 'string',
+      allowNull: true,
+      columnName: 'push_notifications_private_key',
+    },
 
     //  ╔═╗╔╦╗╔╗ ╔═╗╔╦╗╔═╗
     //  ║╣ ║║║╠╩╗║╣  ║║╚═╗
@@ -88,6 +98,6 @@ module.exports = {
   tableName: 'core',
 
   customToJSON() {
-    return _.omit(this, ['instanceId', 'systemNotificationsPublicKey', 'systemNotificationResponsesPublicKey', 'systemNotificationResponsesPrivateKey']);
+    return _.omit(this, ['instanceId', 'systemNotificationsPublicKey', 'systemNotificationResponsesPublicKey', 'systemNotificationResponsesPrivateKey', 'pushNotificationsPrivateKey']);
   },
 };

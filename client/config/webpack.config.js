@@ -609,6 +609,7 @@ module.exports = function (webpackEnv) {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: 'index.html',
           navigateFallbackDenylist: [/\/[^/]+\.[^/]+$/, /\/(?:api|auth|attachments|exports|socket\.io)(?:\/|$)/],
+          importScripts: ['push-notifications.js'],
         }),
       // TypeScript type checking
       useTypeScript &&

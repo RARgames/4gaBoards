@@ -491,6 +491,7 @@ export default {
       projects_title_other: '{{count}} ta Loyiha',
       projectSettings: 'Loyiha sozlamalari',
       published: 'Nashr etilgan',
+      pushNotifications: 'Push-bildirishnomalar',
       reason: 'Sabab: {{reason}}',
       refactor: 'Refaktor',
       regenerateSecret: 'Sirni qayta yaratish',

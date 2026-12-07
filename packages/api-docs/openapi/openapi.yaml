@@ -4197,6 +4197,133 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
       security: []
+  /api/notifications/push-subscription:
+    get:
+      tags:
+        - notifications
+      summary: Get push notification subscription status
+      operationId: notificationsPushStatus
+      parameters:
+        - name: endpoint
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uri
+      responses:
+        '200':
+          description: Subscription status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [item]
+                properties:
+                  item:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
+    post:
+      tags:
+        - notifications
+      summary: Save a push notification subscription
+      operationId: notificationsPushSubscribe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - subscription
+              properties:
+                subscription:
+                  type: object
+                  required:
+                    - endpoint
+                    - keys
+                  properties:
+                    endpoint:
+                      type: string
+                      format: uri
+                    expirationTime:
+                      type: [number, 'null']
+                    keys:
+                      type: object
+                      required: [p256dh, auth]
+                      properties:
+                        p256dh:
+                          type: string
+                        auth:
+                          type: string
+      responses:
+        '200':
+          description: Subscription saved
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [item]
+                properties:
+                  item:
+                    type: object
+                    required: [id, endpoint]
+                    properties:
+                      id:
+                        type: string
+                      endpoint:
+                        type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
+    delete:
+      tags:
+        - notifications
+      summary: Remove a push notification subscription
+      operationId: notificationsPushUnsubscribe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [endpoint]
+              properties:
+                endpoint:
+                  type: string
+                  format: uri
+      responses:
+        '200':
+          description: Subscription removed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success]
+                properties:
+                  success:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
   /api/notifications/{id}/submit-system-notification-response:
     post:
       tags:

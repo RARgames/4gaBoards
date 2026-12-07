@@ -5,6 +5,7 @@ import { LOCATION_CHANGE_HANDLE } from '../lib/redux-router';
 const initialState = {
   isInitializing: true,
   isLogouting: false,
+  pushNotificationsEnabled: false,
   currentModal: null,
 };
 
@@ -21,6 +22,11 @@ export default (state = initialState, { type, payload }) => {
       return {
         ...state,
         isInitializing: false,
+      };
+    case ActionTypes.PUSH_NOTIFICATIONS_DEVICE_UPDATE:
+      return {
+        ...state,
+        pushNotificationsEnabled: payload.enabled,
       };
     case ActionTypes.LOGOUT__ACCESS_TOKEN_INVALIDATE:
       return {

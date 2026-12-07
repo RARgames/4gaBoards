@@ -5,6 +5,7 @@ import api from '../../../api';
 import i18n from '../../../i18n';
 import selectors from '../../../selectors';
 import { initializeHyperDX, setHyperDXUserInfo } from '../../../utils/hyperdx-init';
+import { getPushNotificationsEndpoint } from '../../../utils/push-notifications';
 import request from '../request';
 import requests from '../requests';
 
@@ -40,6 +41,13 @@ export function* initializeCore() {
   yield call(i18n.loadCoreLocale);
 
   setHyperDXUserInfo(user.id, user.email, user.username);
+  const endpoint = yield call(getPushNotificationsEndpoint);
+  let pushNotificationsEnabled = false;
+  if (endpoint) {
+    const { item } = yield call(request, api.getPushNotificationsStatus, endpoint);
+    pushNotificationsEnabled = item;
+  }
+  yield put(actions.updatePushNotificationsDevice(pushNotificationsEnabled));
 
   yield put(
     actions.initializeCore(

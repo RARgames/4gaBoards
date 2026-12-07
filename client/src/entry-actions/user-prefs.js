@@ -14,7 +14,15 @@ const handleUserPrefsUpdate = (userPrefs) => ({
   },
 });
 
+const updateCurrentUserPushNotifications = (enabled) => ({
+  type: EntryActionTypes.CURRENT_USER_PUSH_NOTIFICATIONS_UPDATE,
+  payload: {
+    enabled,
+  },
+});
+
 export default {
   updateCurrentUserPrefs,
   handleUserPrefsUpdate,
+  updateCurrentUserPushNotifications,
 };

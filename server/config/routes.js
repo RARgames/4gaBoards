@@ -131,6 +131,9 @@ module.exports.routes = {
   'PATCH /api/notifications': 'notifications/mark-all-as',
   'DELETE /api/notifications/:ids': 'notifications/delete',
   'DELETE /api/notifications': 'notifications/delete-all',
+  'GET /api/notifications/push-subscription': 'notifications/push-status',
+  'POST /api/notifications/push-subscription': 'notifications/push-subscribe',
+  'DELETE /api/notifications/push-subscription': 'notifications/push-unsubscribe',
   'POST /api/notifications/receive-system-notification': 'notifications/receive-system-notification',
   'POST /api/notifications/:id/submit-system-notification-response': 'notifications/submit-system-notification-response',
 

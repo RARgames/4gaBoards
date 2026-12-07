@@ -36,10 +36,13 @@ const mapStateToProps = (state) => {
     completeTasksWithCard,
   } = selectors.selectCurrentUserPrefs(state);
   const { isAdmin, isVerified } = selectors.selectCurrentUser(state);
+  const { pushNotificationsAvailable } = selectors.selectCoreSettings(state);
+  const pushNotificationsEnabled = selectors.selectIsPushNotificationsEnabled(state);
 
   return {
     isAdmin,
     isVerified,
+    pushNotificationsAvailable,
     language,
     subscribeToOwnCards,
     subscribeToNewBoards,
@@ -60,6 +63,7 @@ const mapStateToProps = (state) => {
     emailNotificationsTypes,
     emailNotificationsDeliveryMode,
     emailNotificationsMarkReadAsDelivered,
+    pushNotificationsEnabled,
     notificationTypes,
     suppressedSystemNotificationTags,
     selfAssignBySpacebar,
@@ -74,6 +78,7 @@ const mapDispatchToProps = (dispatch) =>
   bindActionCreators(
     {
       onUpdate: entryActions.updateCurrentUserPrefs,
+      onPushNotificationsUpdate: entryActions.updateCurrentUserPushNotifications,
     },
     dispatch,
   );

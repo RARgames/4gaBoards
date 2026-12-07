@@ -491,6 +491,7 @@ export default {
       projects_title_other: '{{count}} Projekt',
       projectSettings: 'Projektinställningar',
       published: 'Publicerad',
+      pushNotifications: 'Pushnotiser',
       reason: 'Orsak: {{reason}}',
       refactor: 'Refaktorering',
       regenerateSecret: 'Generera om hemlighet',

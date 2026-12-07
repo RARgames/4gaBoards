@@ -51,6 +51,12 @@ const submitSystemNotificationResponse = (id, answer, headers) =>
     item: transformNotification(body.item),
   }));
 
+const getPushNotificationsStatus = (endpoint, headers) => socket.get('/notifications/push-subscription', { endpoint }, headers);
+
+const subscribePushNotifications = (subscription, headers) => socket.post('/notifications/push-subscription', { subscription }, headers);
+
+const unsubscribePushNotifications = (endpoint, headers) => socket.delete('/notifications/push-subscription', { endpoint }, headers);
+
 /* Event handlers */
 
 const makeHandleNotificationCreate = (next) => (body) => {
@@ -79,6 +85,9 @@ export default {
   deleteNotifications,
   deleteAllNotifications,
   submitSystemNotificationResponse,
+  getPushNotificationsStatus,
+  subscribePushNotifications,
+  unsubscribePushNotifications,
   makeHandleNotificationCreate,
   makeHandleNotificationUpdate,
   makeHandleMarkAllNotificationsAs,
