@@ -53,7 +53,7 @@ const submitSystemNotificationResponse = (id, answer, headers) =>
 
 const getPushNotificationsStatus = (endpoint, headers) => socket.get('/notifications/push-subscription', { endpoint }, headers);
 
-const subscribePushNotifications = (subscription, headers) => socket.post('/notifications/push-subscription', { subscription }, headers);
+const subscribePushNotifications = (subscription, headers, previousEndpoint) => socket.post('/notifications/push-subscription', { subscription, previousEndpoint }, headers);
 
 const unsubscribePushNotifications = (endpoint, headers) => socket.delete('/notifications/push-subscription', { endpoint }, headers);
 

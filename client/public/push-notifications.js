@@ -41,3 +41,34 @@ self.addEventListener('notificationclick', (event) => {
     }),
   );
 });
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const renewSubscription = async () => {
+    const oldSubscription = event.oldSubscription;
+    const subscription =
+      event.newSubscription ||
+      (await self.registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: oldSubscription?.options.applicationServerKey,
+      }));
+
+    const response = await fetch(new URL('api/notifications/push-subscription', self.registration.scope), {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-4gaBoards-Request': '1',
+      },
+      body: JSON.stringify({
+        previousEndpoint: oldSubscription?.endpoint,
+        subscription: subscription.toJSON(),
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to renew push subscription: ${response.status}`);
+    }
+  };
+
+  event.waitUntil(renewSubscription());
+});

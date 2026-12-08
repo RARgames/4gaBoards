@@ -62,11 +62,12 @@ module.exports = {
     }
 
     const iconUrl = new URL('4gaboards192w.png', `${sails.config.custom.clientUrl}/`).toString();
+    const badgeUrl = new URL('4gaboards-badge.png', `${sails.config.custom.clientUrl}/`).toString();
     const payload = JSON.stringify({
       title,
       body,
       icon: iconUrl,
-      badge: iconUrl,
+      badge: badgeUrl,
       tag: `4gaboards-notification-${inputs.notification.id}`,
       url,
     });

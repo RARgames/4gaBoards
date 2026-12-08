@@ -21,6 +21,10 @@ module.exports = {
       required: true,
       custom: subscriptionValidator,
     },
+    previousEndpoint: {
+      type: 'string',
+      isNotEmptyString: true,
+    },
   },
 
   exits: {
@@ -43,6 +47,13 @@ module.exports = {
 
     const existing = await PushSubscription.findOne({ endpoint: inputs.subscription.endpoint });
     const item = existing ? await PushSubscription.updateOne({ id: existing.id }).set(values) : await PushSubscription.create(values).fetch();
+
+    if (inputs.previousEndpoint && inputs.previousEndpoint !== item.endpoint) {
+      await PushSubscription.destroy({
+        userId: currentUser.id,
+        endpoint: inputs.previousEndpoint,
+      });
+    }
 
     return {
       item: {

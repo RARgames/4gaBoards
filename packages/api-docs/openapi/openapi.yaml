@@ -4243,6 +4243,9 @@ paths:
               required:
                 - subscription
               properties:
+                previousEndpoint:
+                  type: string
+                  format: uri
                 subscription:
                   type: object
                   required:

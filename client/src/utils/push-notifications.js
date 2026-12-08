@@ -21,6 +21,8 @@ const getPushNotificationsSubscription = async () => {
   return registration.pushManager.getSubscription();
 };
 
+export const getPushNotificationsSubscriptionData = async () => (await getPushNotificationsSubscription())?.toJSON() || null;
+
 export const getPushNotificationsEndpoint = async () => (await getPushNotificationsSubscription())?.endpoint || null;
 
 export const subscribeToPushNotifications = async (publicKey) => {

@@ -1,13 +1,29 @@
-import { call, put, select, take } from 'redux-saga/effects';
+import { call, fork, put, select, take } from 'redux-saga/effects';
 
 import actions from '../../../actions';
 import api from '../../../api';
 import i18n from '../../../i18n';
 import selectors from '../../../selectors';
 import { initializeHyperDX, setHyperDXUserInfo } from '../../../utils/hyperdx-init';
-import { getPushNotificationsEndpoint } from '../../../utils/push-notifications';
+import { getPushNotificationsSubscriptionData } from '../../../utils/push-notifications';
 import request from '../request';
 import requests from '../requests';
+
+function* reconcilePushNotificationsSubscription() {
+  try {
+    const subscription = yield call(getPushNotificationsSubscriptionData);
+    if (!subscription) return;
+
+    const { item } = yield call(request, api.getPushNotificationsStatus, subscription.endpoint);
+    if (!item) {
+      yield call(request, api.subscribePushNotifications, subscription);
+    }
+
+    yield put(actions.updatePushNotificationsDevice(true));
+  } catch (error) {
+    console.error('Failed to reconcile push notification subscription:', error); // eslint-disable-line no-console
+  }
+}
 
 export function* initializeCore() {
   const {
@@ -41,13 +57,6 @@ export function* initializeCore() {
   yield call(i18n.loadCoreLocale);
 
   setHyperDXUserInfo(user.id, user.email, user.username);
-  const endpoint = yield call(getPushNotificationsEndpoint);
-  let pushNotificationsEnabled = false;
-  if (endpoint) {
-    const { item } = yield call(request, api.getPushNotificationsStatus, endpoint);
-    pushNotificationsEnabled = item;
-  }
-  yield put(actions.updatePushNotificationsDevice(pushNotificationsEnabled));
 
   yield put(
     actions.initializeCore(
@@ -77,6 +86,8 @@ export function* initializeCore() {
       boardTemplates,
     ),
   );
+
+  yield fork(reconcilePushNotificationsSubscription);
 }
 
 export function* changeCoreLanguage(language) {
