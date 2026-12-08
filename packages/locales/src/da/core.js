@@ -492,6 +492,7 @@ export default {
       projectSettings: 'Projektindstillinger',
       published: 'Udgivet',
       pushNotifications: 'Push-meddelelser',
+      pushNotificationsUnavailable: 'Push-meddelelser er ikke tilgængelige på denne enhed',
       reason: 'Årsag: {{reason}}',
       refactor: 'Refaktorering',
       regenerateSecret: 'Genskab hemmelighed',

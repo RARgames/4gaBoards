@@ -522,6 +522,7 @@ export default {
       projectSettings: 'Настройки проекта',
       published: 'Опубликовано',
       pushNotifications: 'Push-уведомления',
+      pushNotificationsUnavailable: 'Push-уведомления недоступны на этом устройстве',
       reason: 'Причина: {{reason}}',
       refactor: 'Рефакторинг',
       regenerateSecret: 'Перегенерировать секрет',

@@ -492,6 +492,7 @@ export default {
       projectSettings: 'Loyiha sozlamalari',
       published: 'Nashr etilgan',
       pushNotifications: 'Push-bildirishnomalar',
+      pushNotificationsUnavailable: 'Bu qurilmada push-bildirishnomalar mavjud emas',
       reason: 'Sabab: {{reason}}',
       refactor: 'Refaktor',
       regenerateSecret: 'Sirni qayta yaratish',

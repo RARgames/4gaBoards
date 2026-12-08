@@ -507,6 +507,7 @@ export default {
       projectSettings: 'Nastavenia projektu',
       published: 'Publikované',
       pushNotifications: 'Push oznámenia',
+      pushNotificationsUnavailable: 'Push oznámenia nie sú na tomto zariadení k dispozícii',
       reason: 'Dôvod: {{reason}}',
       refactor: 'Refaktoring',
       regenerateSecret: 'Znovu vygenerovať tajomstvo',

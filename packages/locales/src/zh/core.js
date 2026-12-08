@@ -477,6 +477,7 @@ export default {
       projectSettings: '项目设置',
       published: '已发布',
       pushNotifications: '推送通知',
+      pushNotificationsUnavailable: '此设备上无法使用推送通知',
       reason: '原因: {{reason}}',
       refactor: '重构',
       regenerateSecret: '重新生成密钥',

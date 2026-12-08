@@ -492,6 +492,7 @@ export default {
       projectSettings: 'Paramètres du projet',
       published: 'Publié',
       pushNotifications: 'Notifications push',
+      pushNotificationsUnavailable: 'Les notifications push ne sont pas disponibles sur cet appareil',
       reason: 'Raison : {{reason}}',
       refactor: 'Refactorisation',
       regenerateSecret: 'Régénérer le secret',

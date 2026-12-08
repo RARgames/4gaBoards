@@ -607,19 +607,19 @@ const PreferencesSettings = React.memo(
             description: t('common.descriptionNotificationTypes'),
             group: Groups.NOTIFICATIONS,
           },
-          pushNotificationsAvailable &&
-            isPushNotificationSupported() && {
-              id: 'pushNotificationsEnabled',
-              preferences: t('common.pushNotifications'),
-              modifySettings: pushNotificationsEnabled,
-              modifySettingsProps: {
-                onChange: handlePushNotificationsEnabledChange,
-                title: t('common.toggleItem', { item: t('common.pushNotifications', { postProcess: 'lowercase' }) }),
-              },
-              currentValue: pushNotificationsEnabled ? t('common.enabled') : t('common.disabled'),
-              description: '',
-              group: Groups.NOTIFICATIONS,
+          pushNotificationsAvailable && {
+            id: 'pushNotificationsEnabled',
+            preferences: t('common.pushNotifications'),
+            modifySettings: pushNotificationsEnabled,
+            modifySettingsProps: {
+              onChange: handlePushNotificationsEnabledChange,
+              title: !isPushNotificationSupported() ? t('common.pushNotificationsUnavailable') : t('common.toggleItem', { item: t('common.pushNotifications', { postProcess: 'lowercase' }) }),
+              disabled: !isPushNotificationSupported(),
             },
+            currentValue: pushNotificationsEnabled ? t('common.enabled') : t('common.disabled'),
+            description: '',
+            group: Groups.NOTIFICATIONS,
+          },
           {
             id: 'suppressedSystemNotificationTags',
             preferences: t('common.suppressedSystemNotificationTags'),

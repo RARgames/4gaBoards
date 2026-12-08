@@ -492,6 +492,7 @@ export default {
       projectSettings: 'Projektinställningar',
       published: 'Publicerad',
       pushNotifications: 'Pushnotiser',
+      pushNotificationsUnavailable: 'Pushnotiser är inte tillgängliga på den här enheten',
       reason: 'Orsak: {{reason}}',
       refactor: 'Refaktorering',
       regenerateSecret: 'Generera om hemlighet',

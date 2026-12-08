@@ -477,6 +477,7 @@ export default {
       projectSettings: '프로젝트 설정',
       published: '게시됨',
       pushNotifications: '푸시 알림',
+      pushNotificationsUnavailable: '이 기기에서는 푸시 알림을 사용할 수 없습니다',
       reason: '사유: {{reason}}',
       refactor: '리팩터링',
       regenerateSecret: '시크릿 재생성',

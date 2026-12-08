@@ -507,6 +507,7 @@ export default {
       projectSettings: 'Ustawienia projektu',
       published: 'Opublikowane',
       pushNotifications: 'Powiadomienia push',
+      pushNotificationsUnavailable: 'Powiadomienia push nie są dostępne na tym urządzeniu',
       reason: 'Powód: {{reason}}',
       refactor: 'Refaktoryzacja',
       regenerateSecret: 'Regeneruj sekret',

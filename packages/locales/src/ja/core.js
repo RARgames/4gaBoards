@@ -477,6 +477,7 @@ export default {
       projectSettings: 'プロジェクト設定',
       published: '公開済み',
       pushNotifications: 'プッシュ通知',
+      pushNotificationsUnavailable: 'このデバイスではプッシュ通知を利用できません',
       reason: '理由: {{reason}}',
       refactor: 'リファクタリング',
       regenerateSecret: 'シークレットを再生成',
