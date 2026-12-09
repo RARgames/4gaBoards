@@ -13,6 +13,7 @@ const publicUrls = getPublicUrls();
 module.exports.custom = {
   baseUrl: process.env.BASE_URL,
   clientUrl: process.env.CLIENT_URL || (process.env.NODE_ENV === 'production' ? process.env.BASE_URL : 'http://localhost:3000'),
+  mobileClientUrl: getPublicUrls({ CLIENT_URLS: process.env.CLIENT_URLS })[0],
   publicUrls,
   instanceName: process.env.INSTANCE_NAME || '4gaboards.com',
 

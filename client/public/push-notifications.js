@@ -45,11 +45,31 @@ self.addEventListener('notificationclick', (event) => {
 self.addEventListener('pushsubscriptionchange', (event) => {
   const renewSubscription = async () => {
     const oldSubscription = event.oldSubscription;
+    const coreResponse = await fetch(new URL('api/core', self.registration.scope), {
+      credentials: 'same-origin',
+      headers: {
+        'X-4gaBoards-Request': '1',
+      },
+    });
+    if (!coreResponse.ok) {
+      throw new Error(`Failed to fetch push configuration: ${coreResponse.status}`);
+    }
+
+    const { item: core } = await coreResponse.json();
+    if (!core?.pushNotificationsPublicKey) {
+      throw new Error('Push notifications are not configured');
+    }
+
+    const encodedKey = core.pushNotificationsPublicKey;
+    const padding = '='.repeat((4 - (encodedKey.length % 4)) % 4);
+    const base64 = (encodedKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const rawKey = self.atob(base64);
+    const applicationServerKey = Uint8Array.from(rawKey, (character) => character.charCodeAt(0));
     const subscription =
       event.newSubscription ||
       (await self.registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: oldSubscription?.options.applicationServerKey,
+        applicationServerKey,
       }));
 
     const response = await fetch(new URL('api/notifications/push-subscription', self.registration.scope), {
