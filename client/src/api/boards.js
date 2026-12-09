@@ -1,3 +1,4 @@
+import rebaseServerUrl from '../utils/server-url';
 import http from './http';
 import socket from './socket';
 import { transformAttachment, transformBoard, transformProject, transformCard, transformList, transformMailToken, transformTask, transformUser } from './transformers';
@@ -50,7 +51,11 @@ const deleteBoard = (id, headers) =>
     item: transformBoard(body.item),
   }));
 
-const exportBoard = (id, data, headers) => socket.get(`/boards/${id}/export`, data, headers);
+const exportBoard = (id, data, headers) =>
+  socket.get(`/boards/${id}/export`, data, headers).then((body) => ({
+    ...body,
+    item: rebaseServerUrl(body.item, 'exports'),
+  }));
 
 /* Event handlers */
 
