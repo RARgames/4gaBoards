@@ -4246,6 +4246,8 @@ paths:
                 previousEndpoint:
                   type: string
                   format: uri
+                isMobile:
+                  type: boolean
                 subscription:
                   type: object
                   required:

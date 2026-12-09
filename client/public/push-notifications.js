@@ -80,8 +80,8 @@ self.addEventListener('pushsubscriptionchange', (event) => {
         'X-4gaBoards-Request': '1',
       },
       body: JSON.stringify({
-        previousEndpoint: oldSubscription?.endpoint,
         subscription: subscription.toJSON(),
+        previousEndpoint: oldSubscription?.endpoint,
       }),
     });
 

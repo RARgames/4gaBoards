@@ -14,11 +14,7 @@ function* reconcilePushNotificationsSubscription() {
     const subscription = yield call(getPushNotificationsSubscriptionData);
     if (!subscription) return;
 
-    const { item } = yield call(request, api.getPushNotificationsStatus, subscription.endpoint);
-    if (!item) {
-      yield call(request, api.subscribePushNotifications, subscription);
-    }
-
+    yield call(request, api.subscribePushNotifications, subscription);
     yield put(actions.updatePushNotificationsDevice(true));
   } catch (error) {
     console.error('Failed to reconcile push notification subscription:', error); // eslint-disable-line no-console

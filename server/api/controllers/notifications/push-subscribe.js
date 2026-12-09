@@ -25,6 +25,9 @@ module.exports = {
       type: 'string',
       isNotEmptyString: true,
     },
+    isMobile: {
+      type: 'boolean',
+    },
   },
 
   exits: {
@@ -37,15 +40,17 @@ module.exports = {
     }
 
     const { currentUser } = this.req;
+    const previous = inputs.previousEndpoint ? await PushSubscription.findOne({ userId: currentUser.id, endpoint: inputs.previousEndpoint }) : null;
+    const existing = await PushSubscription.findOne({ endpoint: inputs.subscription.endpoint });
     const values = {
       userId: currentUser.id,
       endpoint: inputs.subscription.endpoint,
       p256dh: inputs.subscription.keys.p256dh,
       auth: inputs.subscription.keys.auth,
       userAgent: this.req.headers['user-agent'] || null,
+      isMobile: inputs.isMobile ?? previous?.isMobile ?? (existing?.userId === currentUser.id ? existing.isMobile : false),
     };
 
-    const existing = await PushSubscription.findOne({ endpoint: inputs.subscription.endpoint });
     const item = existing ? await PushSubscription.updateOne({ id: existing.id }).set(values) : await PushSubscription.create(values).fetch();
 
     if (inputs.previousEndpoint && inputs.previousEndpoint !== item.endpoint) {

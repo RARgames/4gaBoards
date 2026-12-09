@@ -9,8 +9,6 @@ const delay = (milliseconds) =>
     setTimeout(resolve, milliseconds);
   });
 
-const isMobileUserAgent = (userAgent) => /Android|iPhone|iPad|iPod|IEMobile|Mobile Safari|Mobile\//i.test(userAgent || '');
-
 const getActionBody = async (action, notification, userPrefs) => {
   try {
     const rendererModules = await loadRendererModules();
@@ -69,7 +67,7 @@ module.exports = {
     await Promise.all(
       subscriptions.map(async (subscription) => {
         try {
-          const clientUrl = (isMobileUserAgent(subscription.userAgent) && sails.config.custom.mobileClientUrl) || sails.config.custom.clientUrl;
+          const clientUrl = (subscription.isMobile && sails.config.custom.mobileClientUrl) || sails.config.custom.clientUrl;
           const links = inputs.action ? buildActionLinks(inputs.action, clientUrl) : {};
           const iconUrl = new URL('4gaboards192w.png', `${sails.config.custom.clientUrl}/`).toString();
           const badgeUrl = new URL('4gaboards-badge.png', `${sails.config.custom.clientUrl}/`).toString();

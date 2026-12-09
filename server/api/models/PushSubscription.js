@@ -21,6 +21,11 @@ module.exports = {
       allowNull: true,
       columnName: 'user_agent',
     },
+    isMobile: {
+      type: 'boolean',
+      defaultsTo: false,
+      columnName: 'is_mobile',
+    },
     userId: {
       model: 'User',
       required: true,

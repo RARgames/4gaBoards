@@ -51,9 +51,15 @@ const submitSystemNotificationResponse = (id, answer, headers) =>
     item: transformNotification(body.item),
   }));
 
-const getPushNotificationsStatus = (endpoint, headers) => socket.get('/notifications/push-subscription', { endpoint }, headers);
-
-const subscribePushNotifications = (subscription, headers, previousEndpoint) => socket.post('/notifications/push-subscription', { subscription, previousEndpoint }, headers);
+const subscribePushNotifications = (subscription, headers) =>
+  socket.post(
+    '/notifications/push-subscription',
+    {
+      subscription,
+      isMobile: navigator.userAgentData?.mobile === true || /Android|iPhone|iPad|iPod|IEMobile|Mobile\//i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    },
+    headers,
+  );
 
 const unsubscribePushNotifications = (endpoint, headers) => socket.delete('/notifications/push-subscription', { endpoint }, headers);
 
@@ -85,7 +91,6 @@ export default {
   deleteNotifications,
   deleteAllNotifications,
   submitSystemNotificationResponse,
-  getPushNotificationsStatus,
   subscribePushNotifications,
   unsubscribePushNotifications,
   makeHandleNotificationCreate,
