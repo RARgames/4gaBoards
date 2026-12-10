@@ -1,0 +1,25 @@
+:global(#app) {
+  .message {
+    background: var(--backgroundPopupSuccess);
+    box-shadow: var(--backgroundPopupSuccess) 0 1px 0;
+    cursor: pointer;
+    border-radius: 4px;
+    top: 60px;
+    padding: 12px 18px;
+    position: fixed;
+    right: 20px;
+    z-index: 10001;
+  }
+
+  .title {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .content {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}

@@ -9,6 +9,7 @@ import LoginContainer from '../containers/LoginContainer';
 import NotFoundContainer from '../containers/NotFoundContainer';
 import RegisterContainer from '../containers/RegisterContainer';
 import { ReduxRouter } from '../lib/redux-router';
+import AppUpdateNotice from './AppUpdateNotice/AppUpdateNotice';
 
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -43,6 +44,7 @@ function Root({ store, history }) {
           <Route path={Paths.NOTIFICATIONS} element={<CoreContainer />} />
           <Route path="*" element={<NotFoundContainer />} />
         </Routes>
+        <AppUpdateNotice />
       </ReduxRouter>
     </Provider>
   );
