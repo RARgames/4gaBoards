@@ -18,8 +18,10 @@ skills:
 overrides:
   body-parser@<1.20.6: ^1.20.6
   compression@<1.8.2: ^1.8.2
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
   engine.io@<6.6.12: ^6.6.12
   fflate@>=0.7.0 <0.7.5: ^0.8.0
+  glob@<=14.0.5: ^14.0.6
   glob@>=9.0.0 <=14.0.1: ^14.0.2
   http-proxy-middleware@>=4.0.0-beta.0 <4.2.2: ^4.2.2
   js-yaml@<=4.1.1: ^5.2.0
