@@ -189,7 +189,7 @@ Default password: `demo`
 
 ## Mobile App
 
-4ga Boards is available as PWA/TWA installable from the browser and on [Google Play](https://play.google.com/store/apps/details?id=com.ga4boards.app). You can also access it via [launcher](https://app.4gaboards.com). [Read more](https://docs.4gaboards.com/docs/mobile-app/)
+4ga Boards is available as an installable PWA (Progressive Web App) and as an app downloaded from [Google Play](https://play.google.com/store/apps/details?id=com.ga4boards.app) - Freshly Released. You can also access it via [launcher](https://app.4gaboards.com). Read more about [mobile version](https://docs.4gaboards.com/docs/mobile-app/) and choose the option that works best for you.
 
 ## Contributing
 
