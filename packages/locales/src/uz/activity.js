@@ -222,6 +222,7 @@ export default {
       none: 'hech biri',
       noProjectAvailable: 'Hech qanday loyiha mavjud emas',
       notDone: 'Bajarilmagan',
+      notifications: 'Bildirishnomalar',
       project: 'Loyiha',
       projectBackgroundAdd: "<project>{{project}}</project> loyihasiga fon qo'shildi",
       projectBackgroundAddShort: "Ushbu loyihaga fon qo'shildi",

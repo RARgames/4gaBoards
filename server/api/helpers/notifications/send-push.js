@@ -1,22 +1,35 @@
 const { getActivityTransProps } = require('@4gaboards/locales/renderer');
 const webPush = require('web-push');
 
-const { getI18nextTranslator, getLocaleByLanguage, loadRendererModules } = require('../../../utils/activity-i18n');
-const { buildActionLinks } = require('../../../utils/activity-rendering');
+const { getActivityScopeLabelKey, getI18nextTranslator, getLocaleByLanguage, loadRendererModules } = require('../../../utils/activity-i18n');
+const { buildActionLinks, getNormalizedScope } = require('../../../utils/activity-rendering');
+const { getRelatedDataEntries, resolveRelatedData } = require('../../../utils/notification-related-data');
 
 const delay = (milliseconds) =>
   new Promise((resolve) => {
     setTimeout(resolve, milliseconds);
   });
 
-const getActionBody = async (action, notification, userPrefs) => {
+const getActivityTranslator = async (notification, userPrefs) => {
   try {
     const rendererModules = await loadRendererModules();
     const locale = getLocaleByLanguage(rendererModules.locales, userPrefs?.language || 'en');
     const activityLocale = rendererModules.activityLocales[locale?.language] || rendererModules.activityLocales.en;
-    if (!locale?.language || !activityLocale) return action.type;
+    if (!locale?.language || !activityLocale) {
+      throw new Error('Activity translations are unavailable');
+    }
 
-    const t = await getI18nextTranslator(locale.language, activityLocale);
+    return await getI18nextTranslator(locale.language, activityLocale);
+  } catch (error) {
+    sails.log.warn(`PushNotifications: Failed to load translations for notification ${notification.id}:`, error);
+    return null;
+  }
+};
+
+const getActionText = (action, notification, t) => {
+  if (!t) return action.type;
+
+  try {
     const notificationAction = {
       ...action,
       isMentionedUser: [Action.Types.CARD_MENTION, Action.Types.CARD_COMMENT_MENTION].includes(action.type) && action.data?.userId === notification.userId,
@@ -56,10 +69,21 @@ module.exports = {
     let title = `${sails.config.custom.instanceName} - Notification`;
     let body = 'You have a new notification.';
     if (inputs.systemNotification) {
-      title = inputs.systemNotification.title;
+      title = inputs.systemNotification.title || title;
       body = inputs.systemNotification.content || body;
     } else if (inputs.action) {
-      body = await getActionBody(inputs.action, inputs.notification, userPrefs);
+      const { action } = inputs;
+      const t = await getActivityTranslator(inputs.notification, userPrefs);
+      body = getActionText(action, inputs.notification, t) || body;
+
+      const relatedData = (await resolveRelatedData(action)) || {};
+      const relatedDataEntries = getRelatedDataEntries(relatedData, t);
+      const scope = getNormalizedScope(action.scope);
+      const localizedScope = t ? t(getActivityScopeLabelKey(scope, Action.Scopes)) : scope;
+      const relatedDataSubject = relatedDataEntries.map(({ value }) => value).join(' | ');
+      const subjectScope = `[${localizedScope.toUpperCase()}] ${relatedDataSubject}`.trim();
+      const notificationsLabel = t ? t('activity.notifications') : 'Notifications';
+      title = `${subjectScope} - 4ga Boards ${notificationsLabel} (${sails.config.custom.instanceName})`;
     }
 
     webPush.setVapidDetails(pushNotificationsSubject, pushNotificationsPublicKey, pushNotificationsPrivateKey);

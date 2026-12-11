@@ -222,6 +222,7 @@ export default {
       none: 'Nenhum',
       noProjectAvailable: 'Nenhum projeto disponível',
       notDone: 'Não feito',
+      notifications: 'Notificações',
       project: 'Projeto',
       projectBackgroundAdd: 'Plano de fundo adicionado ao projeto <project>{{project}}</project>',
       projectBackgroundAddShort: 'Plano de fundo adicionado a este projeto',

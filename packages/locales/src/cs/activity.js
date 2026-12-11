@@ -222,6 +222,7 @@ export default {
       none: 'žádný',
       noProjectAvailable: 'Žádný projekt k dispozici',
       notDone: 'Nehotovo',
+      notifications: 'Oznámení',
       project: 'Projekt',
       projectBackgroundAdd: 'Přidáno pozadí k projektu <project>{{project}}</project>',
       projectBackgroundAddShort: 'Přidáno pozadí k tomuto projektu',

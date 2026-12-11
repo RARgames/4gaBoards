@@ -1,34 +1,11 @@
 self.addEventListener('push', (event) => {
-  let data = {};
-
-  if (event.data) {
-    try {
-      data = event.data.json();
-    } catch {
-      data = {
-        title: '4ga Boards',
-        body: event.data.text(),
-      };
-    }
-  }
-
-  const title = data.title || '4ga Boards';
-  const options = {
-    body: data.body || 'You have a new notification',
-    icon: data.icon,
-    badge: data.badge,
-    tag: data.tag,
-    data: {
-      url: data.url,
-    },
-  };
-
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
       const isActivelyUsed = windowClients.some((client) => client.focused || client.visibilityState === 'visible');
       if (isActivelyUsed) return null;
 
-      return self.registration.showNotification(title, options);
+      const { title, url, ...options } = event.data.json();
+      return self.registration.showNotification(title, { ...options, data: { url } });
     }),
   );
 });

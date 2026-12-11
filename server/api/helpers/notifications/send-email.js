@@ -2,50 +2,7 @@ const { getActivityTransProps } = require('@4gaboards/locales/renderer');
 
 const { getActivityScopeLabelKey, getI18nextTranslator, getLocaleByLanguage, loadRendererModules } = require('../../../utils/activity-i18n');
 const { buildActionLinks, buildFallbackActivityHtml, escapeHtml, getNormalizedScope, renderLinkedStrong, renderLocalizedHtmlFromTransProps } = require('../../../utils/activity-rendering');
-
-const resolveRelatedData = async (action) => {
-  if (!action) {
-    return null;
-  }
-  const scope = getNormalizedScope(action.scope);
-  if (![Action.Scopes.CARD, Action.Scopes.LIST, Action.Scopes.BOARD, Action.Scopes.USER].includes(scope)) {
-    return null;
-  }
-
-  let list = null;
-  let card = null;
-  let board = null;
-  let project = null;
-  let userAccount = null;
-
-  if (scope === Action.Scopes.CARD && action.cardId) {
-    card = await Card.findOne({ id: action.cardId });
-  }
-
-  if (scope === Action.Scopes.CARD && action.listId) {
-    list = await List.findOne({ id: action.listId });
-  }
-
-  if ([Action.Scopes.CARD, Action.Scopes.LIST].includes(scope) && action.boardId) {
-    board = await Board.findOne({ id: action.boardId });
-  }
-
-  if ([Action.Scopes.CARD, Action.Scopes.LIST, Action.Scopes.BOARD].includes(scope) && action.projectId) {
-    project = await Project.findOne({ id: action.projectId });
-  }
-
-  if (scope === Action.Scopes.USER && action.userAccountId) {
-    userAccount = await User.findOne({ id: action.userAccountId });
-  }
-
-  return {
-    userName: userAccount?.name || null,
-    cardName: card?.name || null,
-    listName: list?.name || null,
-    boardName: board?.name || null,
-    projectName: project?.name || null,
-  };
-};
+const { getRelatedDataEntries, resolveRelatedData } = require('../../../utils/notification-related-data');
 
 module.exports = {
   inputs: {
@@ -102,23 +59,7 @@ module.exports = {
     const scope = getNormalizedScope(firstAction.scope);
     const relatedData = resolvedRelatedData || {};
     const localizedScope = t ? t(getActivityScopeLabelKey(scope, Action.Scopes)) : scope;
-    const relatedDataEntries = [
-      { key: 'userName', labelKey: 'activity.user' },
-      { key: 'cardName', labelKey: 'activity.card' },
-      { key: 'listName', labelKey: 'activity.list' },
-      { key: 'boardName', labelKey: 'activity.board' },
-      { key: 'projectName', labelKey: 'activity.project' },
-    ]
-      .filter(({ key }) => relatedData[key] != null)
-      .map(({ key, labelKey }) => {
-        const label = t ? t(labelKey) : labelKey.split('.').pop();
-        let value = relatedData[key];
-
-        if (key === 'listName' && t && typeof value === 'string') {
-          value = t(value, { defaultValue: value });
-        }
-        return { key, label, value };
-      });
+    const relatedDataEntries = getRelatedDataEntries(relatedData, t);
     const relatedDataSubject = relatedDataEntries.map(({ value }) => value).join(' | ') || '';
     const subjectScope = `[${localizedScope.toUpperCase()}] ${relatedDataSubject}`.trim();
     const subject = `${subjectScope} - 4ga Boards Notifications (${sails.config.custom.instanceName})`;

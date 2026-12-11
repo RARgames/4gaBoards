@@ -222,6 +222,7 @@ export default {
       none: 'нет',
       noProjectAvailable: 'Нет доступных проектов',
       notDone: 'Не готово',
+      notifications: 'Уведомления',
       project: 'Проект',
       projectBackgroundAdd: 'Добавлен фон проекту <project>{{project}}</project>',
       projectBackgroundAddShort: 'Добавлен фон этому проекту',

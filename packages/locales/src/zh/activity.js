@@ -222,6 +222,7 @@ export default {
       none: '无',
       noProjectAvailable: '没有可用项目',
       notDone: '未完成',
+      notifications: '通知',
       project: '项目',
       projectBackgroundAdd: '为项目 <project>{{project}}</project> 添加背景',
       projectBackgroundAddShort: '为此项目添加背景',

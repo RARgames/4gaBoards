@@ -222,6 +222,7 @@ export default {
       none: 'なし',
       noProjectAvailable: '利用可能なプロジェクトはありません',
       notDone: '未完了',
+      notifications: '通知',
       project: 'プロジェクト',
       projectBackgroundAdd: 'プロジェクト <project>{{project}}</project> に背景を追加',
       projectBackgroundAddShort: 'このプロジェクトに背景を追加',

@@ -222,6 +222,7 @@ export default {
       none: 'Aucun',
       noProjectAvailable: 'Aucun projet disponible',
       notDone: 'Non terminé',
+      notifications: 'Notifications',
       project: 'Projet',
       projectBackgroundAdd: 'Arrière-plan ajouté au projet <project>{{project}}</project>',
       projectBackgroundAddShort: 'Arrière-plan ajouté à ce projet',

@@ -222,6 +222,7 @@ export default {
       none: '없음',
       noProjectAvailable: '사용 가능한 프로젝트 없음',
       notDone: '미완료',
+      notifications: '알림',
       project: '프로젝트',
       projectBackgroundAdd: '<project>{{project}}</project> 프로젝트 배경 추가',
       projectBackgroundAddShort: '이 프로젝트 배경 추가',

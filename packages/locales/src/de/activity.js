@@ -222,6 +222,7 @@ export default {
       none: 'keine',
       noProjectAvailable: 'Kein Projekt verfügbar',
       notDone: 'Nicht erledigt',
+      notifications: 'Benachrichtigungen',
       project: 'Projekt',
       projectBackgroundAdd: 'Hintergrund zum Projekt <project>{{project}}</project> hinzugefügt',
       projectBackgroundAddShort: 'Hintergrund zu diesem Projekt hinzugefügt',

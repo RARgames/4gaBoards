@@ -222,6 +222,7 @@ export default {
       none: 'žiadne',
       noProjectAvailable: 'Žiadny projekt dostupný',
       notDone: 'Nehotovo',
+      notifications: 'Upozornenia',
       project: 'Projekt',
       projectBackgroundAdd: 'Pridané pozadie k projektu <project>{{project}}</project>',
       projectBackgroundAddShort: 'Pridané pozadie k tomuto projektu',

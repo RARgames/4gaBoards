@@ -41,6 +41,9 @@ const getI18nextTranslator = async (language, activityLocale) => {
 
   const instance = i18next.createInstance();
   const format = localesModule.default.find((l) => l.language === language)?.format ?? {};
+  // Dynamic load of core locale to avoid bundling all locales in the server bundle
+  // eslint-disable-next-line global-require, import-x/no-dynamic-require
+  const coreLocale = require(`@4gaboards/locales/${language}/core`).default;
 
   const formatDatePostProcessor = {
     type: 'postProcessor',
@@ -57,6 +60,7 @@ const getI18nextTranslator = async (language, activityLocale) => {
     resources: {
       [language]: {
         ...activityLocale,
+        translation: { ...activityLocale.translation, ...coreLocale.translation },
         format,
       },
     },
