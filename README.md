@@ -187,6 +187,10 @@ Default password: `demo`
 
 [SSO](https://docs.4gaboards.com/docs/dev/sso)
 
+## Mobile App
+
+4ga Boards is available as PWA/TWA installable from the browser and on [Google Play](https://play.google.com/store/apps/details?id=com.ga4boards.app). You can also access it via [launcher](https://app.4gaboards.com). [Read more](https://docs.4gaboards.com/docs/mobile-app/)
+
 ## Contributing
 
 [Full 4ga Boards Contribution Guidelines](https://4gaboards.com/contribute)
