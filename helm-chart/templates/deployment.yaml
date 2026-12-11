@@ -208,8 +208,8 @@ spec:
             value: {{ .Values.env.optional.SYSTEM_NOTIFICATIONS_DISABLED }}
           - name: ANDROID_PACKAGE_NAME
             value: {{ .Values.env.optional.ANDROID_PACKAGE_NAME }}
-          - name: ANDROID_SHA256_FINGERPRINT
-            value: {{ .Values.env.optional.ANDROID_SHA256_FINGERPRINT }}
+          - name: ANDROID_SHA256_FINGERPRINTS
+            value: {{ .Values.env.optional.ANDROID_SHA256_FINGERPRINTS }}
           - name: DATABASE_URL
             {{- if .Values.postgresql.enabled }}
             value: "postgresql://{{ .Values.postgresql.auth.username }}:{{ .Values.postgresql.auth.password }}@{{ .Release.Name }}-postgresql.{{ .Release.Namespace }}.svc/{{ .Values.postgresql.auth.database }}"

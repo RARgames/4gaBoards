@@ -1,6 +1,6 @@
 module.exports = {
   async fn(inputs, exits) {
-    const { androidPackageName, androidSha256Fingerprint } = sails.config.custom;
+    const { androidPackageName, androidSha256Fingerprints } = sails.config.custom;
 
     return exits.success([
       {
@@ -8,7 +8,7 @@ module.exports = {
         target: {
           namespace: 'android_app',
           package_name: androidPackageName,
-          sha256_cert_fingerprints: [androidSha256Fingerprint],
+          sha256_cert_fingerprints: androidSha256Fingerprints,
         },
       },
     ]);

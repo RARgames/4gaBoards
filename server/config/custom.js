@@ -148,5 +148,11 @@ module.exports.custom = {
   systemNotificationsDisabled: process.env.SYSTEM_NOTIFICATIONS_DISABLED === 'true',
 
   androidPackageName: process.env.ANDROID_PACKAGE_NAME || 'com.ga4boards.app',
-  androidSha256Fingerprint: process.env.ANDROID_SHA256_FINGERPRINT || '0A:8F:18:85:B8:62:D5:B2:93:6A:A4:AD:CE:E8:85:3B:6A:DD:2F:CA:B7:1E:DC:99:4D:9E:A7:6A:56:83:F7:40',
+  androidSha256Fingerprints: (
+    process.env.ANDROID_SHA256_FINGERPRINTS ||
+    '0A:8F:18:85:B8:62:D5:B2:93:6A:A4:AD:CE:E8:85:3B:6A:DD:2F:CA:B7:1E:DC:99:4D:9E:A7:6A:56:83:F7:40,A9:B4:4D:0D:B9:D1:12:DB:BB:E4:6E:94:AC:F9:E4:D3:29:6C:24:F8:1C:0D:B8:4F:FF:78:12:6E:D5:21:AB:6A'
+  )
+    .split(',')
+    .map((fingerprint) => fingerprint.trim())
+    .filter((fingerprint) => fingerprint.length > 0),
 };
