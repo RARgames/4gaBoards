@@ -41,6 +41,8 @@ const handleBoardMembershipCreate = (
   taskMemberships,
   attachments,
   notifications,
+  customFields,
+  cardCustomFields,
 ) => ({
   type: ActionTypes.BOARD_MEMBERSHIP_CREATE_HANDLE,
   payload: {
@@ -61,6 +63,8 @@ const handleBoardMembershipCreate = (
     taskMemberships,
     attachments,
     notifications,
+    customFields,
+    cardCustomFields,
   },
 });
 

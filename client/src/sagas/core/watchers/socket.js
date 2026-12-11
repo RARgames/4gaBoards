@@ -252,6 +252,18 @@ const createSocketEventsChannel = () =>
       emit(entryActions.handleBoardTemplateDelete(item));
     });
 
+    const handleCardCustomFieldCreate = ({ item }) => {
+      emit(entryActions.handleAddCustomFieldToCard(item));
+    };
+
+    const handleCardCustomFieldUpdate = ({ item }) => {
+      emit(entryActions.handleUpdateCustomFieldValue(item));
+    };
+
+    const handleCardCustomFieldDelete = ({ item }) => {
+      emit(entryActions.handleRemoveCustomFieldFromCard(item));
+    };
+
     socket.on('disconnect', handleDisconnect);
     socket.onManager('reconnect', handleReconnect);
 
@@ -334,6 +346,10 @@ const createSocketEventsChannel = () =>
     socket.on('boardTemplateCreate', handleBoardTemplateCreate);
     socket.on('boardTemplateUpdate', handleBoardTemplateUpdate);
     socket.on('boardTemplateDelete', handleBoardTemplateDelete);
+
+    socket.on('cardCustomFieldCreate', handleCardCustomFieldCreate);
+    socket.on('cardCustomFieldUpdate', handleCardCustomFieldUpdate);
+    socket.on('cardCustomFieldDelete', handleCardCustomFieldDelete);
 
     return () => {
       socket.off('disconnect', handleDisconnect);
@@ -418,6 +434,10 @@ const createSocketEventsChannel = () =>
       socket.off('boardTemplateCreate', handleBoardTemplateCreate);
       socket.off('boardTemplateUpdate', handleBoardTemplateUpdate);
       socket.off('boardTemplateDelete', handleBoardTemplateDelete);
+
+      socket.off('cardCustomFieldCreate', handleCardCustomFieldCreate);
+      socket.off('cardCustomFieldUpdate', handleCardCustomFieldUpdate);
+      socket.off('cardCustomFieldDelete', handleCardCustomFieldDelete);
     };
   });
 

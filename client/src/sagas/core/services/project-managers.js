@@ -63,6 +63,8 @@ export function* handleProjectManagerCreate(projectManager) {
   let attachments;
   let notifications;
   let mailTokens;
+  let customFields;
+  let cardCustomFields;
 
   if (isCurrentUser) {
     const { boardId } = yield select(selectors.selectPath);
@@ -84,7 +86,7 @@ export function* handleProjectManagerCreate(projectManager) {
     } catch {} // eslint-disable-line no-empty
 
     if (body && body.project && body.project.id === projectManager.projectId) {
-      ({ project, board, users: users2, boardMemberships: boardMemberships2, labels, lists, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments } = body);
+      ({ project, board, users: users2, boardMemberships: boardMemberships2, labels, lists, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, customFields, cardCustomFields } = body);
 
       if (body.card) {
         notifications = yield select(selectors.selectNotificationsByCardId, body.card.id);
@@ -117,6 +119,8 @@ export function* handleProjectManagerCreate(projectManager) {
       attachments,
       notifications,
       mailTokens,
+      customFields,
+      cardCustomFields,
     ),
   );
 }

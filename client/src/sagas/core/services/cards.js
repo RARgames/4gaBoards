@@ -172,17 +172,18 @@ export function* duplicateCard(id) {
   let cardMemberships;
   let cardLabels;
   let coverAttachmentId;
+  let cardCustomFields;
   try {
     ({
       item: card,
-      included: { tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId },
+      included: { tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId, cardCustomFields },
     } = yield call(request, api.duplicateCard, id));
   } catch (error) {
     yield put(actions.duplicateCard.failure(id, error));
     return;
   }
 
-  yield put(actions.duplicateCard.success(card, tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId));
+  yield put(actions.duplicateCard.success(card, tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId, cardCustomFields));
 }
 
 export function* duplicateCurrentCard() {

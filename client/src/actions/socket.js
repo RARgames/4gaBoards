@@ -29,6 +29,8 @@ const handleSocketReconnect = (
   notifications,
   userPrefs,
   apiClients,
+  customFields,
+  cardCustomFields,
 ) => ({
   type: ActionTypes.SOCKET_RECONNECT_HANDLE,
   payload: {
@@ -55,6 +57,8 @@ const handleSocketReconnect = (
     notifications,
     userPrefs,
     apiClients,
+    customFields,
+    cardCustomFields,
   },
 });
 

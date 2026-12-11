@@ -96,7 +96,7 @@ const duplicateCard = (card) => ({
   },
 });
 
-duplicateCard.success = (card, tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId) => ({
+duplicateCard.success = (card, tasks, taskMemberships, attachments, cardMemberships, cardLabels, coverAttachmentId, cardCustomFields) => ({
   type: ActionTypes.CARD_DUPLICATE__SUCCESS,
   payload: {
     card,
@@ -106,6 +106,7 @@ duplicateCard.success = (card, tasks, taskMemberships, attachments, cardMembersh
     cardMemberships,
     cardLabels,
     coverAttachmentId,
+    cardCustomFields,
   },
 });
 

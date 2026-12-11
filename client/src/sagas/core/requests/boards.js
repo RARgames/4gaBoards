@@ -22,6 +22,8 @@ export function* fetchBoardByCurrentPath() {
   let tasks;
   let taskMemberships;
   let attachments;
+  let customFields;
+  let cardCustomFields;
 
   if (pathsMatch) {
     let boardId;
@@ -37,7 +39,7 @@ export function* fetchBoardByCurrentPath() {
     if (boardId) {
       ({
         item: board,
-        included: { users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments },
+        included: { users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, customFields, cardCustomFields },
       } = yield call(request, api.getBoard, boardId, true));
     }
   }
@@ -56,6 +58,8 @@ export function* fetchBoardByCurrentPath() {
     tasks,
     taskMemberships,
     attachments,
+    customFields,
+    cardCustomFields,
     project: projects[0],
   };
 }
