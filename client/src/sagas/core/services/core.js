@@ -180,7 +180,8 @@ export function* updateCoreSettings(data) {
 }
 
 export function* handleCoreSettingsUpdate(data) {
-  yield put(actions.handleCoreSettingsUpdate(data));
+  const { ssoUrls } = yield select(selectors.selectCoreSettings); // Preserve existing ssoUrls - might contain url for another client, we only accept the update directly from the user
+  yield put(actions.handleCoreSettingsUpdate({ ...data, ssoUrls }));
 }
 
 export default {
