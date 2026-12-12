@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useEffect } from 'react';
+import React, { useCallback, useMemo, useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityScopes } from '@4gaboards/enums';
 import locales from '@4gaboards/locales';
@@ -76,11 +76,39 @@ const PreferencesSettings = React.memo(
   }) => {
     const [t] = useTranslation();
     const tableRef = useRef(null);
+    const [pushPermission, setPushPermission] = useState(() => (isPushNotificationSupported() ? window.Notification.permission : null));
+
+    useEffect(() => {
+      const updatePushPermission = () => {
+        setPushPermission(isPushNotificationSupported() ? window.Notification.permission : null);
+      };
+
+      updatePushPermission();
+      window.addEventListener('focus', updatePushPermission);
+      document.addEventListener('visibilitychange', updatePushPermission);
+      return () => {
+        window.removeEventListener('focus', updatePushPermission);
+        document.removeEventListener('visibilitychange', updatePushPermission);
+      };
+    }, [pushNotificationsEnabled]);
+
+    const pushNotificationsBlocked = pushPermission === 'denied';
+    const pushNotificationsNotGranted = pushPermission !== 'granted';
+    const pushNotificationsSupported = isPushNotificationSupported();
+    let pushNotificationsTitle = t('common.toggleItem', { item: t('common.pushNotifications', { postProcess: 'lowercase' }) });
+    if (!pushNotificationsAvailable) {
+      pushNotificationsTitle = t('common.pushNotificationsUnavailable');
+    } else if (!pushNotificationsSupported) {
+      pushNotificationsTitle = t('common.pushNotificationsNotSupported');
+    } else if (pushNotificationsBlocked) {
+      pushNotificationsTitle = t('common.pushNotificationsBlocked');
+    }
 
     const Groups = {
       NOTIFICATIONS: 'notifications',
       GENERAL: 'general',
       EMAIL_NOTIFICATIONS: 'emailNotifications',
+      PUSH_NOTIFICATIONS: 'pushNotifications',
     };
 
     const languages = useMemo(
@@ -607,19 +635,6 @@ const PreferencesSettings = React.memo(
             description: t('common.descriptionNotificationTypes'),
             group: Groups.NOTIFICATIONS,
           },
-          pushNotificationsAvailable && {
-            id: 'pushNotificationsEnabled',
-            preferences: t('common.pushNotifications'),
-            modifySettings: pushNotificationsEnabled,
-            modifySettingsProps: {
-              onChange: handlePushNotificationsEnabledChange,
-              title: !isPushNotificationSupported() ? t('common.pushNotificationsUnavailable') : t('common.toggleItem', { item: t('common.pushNotifications', { postProcess: 'lowercase' }) }),
-              disabled: !isPushNotificationSupported(),
-            },
-            currentValue: pushNotificationsEnabled ? t('common.enabled') : t('common.disabled'),
-            description: '',
-            group: Groups.NOTIFICATIONS,
-          },
           {
             id: 'suppressedSystemNotificationTags',
             preferences: t('common.suppressedSystemNotificationTags'),
@@ -634,6 +649,19 @@ const PreferencesSettings = React.memo(
             currentValue: suppressedSystemNotificationTags.join(', '),
             description: t('common.descriptionSuppressedSystemNotificationTags'),
             group: Groups.NOTIFICATIONS,
+          },
+          {
+            id: 'pushNotificationsEnabled',
+            preferences: t('common.pushNotifications'),
+            modifySettings: pushNotificationsEnabled,
+            modifySettingsProps: {
+              onChange: handlePushNotificationsEnabledChange,
+              title: pushNotificationsTitle,
+              disabled: !pushNotificationsAvailable || !pushNotificationsSupported || (pushNotificationsBlocked && !pushNotificationsEnabled),
+            },
+            currentValue: pushNotificationsEnabled ? t('common.enabled') : t('common.disabled'),
+            description: t('common.descriptionPushNotificationsEnabled'),
+            group: Groups.PUSH_NOTIFICATIONS,
           },
           {
             id: 'emailNotificationsEnabled',
@@ -688,6 +716,7 @@ const PreferencesSettings = React.memo(
         Groups.GENERAL,
         Groups.NOTIFICATIONS,
         Groups.EMAIL_NOTIFICATIONS,
+        Groups.PUSH_NOTIFICATIONS,
         selectedTheme,
         handleThemeChange,
         themes,
@@ -741,6 +770,9 @@ const PreferencesSettings = React.memo(
         notificationTypesOptions,
         pushNotificationsAvailable,
         pushNotificationsEnabled,
+        pushNotificationsBlocked,
+        pushNotificationsSupported,
+        pushNotificationsTitle,
         handlePushNotificationsEnabledChange,
         suppressedSystemNotificationTagsData.text,
         handleSuppressedSystemNotificationTagsSubmit,
@@ -849,11 +881,17 @@ const PreferencesSettings = React.memo(
 
                     if (row.groupingValue === 'notifications') {
                       groupLabel = t('common.notifications');
+                    } else if (row.groupingValue === 'pushNotifications') {
+                      groupLabel = t('common.pushNotifications');
+                      if (pushNotificationsNotGranted) {
+                        groupDescription = t('common.requiresPushNotificationsPermission');
+                        groupDescriptionStyle = s.groupWarning;
+                      }
                     } else if (row.groupingValue === 'emailNotifications') {
                       groupLabel = t('common.emailNotifications');
                       if (!isVerified) {
                         groupDescription = t('common.requiresEmailVerification');
-                        groupDescriptionStyle = s.requiresVerifiedEmail;
+                        groupDescriptionStyle = s.groupWarning;
                       }
                     }
 
@@ -869,7 +907,7 @@ const PreferencesSettings = React.memo(
                     );
                   }
                   return (
-                    <Table.Row key={row.id}>
+                    <Table.Row key={row.id} data-push-notification-control={row.original.id === 'pushNotificationsEnabled' ? '' : undefined}>
                       {row.getVisibleCells().map((cell) => (
                         <Table.Cell key={cell.id} style={{ width: `${cell.column.getSize()}px` }}>
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}

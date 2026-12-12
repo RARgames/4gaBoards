@@ -3,7 +3,7 @@ import { put, call, select } from 'redux-saga/effects';
 import actions from '../../../actions';
 import api from '../../../api';
 import selectors from '../../../selectors';
-import { getPushNotificationsEndpoint, subscribeToPushNotifications, unsubscribeFromPushNotifications } from '../../../utils/push-notifications';
+import { getPushNotificationsEndpoint, getPushNotificationsPromptKey, subscribeToPushNotifications, unsubscribeFromPushNotifications } from '../../../utils/push-notifications';
 import request from '../request';
 import { changeCoreLanguage } from './core';
 
@@ -37,6 +37,13 @@ export function* handleUserPrefsUpdate(userPrefs) {
 }
 
 export function* updateCurrentUserPushNotifications(enabled) {
+  const currentUserId = yield select(selectors.selectCurrentUserId);
+  try {
+    window.localStorage.setItem(getPushNotificationsPromptKey(currentUserId), 'true');
+  } catch (error) {
+    console.error('Failed to remember push notification preference:', error); // eslint-disable-line no-console
+  }
+
   const oldEnabled = yield select(selectors.selectIsPushNotificationsEnabled);
   yield put(actions.updatePushNotificationsDevice(enabled));
 
