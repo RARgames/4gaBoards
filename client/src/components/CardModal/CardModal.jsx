@@ -432,7 +432,7 @@ const CardModal = React.memo(
               lastActivityId,
             }}
             projectsToLists={allProjectsToLists}
-            allBoardMemberships={boardAndCardMemberships}
+            boardAndCardMemberships={boardAndCardMemberships}
             boardMemberships={boardMemberships}
             currentUserIds={users.map((user) => user.id)}
             labels={boardLabels}
@@ -811,7 +811,7 @@ const CardModal = React.memo(
               selfAssignBySpacebar={selfAssignBySpacebar}
               currentUserId={userId}
               canEdit={canEdit}
-              allBoardMemberships={boardAndTaskMemberships}
+              boardAndTaskMemberships={boardAndTaskMemberships}
               boardMemberships={boardMemberships}
               onCreate={onTaskCreate}
               onUpdate={onTaskUpdate}

@@ -15,7 +15,7 @@ const TasksCell = React.memo(
     cardName,
     tasks,
     cellClassName,
-    allBoardMemberships,
+    boardAndTaskMemberships,
     boardMemberships,
     closestDueDate,
     showFullDueDates,
@@ -62,7 +62,7 @@ const TasksCell = React.memo(
           selfAssignBySpacebar={selfAssignBySpacebar}
           currentUserId={currentUserId}
           canEdit={canEdit}
-          allBoardMemberships={allBoardMemberships}
+          boardAndTaskMemberships={boardAndTaskMemberships}
           boardMemberships={boardMemberships}
           onCreate={onTaskCreate}
           onUpdate={onTaskUpdate}
@@ -85,7 +85,7 @@ TasksCell.propTypes = {
   cardName: PropTypes.string.isRequired,
   tasks: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   cellClassName: PropTypes.string,
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   closestDueDate: PropTypes.instanceOf(Date),
   showFullDueDates: PropTypes.bool.isRequired,

@@ -12,7 +12,7 @@ import { Button, ButtonVariant, Icon, IconType, IconSize } from '../../../Utils'
 
 import * as s from './MembersCell.module.scss';
 
-const MembersCell = React.memo(({ id, users, boardMemberships, allBoardMemberships, cellClassName, canEdit, onUserAdd, onUserRemove, onUserEmailLookup }) => {
+const MembersCell = React.memo(({ id, users, boardMemberships, boardAndCardMemberships, cellClassName, canEdit, onUserAdd, onUserRemove, onUserEmailLookup }) => {
   const [t] = useTranslation();
   const dropTargetRef = useRef(null);
   const droppedUserRef = useRef(null);
@@ -43,7 +43,7 @@ const MembersCell = React.memo(({ id, users, boardMemberships, allBoardMembershi
   const usersNode = users.map((user) => (
     <MembershipsPopup
       key={user.id}
-      items={allBoardMemberships}
+      items={boardAndCardMemberships}
       currentUserIds={userIds}
       memberships={boardMemberships}
       onUserSelect={(userId) => onUserAdd(userId, id)}
@@ -61,7 +61,7 @@ const MembersCell = React.memo(({ id, users, boardMemberships, allBoardMembershi
 
   const addUserNode = (
     <MembershipsPopup
-      items={allBoardMemberships}
+      items={boardAndCardMemberships}
       currentUserIds={userIds}
       memberships={boardMemberships}
       onUserSelect={(userId) => onUserAdd(userId, id)}
@@ -106,7 +106,7 @@ MembersCell.propTypes = {
   id: PropTypes.string.isRequired,
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndCardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   cellClassName: PropTypes.string,
   canEdit: PropTypes.bool.isRequired,
   onUserAdd: PropTypes.func.isRequired,

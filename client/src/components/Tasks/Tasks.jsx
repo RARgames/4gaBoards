@@ -35,7 +35,7 @@ const Tasks = React.forwardRef(
       selfAssignBySpacebar,
       currentUserId,
       canEdit,
-      allBoardMemberships,
+      boardAndTaskMemberships,
       boardMemberships,
       onCreate,
       onUpdate,
@@ -155,7 +155,7 @@ const Tasks = React.forwardRef(
               rightClickContextMenu={rightClickContextMenu}
               selfAssignBySpacebar={selfAssignBySpacebar}
               currentUserId={currentUserId}
-              allBoardMemberships={allBoardMemberships}
+              boardAndTaskMemberships={boardAndTaskMemberships}
               boardMemberships={boardMemberships}
               users={item.users}
               activities={item.activities}
@@ -237,7 +237,7 @@ Tasks.propTypes = {
   selfAssignBySpacebar: PropTypes.bool.isRequired,
   currentUserId: PropTypes.string.isRequired,
   canEdit: PropTypes.bool.isRequired,
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   onCreate: PropTypes.func.isRequired,
   onUpdate: PropTypes.func.isRequired,

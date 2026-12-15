@@ -16,7 +16,7 @@ const mapStateToProps = (state) => {
   const { isAdmin } = selectors.selectCurrentUser(state);
   const memberships = selectors.selectMembershipsForCurrentBoard(state);
   const boardTemplates = selectors.selectBoardTemplatesForCurrentUser(state);
-  const allBoardCardAndTaskMemberships = selectors.selectBoardCardAndTaskMembershipsForCurrentBoard(state);
+  const boardAndCardAndTaskMemberships = selectors.selectBoardCardAndTaskMembershipsForCurrentBoard(state);
   const labels = selectors.selectLabelsForCurrentBoard(state);
   const filterUsers = selectors.selectFilterUsersForCurrentBoard(state);
   const filterLabels = selectors.selectFilterLabelsForCurrentBoard(state);
@@ -41,7 +41,7 @@ const mapStateToProps = (state) => {
     filteredCardCount,
     memberships,
     boardTemplates,
-    allBoardCardAndTaskMemberships,
+    boardAndCardAndTaskMemberships,
     labels,
     filterUsers,
     filterLabels,

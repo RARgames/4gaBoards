@@ -14,7 +14,7 @@ const makeMapStateToProps = () => {
   return (state, { id }) => {
     const { projectId } = selectors.selectPath(state);
     const allProjectsToLists = selectors.selectProjectsToListsForCurrentUser(state);
-    const allBoardMemberships = selectors.selectBoardAndCardMembershipsByCardId(state, id);
+    const boardAndCardMemberships = selectors.selectBoardAndCardMembershipsByCardId(state, id);
     const boardMemberships = selectors.selectMembershipsForCurrentBoard(state);
     const boardLabels = selectors.selectLabelsForCurrentBoard(state);
     const url = selectors.selectUrlForCard(state, id);
@@ -34,7 +34,7 @@ const makeMapStateToProps = () => {
       isCompleted,
       projectId,
       allProjectsToLists,
-      allBoardMemberships,
+      boardAndCardMemberships,
       boardMemberships,
       boardLabels,
       url,

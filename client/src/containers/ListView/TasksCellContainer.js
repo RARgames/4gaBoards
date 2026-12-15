@@ -10,7 +10,7 @@ const mapStateToProps = () => {
   const selectClosestDueDateByCardId = selectors.makeSelectClosestTaskDueDateByCardId();
 
   return (state, { id }) => {
-    const allBoardMemberships = selectors.selectBoardAndTaskMembershipsByCardId(state, id);
+    const boardAndTaskMemberships = selectors.selectBoardAndTaskMembershipsByCardId(state, id);
     const boardMemberships = selectors.selectMembershipsForCurrentBoard(state);
     const currentUserMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
     const closestDueDate = selectClosestDueDateByCardId(state, id);
@@ -21,7 +21,7 @@ const mapStateToProps = () => {
 
     return {
       cardName,
-      allBoardMemberships,
+      boardAndTaskMemberships,
       boardMemberships,
       closestDueDate,
       showFullDueDates,
