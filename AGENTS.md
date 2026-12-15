@@ -17,7 +17,7 @@
 - `pnpm client:ci:test` runs the client tests once (`client:test` is watch mode). `pnpm test:e2e` needs the app at `http://localhost:3000` and signs in with `ADMIN_USER` / `ADMIN_PASS` or the demo account.
 - `pnpm api-docs:check` validates the API docs.
 - Preserve LF line endings for all edited and newly created text files.
-- Prefer narrow checks while iterating:
+- Prefer narrow checks while iterating. These commands are for running existing tests and checks, not a request to add tests:
   - `pnpm -C server exec mocha test/lifecycle.test.js <path>`
   - `pnpm -C client exec jest <path> --runInBand --watchAll=false`
   - `pnpm -C client exec eslint <path>` (also `stylelint`, and `-C server` for eslint)
@@ -50,7 +50,7 @@
 - **Trace the full client data flow** for any change: container/entry-action -> saga/service -> `api` -> reducer/ORM model -> selector -> container. Inspect every caller, the optimistic failure/rollback path, and the corresponding socket `_HANDLE` action, so local state and other clients stay consistent.
 - Start from the nearest owning implementation, a neighboring call site, and the matching test. Keep changes scoped to the request; do not rewrite unrelated behavior while fixing a path.
 - Preserve existing naming, file layout, import order, and error/response shapes. Check neighboring implementations before introducing new patterns.
-- Do not write extra tests unless asked or really necessary.
+- Do not create or add tests unless the user explicitly requests them. Run existing tests where appropriate; modify existing tests only when necessary to keep them compatible with the requested changes.
 - When changing `server/api/controllers` or `server/config/routes.js`, keep `openapi.yaml` (in `packages/api-docs`) in sync, then run `pnpm api-docs:check`.
 - When adding, removing, or renaming controller actions or routes, keep `packages/enums/src/permissions.js` in sync with the corresponding protected Sails action names and remove stale permissions.
 - Never hand-edit generated output: `client/build/**`, package `dist/**`, Playwright reports, test results. Rebuild instead.
