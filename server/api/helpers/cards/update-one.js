@@ -229,6 +229,28 @@ module.exports = {
           ),
         );
 
+        const cardCustomFieldAssignments = await sails.helpers.cards.getCardCustomFields(card.id);
+        const customFields = await sails.helpers.boards.getCustomFields(card.boardId);
+        const customFieldByName = _.keyBy(customFields, 'name');
+
+        await Promise.all(
+          cardCustomFieldAssignments.map(async (assignment) => {
+            const sourceField = await CustomField.findOne(assignment.customFieldId);
+            let customField = customFieldByName[sourceField.name];
+
+            if (!customField) {
+              [customField] = await CustomField.findOrCreate(
+                { boardId: card.boardId, name: sourceField.name },
+                { ..._.omit(sourceField, ['id', 'boardId', 'createdAt', 'updatedAt', 'createdById', 'updatedById']), boardId: card.boardId, createdById: currentUser.id },
+              );
+            }
+
+            const updatedAssignment = await CardCustomField.updateOne(assignment.id).set({ customFieldId: customField.id, updatedById: currentUser.id });
+            sails.sockets.broadcast(`board:${prevCard.boardId}`, 'cardCustomFieldDelete', { item: assignment });
+            sails.sockets.broadcast(`board:${card.boardId}`, 'cardCustomFieldCreate', { item: updatedAssignment, included: { customField } });
+          }),
+        );
+
         sails.sockets.broadcast(`board:${card.boardId}`, 'cardUpdate', {
           item: card,
         });

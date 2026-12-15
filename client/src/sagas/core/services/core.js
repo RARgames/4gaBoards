@@ -92,6 +92,8 @@ export function* initializeCore() {
     userPrefs,
     apiClients,
     boardTemplates,
+    customFields,
+    cardCustomFields,
   } = yield call(requests.fetchCore); // TODO: handle error
 
   yield call(i18n.changeLanguage, userPrefs.language);
@@ -125,6 +127,8 @@ export function* initializeCore() {
       userPrefs,
       apiClients,
       boardTemplates,
+      customFields,
+      cardCustomFields,
     ),
   );
 

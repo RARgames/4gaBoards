@@ -136,7 +136,7 @@ export default class extends BaseModel {
     const filterUserIds = this.board.filterUsers.toRefArray().map((user) => user.id);
     const filterLabelIds = this.board.filterLabels.toRefArray().map((label) => label.id);
     const { searchParams } = this.board;
-    return filterUserIds.length > 0 || filterLabelIds.length > 0 || searchParams.query !== '' || searchParams.dueDate !== null || searchParams.onlyWithNotifications;
+    return filterUserIds.length > 0 || filterLabelIds.length > 0 || searchParams.query !== '' || searchParams.dueDate !== null || searchParams.onlyWithNotifications || searchParams.priorities?.length > 0;
     // TODO merge with IsFilteredForBoard
   }
 
@@ -229,6 +229,13 @@ export default class extends BaseModel {
       cardModels = cardModels.filter((cardModel) => {
         const unreadNotifications = cardModel.getUnreadNotificationsQuerySet();
         return unreadNotifications.count() > 0;
+      });
+    }
+
+    if (searchParams.priorities?.length) {
+      cardModels = cardModels.filter((card) => {
+        const assignment = card.cardCustomFields.toModelArray().find((field) => field.customField?.preset === 'priority');
+        return searchParams.priorities.includes(assignment?.value || 'none');
       });
     }
     return cardModels;

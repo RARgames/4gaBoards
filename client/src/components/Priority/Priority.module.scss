@@ -1,0 +1,133 @@
+:global(#app) {
+  .trigger {
+    display: flex;
+    max-width: 100%;
+    padding: 0;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:enabled:hover .value {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+  }
+
+  .triggerCard {
+    font-size: 12px;
+    line-height: 22px;
+  }
+
+  .triggerCardModal {
+    font-size: 14px;
+    line-height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .value {
+    --accent: var(--text3);
+
+    &[data-priority='very_high'] {
+      --accent: var(--priorityVeryHigh);
+    }
+
+    &[data-priority='high'] {
+      --accent: var(--priorityHigh);
+    }
+
+    &[data-priority='medium'] {
+      --accent: var(--priorityMedium);
+    }
+
+    &[data-priority='low'] {
+      --accent: var(--priorityLow);
+    }
+
+    &[data-priority='very_low'] {
+      --accent: var(--priorityVeryLow);
+    }
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 7px 0 4px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--accent) 18%, var(--backgroundCard));
+    color: var(--text1);
+    white-space: nowrap;
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .symbol {
+    flex: none;
+    color: var(--accent);
+  }
+
+  &:global([data-theme='light']) .symbol {
+    color: color-mix(in srgb, var(--accent) 65%, black);
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    position: relative;
+    font-size: 14px;
+    line-height: 34px;
+
+    .value {
+      width: 100%;
+      padding: 0 30px 0 10px;
+      gap: 10px;
+      background: color-mix(in srgb, var(--accent) 15%, var(--backgroundPopup));
+    }
+
+    .symbol {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover .value,
+    &:focus-visible .value,
+    &[aria-pressed='true'] .value {
+      background: color-mix(in srgb, var(--accent) 26%, var(--backgroundPopup));
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    &[aria-pressed='true']:after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      width: 5px;
+      height: 10px;
+      border: solid var(--text1);
+      border-width: 0 2px 2px 0;
+      transform: translateY(-1px) rotate(45deg);
+    }
+  }
+
+  .value[data-priority=''] {
+    --accent: var(--text2);
+    background: transparent;
+    outline: 1px dashed var(--borderVivid);
+    outline-offset: -1px;
+  }
+
+  &:global([data-theme-shape='rounded']) .value {
+    border-radius: 8px;
+  }
+}

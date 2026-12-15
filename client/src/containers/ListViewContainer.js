@@ -8,6 +8,7 @@ import { push } from '../lib/redux-router';
 import selectors from '../selectors';
 
 const makeMapStateToProps = () => {
+  const selectCustomFieldByPreset = selectors.makeSelectCustomFieldByPreset();
   const selectFilteredCardIdsByListId = selectors.makeSelectFilteredCardIdsByListId();
   const selectClosestDueDateByCardId = selectors.makeSelectClosestDueDateByCardId();
   const selectUsersForTaskById = selectors.makeSelectUsersForTaskById();
@@ -26,6 +27,7 @@ const makeMapStateToProps = () => {
       const list = selectors.selectListById(state, card.listId);
       const users = selectors.selectUsersByCardId(state, cardId);
       const labels = selectors.selectLabelsByCardId(state, cardId);
+      const priority = selectCustomFieldByPreset(state, cardId, 'priority');
       const attachmentsCount = selectors.selectAttachmentsCountByCardId(state, cardId);
       const tasks = selectors.selectTasksByCardId(state, cardId).map((task) => ({
         ...task,
@@ -42,6 +44,7 @@ const makeMapStateToProps = () => {
         isCompleted: card.isCompleted,
         users,
         labels,
+        priority,
         listName: list.name,
         hasDescription: !!card.description,
         attachmentsCount,

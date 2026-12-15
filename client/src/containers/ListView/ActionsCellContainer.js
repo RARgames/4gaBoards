@@ -7,6 +7,7 @@ import entryActions from '../../entry-actions';
 import selectors from '../../selectors';
 
 const makeMapStateToProps = () => {
+  const selectCustomFieldByPreset = selectors.makeSelectCustomFieldByPreset();
   const selectCardById = selectors.makeSelectCardById();
   const selectUsersByCardId = selectors.makeSelectUsersByCardId();
   const selectLabelsByCardId = selectors.makeSelectLabelsByCardId();
@@ -38,6 +39,7 @@ const makeMapStateToProps = () => {
       boardMemberships,
       boardLabels,
       url,
+      priority: selectCustomFieldByPreset(state, id, 'priority'),
       dueDate,
       timer,
       boardId,
@@ -75,6 +77,7 @@ const mapDispatchToProps = (dispatch, { id }) =>
       onLabelRemove: (labelId) => entryActions.removeLabelFromCard(labelId, id),
       onLabelCreate: (data) => entryActions.createLabelInCurrentBoard(data),
       onLabelUpdate: (labelId, data) => entryActions.updateLabel(labelId, data),
+      onPrioritySelect: entryActions.setCardPriority,
       onLabelDelete: (labelId) => entryActions.deleteLabel(labelId),
       onActivitiesFetch: () => entryActions.fetchCardActivities(id),
     },

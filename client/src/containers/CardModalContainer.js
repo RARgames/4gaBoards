@@ -15,6 +15,7 @@ const makeMapStateToProps = () => {
   const selectCommentActivitiesById = selectors.makeSelectCommentActivitiesById();
   const selectTaskActivitiesById = selectors.makeSelectTaskActivitiesById();
   const selectUsersForTaskById = selectors.makeSelectUsersForTaskById();
+  const selectCustomFieldByPreset = selectors.makeSelectCustomFieldByPreset();
 
   return (state) => {
     const { projectId } = selectors.selectPath(state);
@@ -54,6 +55,7 @@ const makeMapStateToProps = () => {
 
     const users = selectors.selectUsersForCurrentCard(state);
     const labels = selectors.selectLabelsForCurrentCard(state);
+    const priority = selectCustomFieldByPreset(state, id, 'priority');
     const tasks = selectors.selectTasksForCurrentCard(state).map((task) => ({
       ...task,
       users: selectUsersForTaskById(state, task.id),
@@ -118,6 +120,7 @@ const makeMapStateToProps = () => {
       pathView,
       users,
       labels,
+      priority,
       tasks,
       attachments,
       comments,
@@ -180,6 +183,7 @@ const mapDispatchToProps = (dispatch) =>
       onLabelCreate: entryActions.createLabelInCurrentBoard,
       onLabelUpdate: entryActions.updateLabel,
       onLabelDelete: entryActions.deleteLabel,
+      onPrioritySelect: entryActions.setCardPriority,
       onTaskCreate: entryActions.createTaskInCurrentCard,
       onTaskUpdate: entryActions.updateTask,
       onTaskDuplicate: entryActions.duplicateTask,

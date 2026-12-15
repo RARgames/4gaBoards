@@ -1,6 +1,23 @@
 import ActionTypes from '../constants/ActionTypes';
 
-const handleLocationChange = (board, users, projects, boardMemberships, labels, lists, mailTokens, cards, cardMemberships, cardLabels, tasks, taskMemberships, attachments, notifications) => ({
+const handleLocationChange = (
+  board,
+  users,
+  projects,
+  boardMemberships,
+  labels,
+  lists,
+  mailTokens,
+  cards,
+  cardMemberships,
+  cardLabels,
+  tasks,
+  taskMemberships,
+  attachments,
+  notifications,
+  customFields,
+  cardCustomFields,
+) => ({
   type: ActionTypes.LOCATION_CHANGE_HANDLE,
   payload: {
     board,
@@ -17,6 +34,8 @@ const handleLocationChange = (board, users, projects, boardMemberships, labels, 
     taskMemberships,
     attachments,
     notifications,
+    customFields,
+    cardCustomFields,
   },
 });
 

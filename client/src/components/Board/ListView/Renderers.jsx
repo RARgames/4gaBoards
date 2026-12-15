@@ -8,6 +8,7 @@ import LabelsCellContainer from '../../../containers/ListView/LabelsCellContaine
 import ListNameCellContainer from '../../../containers/ListView/ListNameCellContainer';
 import MembersCellContainer from '../../../containers/ListView/MembersCellContainer';
 import NameCellContainer from '../../../containers/ListView/NameCellContainer';
+import PriorityCellContainer from '../../../containers/ListView/PriorityCellContainer';
 import TasksCellContainer from '../../../containers/ListView/TasksCellContainer';
 import TimerCellContainer from '../../../containers/ListView/TimerCellContainer';
 import { Table } from '../../Utils';
@@ -27,6 +28,7 @@ const listViewPropTypes = {
       coverUrl: PropTypes.string,
       name: PropTypes.string.isRequired,
       labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+      priority: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
       users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
       listName: PropTypes.string.isRequired,
       hasDescription: PropTypes.bool.isRequired,
@@ -55,6 +57,11 @@ function LabelsCellRenderer({ table, column, row, getValue }) {
   return <LabelsCellContainer id={row.original.id} labels={getValue()} cellClassName={ts[table.options.style]} {...column.columnDef.cellProps} />;
 }
 LabelsCellRenderer.propTypes = listViewPropTypes;
+
+function PriorityCellRenderer({ table, column, row }) {
+  return <PriorityCellContainer id={row.original.id} priority={row.original.priority} wrapperClassName={ts[table.options.style]} {...column.columnDef.cellProps} />;
+}
+PriorityCellRenderer.propTypes = listViewPropTypes;
 
 function MembersCellRenderer({ table, column, row, getValue }) {
   return <MembersCellContainer id={row.original.id} users={getValue()} cellClassName={ts[table.options.style]} {...column.columnDef.cellProps} />;
@@ -86,4 +93,4 @@ function ActionsCellRenderer({ table, row, column }) {
 }
 ActionsCellRenderer.propTypes = listViewPropTypes;
 
-export { NameCellRenderer, LabelsCellRenderer, MembersCellRenderer, ListNameCellRenderer, DueDateCellRenderer, TimerCellRenderer, TasksCellRenderer, ActionsCellRenderer };
+export { PriorityCellRenderer, NameCellRenderer, LabelsCellRenderer, MembersCellRenderer, ListNameCellRenderer, DueDateCellRenderer, TimerCellRenderer, TasksCellRenderer, ActionsCellRenderer };

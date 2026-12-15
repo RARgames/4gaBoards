@@ -5,9 +5,11 @@ import PropTypes from 'prop-types';
 
 import DueDate from '../DueDate';
 import FiltersDueDatePopup from '../FiltersDueDatePopup';
+import FiltersPriorityPopup from '../FiltersPriorityPopup';
 import Label from '../Label';
 import LabelsPopup from '../LabelsPopup';
 import MembershipsPopup from '../MembershipsPopup';
+import { PriorityValue } from '../Priority/Priority';
 import User from '../User';
 import { Button, ButtonVariant, Icon, IconType, IconSize } from '../Utils';
 
@@ -22,6 +24,7 @@ const Filters = React.memo(
     boardLabels,
     canEdit,
     dueDate,
+    priorities,
     justSelectedDay,
     includeTaskDueDates,
     onlyWithNotifications,
@@ -80,6 +83,18 @@ const Filters = React.memo(
       onBoardSearchParamsUpdate({ dueDate: null, justSelectedDay: false, includeTaskDueDates: false });
     }, [onBoardSearchParamsUpdate]);
 
+    const handlePriorityToggle = useCallback(
+      (value) => {
+        const nextPriorities = priorities.includes(value) ? priorities.filter((item) => item !== value) : [...priorities, value];
+        onBoardSearchParamsUpdate({ priorities: nextPriorities });
+      },
+      [priorities, onBoardSearchParamsUpdate],
+    );
+
+    const handleRemoveAllPrioritiesClick = useCallback(() => {
+      onBoardSearchParamsUpdate({ priorities: [] });
+    }, [onBoardSearchParamsUpdate]);
+
     const handleOnlyWithNotificationsChange = useCallback(() => {
       setOnlyWithNotificationsValue(!onlyWithNotificationsValue);
       onBoardSearchParamsUpdate({ onlyWithNotifications: !onlyWithNotificationsValue });
@@ -120,6 +135,29 @@ const Filters = React.memo(
           ))}
           {users.length > 0 && (
             <Button variant={ButtonVariant.Icon} title={t('common.clearFilter')} onClick={handleRemoveAllUsersClick} className={s.clearButton}>
+              <Icon type={IconType.Close} size={IconSize.Size10} />
+            </Button>
+          )}
+        </span>
+        <span className={clsx(s.filter, s.priorityFilter)}>
+          <FiltersPriorityPopup priorities={priorities} onToggle={handlePriorityToggle} offset={16} wrapperClassName={s.popupWrapper}>
+            <Button title={t('common.filterByPriority')} className={clsx(s.filterButton, priorities.length > 0 && s.filterButtonActive)}>
+              <span className={s.filterTitle}>
+                <Icon type={IconType.Priority} size={IconSize.Size14} />
+              </span>
+            </Button>
+          </FiltersPriorityPopup>
+          {priorities.map((value, index) => (
+            <span key={value} className={clsx(s.filterItem, index + 1 === priorities.length && s.lastFilterItem)}>
+              <Button className={s.priorityItem} title={t('common.clearFilter')} onClick={() => handlePriorityToggle(value)}>
+                <span className={s.priorityItemValue}>
+                  <PriorityValue value={value === 'none' ? '' : value} />
+                </span>
+              </Button>
+            </span>
+          ))}
+          {priorities.length > 0 && (
+            <Button variant={ButtonVariant.Icon} title={t('common.clearFilter')} onClick={handleRemoveAllPrioritiesClick} className={s.clearButton}>
               <Icon type={IconType.Close} size={IconSize.Size10} />
             </Button>
           )}
@@ -206,6 +244,7 @@ Filters.propTypes = {
   boardLabels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   canEdit: PropTypes.bool.isRequired,
   dueDate: PropTypes.instanceOf(Date),
+  priorities: PropTypes.arrayOf(PropTypes.string),
   justSelectedDay: PropTypes.bool,
   includeTaskDueDates: PropTypes.bool,
   onlyWithNotifications: PropTypes.bool,
@@ -222,6 +261,7 @@ Filters.propTypes = {
 
 Filters.defaultProps = {
   dueDate: undefined,
+  priorities: [],
   justSelectedDay: false,
   includeTaskDueDates: false,
   onlyWithNotifications: false,

@@ -18,6 +18,7 @@ const ActionsCell = React.memo(
     boardMemberships,
     boardLabels,
     url,
+    priority,
     dueDate,
     timer,
     boardId,
@@ -49,6 +50,7 @@ const ActionsCell = React.memo(
     onLabelCreate,
     onLabelUpdate,
     onLabelDelete,
+    onPrioritySelect,
     onOpenNameEdit,
     onActivitiesFetch,
   }) => {
@@ -80,6 +82,7 @@ const ActionsCell = React.memo(
             name,
             isCompleted,
             dueDate,
+            priority,
             timer,
             boardId,
             listId,
@@ -118,6 +121,7 @@ const ActionsCell = React.memo(
           onLabelCreate={onLabelCreate}
           onLabelUpdate={onLabelUpdate}
           onLabelDelete={onLabelDelete}
+          onPrioritySelect={(value) => onPrioritySelect(id, priority, value)}
           position="left-start"
           offset={0}
           hideCloseButton
@@ -144,6 +148,7 @@ ActionsCell.propTypes = {
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardLabels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   url: PropTypes.string.isRequired,
+  priority: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   dueDate: PropTypes.instanceOf(Date),
   timer: PropTypes.object, // eslint-disable-line react/forbid-prop-types
   boardId: PropTypes.string.isRequired,
@@ -175,6 +180,7 @@ ActionsCell.propTypes = {
   onLabelCreate: PropTypes.func.isRequired,
   onLabelUpdate: PropTypes.func.isRequired,
   onLabelDelete: PropTypes.func.isRequired,
+  onPrioritySelect: PropTypes.func.isRequired,
   onOpenNameEdit: PropTypes.func.isRequired,
   onActivitiesFetch: PropTypes.func.isRequired,
 };

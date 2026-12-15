@@ -299,7 +299,7 @@ export const selectIsFilteredForCurrentBoard = createSelector(
     const filterLabelsArray = boardModel.filterLabels.toRefArray();
     const { searchParams } = boardModel;
 
-    return filterUsersArray.length !== 0 || filterLabelsArray.length !== 0 || searchParams.query !== '' || searchParams.dueDate !== null;
+    return filterUsersArray.length !== 0 || filterLabelsArray.length !== 0 || searchParams.query !== '' || searchParams.dueDate !== null || searchParams.priorities?.length > 0;
   },
 );
 

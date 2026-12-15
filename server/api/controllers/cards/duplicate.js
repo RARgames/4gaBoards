@@ -69,6 +69,28 @@ module.exports = {
     const tasks = await Task.find({ cardId: card.id });
     const taskIds = sails.helpers.utils.mapRecords(tasks);
     const taskMemberships = await sails.helpers.cards.getTaskMemberships(taskIds);
+
+    const cardCustomFieldAssignments = await CardCustomField.find({ cardId: card.id });
+    // create assignments for duplicated card
+    const createdCardCustomFieldAssignments = await Promise.all(
+      cardCustomFieldAssignments.map(async (assignment) => {
+        const customField = await CustomField.findOne({ id: assignment.customFieldId, boardId: card.boardId });
+        if (customField) {
+          return sails.helpers.cardCustomFields.createOne.with({
+            values: {
+              card: copiedCard,
+              customField,
+              value: assignment.value,
+            },
+            currentUser,
+            skipMetaUpdate: true,
+            request: this.req,
+          });
+        }
+        return null;
+      }),
+    );
+
     const attachments = await Attachment.find({ cardId: card.id });
     const comments = await Comment.find({ cardId: card.id });
     const commentUserIds = sails.helpers.utils.mapRecords(comments, 'userId');
@@ -195,6 +217,7 @@ module.exports = {
         attachments: createdAttachments,
         comments: createdComments,
         coverAttachmentId: createdCoverAttachmentId,
+        cardCustomFields: createdCardCustomFieldAssignments.filter(Boolean),
       },
     };
   },

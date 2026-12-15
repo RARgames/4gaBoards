@@ -10,6 +10,7 @@ import cardMemberships from './card-memberships';
 import cards from './cards';
 import comments from './comments';
 import core from './core';
+import customFields from './custom-fields';
 import http from './http';
 import labels from './labels';
 import lists from './lists';
@@ -40,6 +41,7 @@ export default {
   ...cards,
   ...comments,
   ...core,
+  ...customFields,
   ...labels,
   ...lists,
   ...mailTokens,

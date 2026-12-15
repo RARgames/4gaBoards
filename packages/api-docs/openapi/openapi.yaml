@@ -2887,6 +2887,132 @@ paths:
         - bearerAuth: []
         - clientId: []
           clientSecret: []
+  /api/cards/{cardId}/custom-fields:
+    post:
+      tags:
+        - card-custom-fields
+      summary: 'card custom fields: create'
+      operationId: cardCustomFieldsCreate
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9]+$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customFieldId:
+                  type: string
+                  pattern: ^[0-9]+$
+                value:
+                  type: string
+                  enum: [very_high, high, medium, low, very_low]
+              required: [customFieldId, value]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
+  /api/cards/{cardId}/custom-fields/{customFieldId}:
+    patch:
+      tags: [card-custom-fields]
+      summary: 'Card custom fields: patch'
+      operationId: cardCustomFieldsPatch
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9]+$' }
+        - name: customFieldId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9]+$' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                value:
+                  type: string
+                  enum: [very_high, high, medium, low, very_low]
+              required: [value]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
+    delete:
+      tags: [card-custom-fields]
+      summary: 'Card custom fields: delete'
+      operationId: cardCustomFieldsDelete
+      parameters:
+        - name: cardId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9]+$' }
+        - name: customFieldId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9]+$' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
   /api/mailTokens/{token}/lists:
     get:
       tags:

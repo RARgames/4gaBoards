@@ -90,6 +90,9 @@ module.exports.routes = {
   'DELETE /api/cards/:cardId/memberships': 'card-memberships/delete',
   'POST /api/cards/:cardId/labels': 'card-labels/create',
   'DELETE /api/cards/:cardId/labels/:labelId': 'card-labels/delete',
+  'POST /api/cards/:cardId/custom-fields': 'card-custom-fields/create',
+  'PATCH /api/cards/:cardId/custom-fields/:customFieldId': 'card-custom-fields/update',
+  'DELETE /api/cards/:cardId/custom-fields/:customFieldId': 'card-custom-fields/delete',
 
   'GET /api/mailTokens/:token/lists': 'mail-tokens/get-list-id',
   'POST /api/mailTokens': 'mail-tokens/create',

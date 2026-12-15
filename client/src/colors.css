@@ -197,6 +197,13 @@
   --fallbackColor: #888;
   --backgroundMentionUser: #3498db;
   --backgroundMentionDate: #fb8500;
+
+  /* Custom fields: priority */
+  --priorityVeryHigh: var(--textRed);
+  --priorityHigh: var(--backgroundProgressBarOrange);
+  --priorityMedium: var(--mdYellow);
+  --priorityLow: var(--textBlue);
+  --priorityVeryLow: #91a6b8;
 }
 
 /* Github Dark Theme */
@@ -396,6 +403,13 @@
   --fallbackColor: #888;
   --backgroundMentionUser: #58a6ff;
   --backgroundMentionDate: #fb8500;
+
+  /* Custom fields: priority */
+  --priorityVeryHigh: var(--textRed);
+  --priorityHigh: var(--backgroundProgressBarOrange);
+  --priorityMedium: var(--mdYellow);
+  --priorityLow: var(--textBlue);
+  --priorityVeryLow: #8b9db0;
 }
 
 /* Light Theme */
@@ -595,4 +609,11 @@
   --fallbackColor: #888;
   --backgroundMentionUser: #2196f3;
   --backgroundMentionDate: #fb8c00;
+
+  /* Custom fields: priority */
+  --priorityVeryHigh: var(--textRed);
+  --priorityHigh: var(--backgroundProgressBarOrange);
+  --priorityMedium: var(--mdYellow);
+  --priorityLow: var(--textBlue);
+  --priorityVeryLow: #627b90;
 }

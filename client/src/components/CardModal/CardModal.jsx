@@ -12,12 +12,14 @@ import useSelfAssignBySpacebar from '../../lib/hooks/use-self-assign-by-spacebar
 import { useUserDropSlot, useUserDropped, useUserDropTarget } from '../../lib/hooks/use-user-drop-slot';
 import { registerDescriptionOpenHandler } from '../../sagas/core/services/cards';
 import CardActionsPopup from '../Card/CardActionsPopup';
+import CustomFieldsPopup from '../CustomFieldsPopup';
 import DeletePopup from '../DeletePopup';
 import DueDate from '../DueDate';
 import DueDateEditPopup from '../DueDateEditPopup';
 import Label from '../Label';
 import LabelsPopup from '../LabelsPopup';
 import MembershipsPopup from '../MembershipsPopup';
+import Priority from '../Priority';
 import Tasks from '../Tasks';
 import Timer from '../Timer';
 import TimerEditPopup from '../TimerEditPopup';
@@ -54,6 +56,7 @@ const CardModal = React.memo(
     projectId,
     users,
     labels,
+    priority,
     tasks,
     attachments,
     comments,
@@ -109,6 +112,7 @@ const CardModal = React.memo(
     onLabelCreate,
     onLabelUpdate,
     onLabelDelete,
+    onPrioritySelect,
     onTaskCreate,
     onTaskUpdate,
     onTaskDuplicate,
@@ -213,6 +217,8 @@ const CardModal = React.memo(
       },
       [onUpdate],
     );
+
+    const handlePrioritySelect = useCallback((value) => onPrioritySelect(id, priority, value), [id, priority, onPrioritySelect]);
 
     const handleTimerUpdate = useCallback(
       (newTimer) => {
@@ -425,6 +431,7 @@ const CardModal = React.memo(
               name,
               isCompleted,
               dueDate,
+              priority,
               timer,
               boardId,
               listId,
@@ -463,6 +470,7 @@ const CardModal = React.memo(
             onLabelCreate={onLabelCreate}
             onLabelUpdate={onLabelUpdate}
             onLabelDelete={onLabelDelete}
+            onPrioritySelect={handlePrioritySelect}
             position="left-start"
             offset={0}
             hideCloseButton
@@ -608,6 +616,24 @@ const CardModal = React.memo(
             </span>
           ))}
         </LabelsPopup>
+      </div>
+    );
+
+    const priorityNode = (
+      <div className={s.headerItems}>
+        <div className={s.text}>
+          {t('common.customFields')}
+          {canEdit && (
+            <div className={s.popupWrapper}>
+              <CustomFieldsPopup priority={priority} onSelect={handlePrioritySelect} offset={0}>
+                <Button variant={ButtonVariant.Icon} title={t('common.addCustomField')} onClick={priority.definition ? undefined : () => onBoardFetch(boardId)}>
+                  <Icon type={IconType.Plus} size={IconSize.Size10} className={s.iconAddButton2} />
+                </Button>
+              </CustomFieldsPopup>
+            </div>
+          )}
+        </div>
+        {priority.assignment && <Priority definition={priority.definition} assignment={priority.assignment} variant="cardModal" canEdit={canEdit} onSelect={handlePrioritySelect} />}
       </div>
     );
 
@@ -908,6 +934,7 @@ const CardModal = React.memo(
           <div className={s.moduleContainer}>
             {membersNode}
             {labelsNode}
+            {priorityNode}
             {dueDateNode}
             {timerNode}
             {!hideClosestDueDate && closestDueDateNode}
@@ -963,6 +990,7 @@ CardModal.propTypes = {
   projectId: PropTypes.string.isRequired,
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  priority: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   tasks: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   attachments: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   comments: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
@@ -1018,6 +1046,7 @@ CardModal.propTypes = {
   onLabelCreate: PropTypes.func.isRequired,
   onLabelUpdate: PropTypes.func.isRequired,
   onLabelDelete: PropTypes.func.isRequired,
+  onPrioritySelect: PropTypes.func.isRequired,
   onTaskCreate: PropTypes.func.isRequired,
   onTaskUpdate: PropTypes.func.isRequired,
   onTaskDuplicate: PropTypes.func.isRequired,

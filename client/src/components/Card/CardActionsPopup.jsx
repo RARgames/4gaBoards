@@ -10,6 +10,7 @@ import DeleteStep from '../DeleteStep';
 import DueDateEditStep from '../DueDateEditStep';
 import LabelsStep from '../LabelsStep';
 import MembershipsStep from '../MembershipsStep';
+import { PriorityStep } from '../Priority/Priority';
 import TimerEditStep from '../TimerEditStep';
 import { Button, ButtonVariant, IconType, Popup, withPopup } from '../Utils';
 
@@ -17,6 +18,7 @@ const StepTypes = {
   USERS: 'USERS',
   LABELS: 'LABELS',
   EDIT_DUE_DATE: 'EDIT_DUE_DATE',
+  EDIT_PRIORITY: 'EDIT_PRIORITY',
   EDIT_TIMER: 'EDIT_TIMER',
   MOVE: 'MOVE',
   DELETE: 'DELETE',
@@ -56,6 +58,7 @@ const CardActionsStep = React.memo(
     onLabelCreate,
     onLabelUpdate,
     onLabelDelete,
+    onPrioritySelect,
     onActivitiesFetch,
     onMarkCompleted,
     onClose,
@@ -83,6 +86,10 @@ const CardActionsStep = React.memo(
 
     const handleEditDueDateClick = useCallback(() => {
       openStep(StepTypes.EDIT_DUE_DATE);
+    }, [openStep]);
+
+    const handlePriorityClick = useCallback(() => {
+      openStep(StepTypes.EDIT_PRIORITY);
     }, [openStep]);
 
     const handleEditTimerClick = useCallback(() => {
@@ -164,6 +171,8 @@ const CardActionsStep = React.memo(
           );
         case StepTypes.EDIT_DUE_DATE:
           return <DueDateEditStep defaultValue={card.dueDate} onUpdate={handleDueDateUpdate} onBack={handleBack} onClose={onClose} />;
+        case StepTypes.EDIT_PRIORITY:
+          return <PriorityStep value={card.priority.assignment?.value || ''} onSelect={onPrioritySelect} onBack={handleBack} onClose={onClose} />;
         case StepTypes.EDIT_TIMER:
           return <TimerEditStep defaultValue={card.timer} onUpdate={handleTimerUpdate} onBack={handleBack} onClose={onClose} />;
         case StepTypes.MOVE:
@@ -226,6 +235,7 @@ const CardActionsStep = React.memo(
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editMembers', { context: 'title' })} icon={IconType.Users} onClick={handleUsersClick} />}
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editLabels', { context: 'title' })} icon={IconType.Label} onClick={handleLabelsClick} />}
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editDueDate', { context: 'title' })} icon={IconType.Calendar} onClick={handleEditDueDateClick} />}
+        {canEdit && card.priority.definition && <Button variant={ButtonVariant.PopupContext} content={t('common.editPriority')} icon={IconType.Priority} onClick={handlePriorityClick} />}
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.editTimer', { context: 'title' })} icon={IconType.Timer} onClick={handleEditTimerClick} />}
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.moveCard', { context: 'title' })} icon={IconType.ArrowRight} onClick={handleMoveClick} />}
         {canEdit && <Button variant={ButtonVariant.PopupContext} content={t('common.duplicateCard', { context: 'title' })} icon={IconType.Duplicate} onClick={handleDuplicateClick} />}
@@ -270,6 +280,7 @@ CardActionsStep.propTypes = {
   onLabelCreate: PropTypes.func.isRequired,
   onLabelUpdate: PropTypes.func.isRequired,
   onLabelDelete: PropTypes.func.isRequired,
+  onPrioritySelect: PropTypes.func.isRequired,
   onActivitiesFetch: PropTypes.func.isRequired,
   onMarkCompleted: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,
