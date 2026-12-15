@@ -4,6 +4,7 @@ import attachments from './attachments';
 import boardMemberships from './board-memberships';
 import boardTemplates from './board-templates';
 import boards from './boards';
+import cardLinks from './card-links';
 import cards from './cards';
 import comments from './comments';
 import core from './core';
@@ -26,6 +27,7 @@ export default {
   ...boardMemberships,
   ...boardTemplates,
   ...boards,
+  ...cardLinks,
   ...cards,
   ...comments,
   ...core,

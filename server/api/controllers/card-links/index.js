@@ -4,7 +4,7 @@ const Errors = {
 
 module.exports = {
   inputs: {
-    id: {
+    projectId: {
       type: 'string',
       regex: /^[0-9]+$/,
       required: true,
@@ -18,16 +18,16 @@ module.exports = {
   async fn(inputs) {
     const { currentUser } = this.req;
 
-    const project = await Project.findOne(inputs.id);
+    const isProjectMember = await sails.helpers.users.isProjectMember(currentUser.id, inputs.projectId);
 
-    if (!project) {
-      throw Errors.PROJECT_NOT_FOUND;
+    if (!isProjectMember) {
+      throw Errors.PROJECT_NOT_FOUND; // Forbidden
     }
 
-    let boards = await sails.helpers.projects.getBoards(project.id);
+    let boards = await sails.helpers.projects.getBoards(inputs.projectId);
     let boardIds = sails.helpers.utils.mapRecords(boards);
 
-    const isProjectManager = await sails.helpers.users.isProjectManager(currentUser.id, project.id);
+    const isProjectManager = await sails.helpers.users.isProjectManager(currentUser.id, inputs.projectId);
 
     if (!isProjectManager) {
       const boardMemberships = await sails.helpers.boardMemberships.getMany({
@@ -43,16 +43,16 @@ module.exports = {
       boards = boards.filter((board) => boardIds.includes(board.id));
     }
 
-    const lists = boardIds.length > 0 ? await sails.helpers.boards.getLists(boardIds) : [];
-    const cards = boardIds.length > 0 ? await sails.helpers.boards.getCards(boardIds) : [];
+    const lists = await sails.helpers.boards.getLists(boardIds);
+    const cards = await sails.helpers.boards.getCards(boardIds);
     const cardLinks = await sails.helpers.cards.getLinks(cards);
 
     return {
       items: cardLinks,
       included: {
-        boards: boards.map((board) => _.pick(board, ['id', 'projectId', 'name', 'position'])),
-        lists: lists.map((list) => _.pick(list, ['id', 'boardId', 'name', 'position', 'isCompleted'])),
-        cards: cards.map((card) => _.pick(card, ['id', 'boardId', 'listId', 'name', 'position', 'isCompleted', 'dueDate'])),
+        boards: boards.map((board) => _.pick(board, ['id', 'name', 'position'])),
+        lists: lists.map((list) => _.pick(list, ['id', 'boardId', 'name', 'position'])),
+        cards: cards.map((card) => _.pick(card, ['id', 'boardId', 'listId', 'name', 'position'])),
       },
     };
   },

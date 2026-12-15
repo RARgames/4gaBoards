@@ -41,7 +41,6 @@ module.exports.routes = {
   'GET /api/projects': 'projects/index',
   'POST /api/projects': 'projects/create',
   'GET /api/projects/:id': 'projects/show',
-  'GET /api/projects/:id/card-links': 'projects/card-links',
   'PATCH /api/projects/:id': 'projects/update',
   'POST /api/projects/:id/background-image': 'projects/update-background-image',
   'DELETE /api/projects/:id': 'projects/delete',
@@ -91,6 +90,8 @@ module.exports.routes = {
   'DELETE /api/cards/:cardId/memberships': 'card-memberships/delete',
   'POST /api/cards/:cardId/labels': 'card-labels/create',
   'DELETE /api/cards/:cardId/labels/:labelId': 'card-labels/delete',
+
+  'GET /api/projects/:projectId/card-links': 'card-links/index',
 
   'GET /api/mailTokens/:token/lists': 'mail-tokens/get-list-id',
   'POST /api/mailTokens': 'mail-tokens/create',

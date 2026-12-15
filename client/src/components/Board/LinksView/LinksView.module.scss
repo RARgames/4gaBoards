@@ -1,0 +1,186 @@
+/* Heights of list elements are used in utils/links-view-layouts.js */
+:global(#app) {
+  .wrapper {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .message {
+    color: var(--text3);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .action {
+    background: var(--backgroundButton);
+    height: auto;
+    padding: 4px 10px;
+    width: auto;
+
+    &:hover {
+      background: var(--backgroundButtonHover);
+    }
+  }
+
+  .actionActive {
+    background: var(--backgroundFilterSelected);
+
+    &:hover {
+      background: var(--backgroundFilterSelectedHover);
+    }
+  }
+
+  .boardLabel {
+    font-size: 30px;
+    font-weight: bold;
+    pointer-events: none;
+    position: absolute;
+    transform-origin: 0 0;
+    transition: transform 0.9s ease-out;
+    white-space: nowrap;
+  }
+
+  .list {
+    background: var(--backgroundList);
+    border-radius: 8px;
+    border-top: 4px solid;
+    padding-bottom: 8px;
+    position: absolute;
+    transition: transform 0.9s ease-out;
+  }
+
+  .listHeader {
+    cursor: move;
+    height: 54px;
+    padding: 8px 12px;
+  }
+
+  .boardName {
+    color: var(--text3);
+    display: block;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .listName {
+    color: var(--text0);
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .listCardCount {
+    color: var(--textCounter);
+    font-size: 12px;
+    font-weight: normal;
+  }
+
+  .listEmpty {
+    color: var(--text4);
+    margin: 8px 8px 0;
+    padding-top: 22px;
+    text-align: center;
+  }
+
+  .list [data-linked-card] {
+    margin: 8px 8px 0;
+    width: calc(100% - 16px);
+  }
+
+  .cardName {
+    display: -webkit-box;
+    font-size: 13px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 16px;
+    overflow: hidden;
+  }
+
+  .cardLinks {
+    color: var(--text3);
+    display: block;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cardLinkCount {
+    color: var(--textGold);
+    margin-right: 6px;
+  }
+
+  .group {
+    background: var(--backgroundList);
+    border-radius: 8px;
+    outline: 1px dashed var(--borderVivid);
+    position: absolute;
+    transition: transform 0.9s ease-out;
+  }
+
+  .groupHeader {
+    align-items: center;
+    cursor: move;
+    display: flex;
+    gap: 6px;
+    padding: 0 12px;
+    width: 100%;
+  }
+
+  .groupName {
+    color: var(--text0);
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .groupCardCount {
+    color: var(--textCounter);
+    font-size: 12px;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  .color {
+    border-radius: 3px;
+    flex: 0 0 auto;
+    height: 9px;
+    width: 9px;
+  }
+
+  .linkedCards {
+    border-top: 1px dashed var(--borderVivid);
+    display: block;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+
+  .linkedCard {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+  }
+
+  .linkedCardName {
+    font-size: 12px;
+    line-height: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boardLabel,
+    .list,
+    .group {
+      transition: none;
+    }
+  }
+}

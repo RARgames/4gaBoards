@@ -16,8 +16,6 @@ export default function* projectsWatchers() {
     takeEvery(EntryActionTypes.PROJECT_DELETE, ({ payload: { id } }) => services.deleteProject(id)),
     takeEvery(EntryActionTypes.CURRENT_PROJECT_DELETE, () => services.deleteCurrentProject()),
     takeEvery(EntryActionTypes.PROJECT_DELETE_HANDLE, ({ payload: { project } }) => services.handleProjectDelete(project)),
-    takeEvery(EntryActionTypes.CURRENT_PROJECT_CARD_LINKS_FETCH, () => services.fetchCurrentProjectCardLinks()),
-    takeEvery(EntryActionTypes.LINKED_CARD_OPEN, ({ payload: { cardId, boardId } }) => services.openLinkedCard(cardId, boardId)),
     takeEvery(EntryActionTypes.PROJECT_IMPORT_GETTING_STARTED, ({ payload: { data, userRequested } }) => services.importGettingStartedProject(data, userRequested)),
   ]);
 }

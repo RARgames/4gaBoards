@@ -1,0 +1,28 @@
+:global(#app) {
+  .card {
+    background: var(--backgroundCard);
+    border-left: 4px solid;
+    border-radius: 3px;
+    color: var(--text1);
+    display: block;
+    overflow: hidden;
+    padding: 6px 8px;
+    text-align: left;
+
+    &:hover {
+      background: var(--backgroundCardHover);
+    }
+  }
+
+  &:global([data-theme-shape='rounded']) .card {
+    border-radius: 8px;
+  }
+
+  .cardActive {
+    background: var(--backgroundCardSelected);
+  }
+
+  .cardUnlinked {
+    opacity: 0.5;
+  }
+}

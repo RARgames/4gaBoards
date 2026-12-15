@@ -6,8 +6,8 @@ import DroppableTypes from '../../constants/DroppableTypes';
 import Paths from '../../constants/Paths';
 import BoardActionsContainer from '../../containers/BoardActionsContainer';
 import BoardViewContainer from '../../containers/BoardViewContainer';
-import CardLinks3DContainer from '../../containers/CardLinks3DContainer';
 import CardModalContainer from '../../containers/CardModalContainer';
+import LinksViewContainer from '../../containers/LinksViewContainer';
 import ListViewContainer from '../../containers/ListViewContainer';
 import { dropAnimation } from '../../lib/hooks/use-drop-animation';
 import { withPathView, getPathView, stripPathView } from '../../utils/path-view';
@@ -48,7 +48,7 @@ const Board = React.memo(({ id, board, cardId, isCardModalOpened, pathname, path
       <div className={s.wrapper}>
         {viewMode === 'board' && <BoardViewContainer isCustomBackground={!!board?.background} />}
         {viewMode === 'list' && <ListViewContainer />}
-        {viewMode === 'links' && <CardLinks3DContainer />}
+        {viewMode === 'links' && <LinksViewContainer />}
         {isCardModalOpened && <CardModalContainer />}
       </div>
     </div>

@@ -1,0 +1,35 @@
+:global(#app) {
+  .lines {
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+  }
+
+  .line path {
+    animation: flow 1.4s linear infinite;
+    fill: none;
+    opacity: 0.9;
+    stroke-dasharray: 7 6;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .lineActive path {
+    opacity: 1;
+    stroke-width: 3.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line path {
+      animation: none;
+    }
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}

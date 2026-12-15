@@ -1,12 +1,6 @@
-const CARD_URL_REGEX = /\/cards\/([0-9]+)(?![0-9])/g;
+const CARD_URL_REGEX = /\/cards\/([0-9]+)/g;
 
-const extractCardIds = (text) => {
-  if (!_.isString(text) || !text.includes('/cards/')) {
-    return [];
-  }
-
-  return [...text.matchAll(CARD_URL_REGEX)].map((match) => match[1]);
-};
+const getLinkedCardIds = (text) => [...(text || '').matchAll(CARD_URL_REGEX)].map((match) => match[1]);
 
 module.exports = {
   inputs: {
@@ -16,39 +10,25 @@ module.exports = {
     },
   },
 
-  // Cards reference each other by pasting a card URL (…/cards/<id>) into a description, a task or a comment.
-  // Returns one link per referencing/referenced pair, limited to the cards passed in.
+  // Cards are linked by card URLs in descriptions, task names and comments. Only links between the given cards are returned
   async fn(inputs) {
     const cardIds = sails.helpers.utils.mapRecords(inputs.cards);
-    const cardIdSet = new Set(cardIds);
-    const pairs = new Map();
-
-    const addLinks = (cardId, text) => {
-      extractCardIds(text).forEach((linkedCardId) => {
-        if (linkedCardId === cardId || !cardIdSet.has(linkedCardId)) {
-          return;
-        }
-
-        const key = `${cardId}:${linkedCardId}`;
-
-        if (!pairs.has(key)) {
-          pairs.set(key, { cardId, linkedCardId });
-        }
-      });
-    };
-
-    if (cardIds.length === 0) {
-      return [];
-    }
-
-    inputs.cards.forEach((card) => addLinks(card.id, card.description));
-
     const tasks = await sails.helpers.tasks.getMany({ cardId: cardIds });
-    tasks.forEach((task) => addLinks(task.cardId, task.name));
-
     const comments = await sails.helpers.comments.getMany({ cardId: cardIds, deletedAt: null });
-    comments.forEach((comment) => addLinks(comment.cardId, comment.data && comment.data.text));
 
-    return [...pairs.values()];
+    const texts = [
+      ...inputs.cards.map((card) => ({ cardId: card.id, text: card.description })),
+      ...tasks.map((task) => ({ cardId: task.cardId, text: task.name })),
+      ...comments.map((comment) => ({ cardId: comment.cardId, text: comment.data.text })),
+    ];
+
+    const availableCardIds = new Set(cardIds);
+    const cardLinks = texts.flatMap(({ cardId, text }) =>
+      getLinkedCardIds(text)
+        .filter((linkedCardId) => linkedCardId !== cardId && availableCardIds.has(linkedCardId))
+        .map((linkedCardId) => ({ cardId, linkedCardId })),
+    );
+
+    return _.uniqBy(cardLinks, ({ cardId, linkedCardId }) => `${cardId}:${linkedCardId}`);
   },
 };
