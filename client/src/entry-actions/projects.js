@@ -86,6 +86,19 @@ const importGettingStartedProject = (data, userRequested) => ({
   },
 });
 
+const fetchCurrentProjectCardLinks = () => ({
+  type: EntryActionTypes.CURRENT_PROJECT_CARD_LINKS_FETCH,
+  payload: {},
+});
+
+const openLinkedCard = (cardId, boardId) => ({
+  type: EntryActionTypes.LINKED_CARD_OPEN,
+  payload: {
+    cardId,
+    boardId,
+  },
+});
+
 export default {
   createProject,
   handleProjectCreate,
@@ -99,4 +112,6 @@ export default {
   deleteCurrentProject,
   handleProjectDelete,
   importGettingStartedProject,
+  fetchCurrentProjectCardLinks,
+  openLinkedCard,
 };

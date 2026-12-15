@@ -138,6 +138,32 @@ importGettingStartedProject.failure = (error) => ({
   },
 });
 
+const fetchProjectCardLinks = (id) => ({
+  type: ActionTypes.PROJECT_CARD_LINKS_FETCH,
+  payload: {
+    id,
+  },
+});
+
+fetchProjectCardLinks.success = (id, cardLinks, boards, lists, cards) => ({
+  type: ActionTypes.PROJECT_CARD_LINKS_FETCH__SUCCESS,
+  payload: {
+    id,
+    cardLinks,
+    boards,
+    lists,
+    cards,
+  },
+});
+
+fetchProjectCardLinks.failure = (id, error) => ({
+  type: ActionTypes.PROJECT_CARD_LINKS_FETCH__FAILURE,
+  payload: {
+    id,
+    error,
+  },
+});
+
 export default {
   createProject,
   handleProjectCreate,
@@ -147,4 +173,5 @@ export default {
   deleteProject,
   handleProjectDelete,
   importGettingStartedProject,
+  fetchProjectCardLinks,
 };

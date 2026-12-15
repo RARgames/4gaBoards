@@ -41,6 +41,7 @@ module.exports.routes = {
   'GET /api/projects': 'projects/index',
   'POST /api/projects': 'projects/create',
   'GET /api/projects/:id': 'projects/show',
+  'GET /api/projects/:id/card-links': 'projects/card-links',
   'PATCH /api/projects/:id': 'projects/update',
   'POST /api/projects/:id/background-image': 'projects/update-background-image',
   'DELETE /api/projects/:id': 'projects/delete',

@@ -18,6 +18,7 @@ import { ReactComponent as CircleQuestion } from '../../../assets/icons/CircleQu
 import { ReactComponent as Close } from '../../../assets/icons/Close.svg';
 import { ReactComponent as Comment } from '../../../assets/icons/Comment.svg';
 import { ReactComponent as Copy } from '../../../assets/icons/Copy.svg';
+import { ReactComponent as Cube } from '../../../assets/icons/Cube.svg';
 import { ReactComponent as Duplicate } from '../../../assets/icons/Duplicate.svg';
 import { ReactComponent as EllipsisVertical } from '../../../assets/icons/EllipsisVertical.svg';
 import { ReactComponent as Envelope } from '../../../assets/icons/Envelope.svg';
@@ -90,6 +91,7 @@ const IconType = {
   Close,
   Comment,
   Copy,
+  Cube,
   Duplicate,
   EllipsisVertical,
   Envelope,

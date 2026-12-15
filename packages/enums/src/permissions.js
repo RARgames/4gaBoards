@@ -25,6 +25,7 @@ const Permissions = {
   PROJECT_LIST: 'projects.index',
   PROJECT_CREATE: 'projects.create',
   PROJECT_DETAILS: 'projects.show',
+  PROJECT_CARD_LINKS: 'projects.card-links',
   PROJECT_UPDATE: 'projects.update',
   PROJECT_UPDATE_BACKGROUND_IMAGE: 'projects.update-background-image',
   PROJECT_DELETE: 'projects.delete',

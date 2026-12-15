@@ -145,6 +145,9 @@ const BoardActions = React.memo(
           <Button variant={ButtonVariant.IconBase} title={t('common.switchToListView')} onClick={() => onViewModeChange('list')} className={clsx(s.switchViewButton, viewMode === 'list' && s.active)}>
             <Icon type={IconType.List} size={IconSize.Size18} />
           </Button>
+          <Button variant={ButtonVariant.IconBase} title={t('common.switchToLinksView')} onClick={() => onViewModeChange('links')} className={clsx(s.switchViewButton, viewMode === 'links' && s.active)}>
+            <Icon type={IconType.Cube} size={IconSize.Size18} />
+          </Button>
         </div>
         {isProjectManager && (
           <div className={clsx(s.action, s.actionRightFirst)}>
