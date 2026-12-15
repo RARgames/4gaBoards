@@ -1,0 +1,28 @@
+:global(#app) {
+  .data {
+    color: var(--text0);
+  }
+
+  .user {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    border-radius: 3px;
+    gap: 3px;
+    padding: 0 2px;
+  }
+
+  .user .avatar {
+    display: inline-flex;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: normal;
+    flex-shrink: 0;
+  }
+}

@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 
 import Paths from '../../constants/Paths';
 import { ExternalLink } from '../Utils';
+import ActivityUser from './ActivityUser';
 
 import * as s from './ActivityMessage.module.scss';
 
@@ -51,7 +52,7 @@ const ActivityMessage = React.memo(({ activity, isTruncated, hideCardDetails, hi
     let node;
 
     if (slot === 'user') {
-      node = <span className={s.data} title={title} style={style} />;
+      node = <ActivityUser name={title} avatarUrl={activity.referencedUser?.avatarUrl} title={title} style={style} />;
     } else if (slot === 'project') {
       if (activity.project) {
         node = <Link to={Paths.PROJECTS.replace(':id', activity.project.id)} className={s.linked} title={title} onClick={onClose} style={style} />;
