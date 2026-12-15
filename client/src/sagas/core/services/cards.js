@@ -29,12 +29,14 @@ export function* createCard(listId, data, autoOpen, index) {
     name: autoCapitalizeCardTitle ? capitalizeCardTitle(data.name) : data.name,
     position: yield select(selectors.selectNextCardPosition, listId, index),
   };
+  const { isCompleted = false, ...requestData } = nextData;
 
   const localId = yield call(createLocalId);
 
   yield put(
     actions.createCard({
-      ...nextData,
+      ...requestData,
+      isCompleted,
       boardId,
       listId,
       id: localId,
