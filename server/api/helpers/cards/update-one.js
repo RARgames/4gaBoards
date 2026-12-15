@@ -182,7 +182,7 @@ module.exports = {
       if (values.list && card.isCompleted && !prevCard.isCompleted) {
         await sails.helpers.cards.completeTasks.with({
           card,
-          board,
+          board: values.board || inputs.board,
           currentUser,
           request: inputs.request,
         });
