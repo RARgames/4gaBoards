@@ -35,3 +35,5 @@ overrides:
 permissions:
   '@tanstack/react-table':
     skills: true
+minimumReleaseAgeExclude:
+  - '@uiw/react-color-swatch@2.10.7'
