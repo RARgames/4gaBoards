@@ -20,7 +20,7 @@ const TaskActionsStep = React.memo(
   ({
     name,
     dueDate,
-    allBoardMemberships,
+    boardAndTaskMemberships,
     boardMemberships,
     users,
     activities,
@@ -85,7 +85,7 @@ const TaskActionsStep = React.memo(
         case StepTypes.EDIT_MEMBERS:
           return (
             <MembershipsStep
-              items={allBoardMemberships}
+              items={boardAndTaskMemberships}
               currentUserIds={userIds}
               memberships={boardMemberships}
               onUserSelect={onUserAdd}
@@ -149,7 +149,7 @@ const TaskActionsStep = React.memo(
 TaskActionsStep.propTypes = {
   name: PropTypes.string.isRequired,
   dueDate: PropTypes.instanceOf(Date),
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   activities: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types

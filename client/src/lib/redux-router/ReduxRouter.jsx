@@ -27,7 +27,7 @@ function ReduxRouter({ children, history, selector, basename }) {
 }
 
 ReduxRouter.propTypes = {
-  children: PropTypes.element.isRequired,
+  children: PropTypes.node.isRequired,
   history: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   selector: PropTypes.func,
   basename: PropTypes.string,

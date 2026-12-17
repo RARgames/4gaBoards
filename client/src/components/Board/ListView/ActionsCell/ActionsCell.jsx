@@ -14,7 +14,7 @@ const ActionsCell = React.memo(
     isCompleted,
     projectId,
     allProjectsToLists,
-    allBoardMemberships,
+    boardAndCardMemberships,
     boardMemberships,
     boardLabels,
     url,
@@ -87,7 +87,7 @@ const ActionsCell = React.memo(
             lastActivityId,
           }}
           projectsToLists={allProjectsToLists}
-          allBoardMemberships={allBoardMemberships}
+          boardAndCardMemberships={boardAndCardMemberships}
           boardMemberships={boardMemberships}
           currentUserIds={users.map((user) => user.id)}
           labels={boardLabels}
@@ -140,7 +140,7 @@ ActionsCell.propTypes = {
   isCompleted: PropTypes.bool.isRequired,
   projectId: PropTypes.string.isRequired,
   allProjectsToLists: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndCardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardLabels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   url: PropTypes.string.isRequired,

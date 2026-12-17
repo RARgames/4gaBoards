@@ -17,7 +17,7 @@ const Filters = React.memo(
   ({
     users,
     labels,
-    allBoardMemberships,
+    boardAndCardAndTaskMemberships,
     boardMemberships,
     boardLabels,
     canEdit,
@@ -89,7 +89,7 @@ const Filters = React.memo(
       <>
         <span className={s.filter}>
           <MembershipsPopup
-            items={allBoardMemberships}
+            items={boardAndCardAndTaskMemberships}
             currentUserIds={users.map((user) => user.id)}
             title={t('common.filterByMembers', { context: 'title' })}
             memberships={boardMemberships}
@@ -201,7 +201,7 @@ const Filters = React.memo(
 Filters.propTypes = {
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndCardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardLabels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   canEdit: PropTypes.bool.isRequired,

@@ -31,7 +31,7 @@ const expectCreatedTitle = (enabled, input, expectedName, mentions = []) => {
   const submitData = buildSubmitData(input, mentions);
   const name = getCleanName(input, submitData);
   const extras = toExtras(submitData);
-  const generator = createCard('list', { name, isCompleted: false, ...extras });
+  const generator = createCard('list', { name, ...extras });
 
   expect(generator.next().value).toEqual(select(selectors.selectListById, 'list'));
   expect(generator.next({ boardId: 'board' }).value).toEqual(select(selectors.selectCurrentUserPrefs));
@@ -41,8 +41,8 @@ const expectCreatedTitle = (enabled, input, expectedName, mentions = []) => {
   expect(generator.next(preference).value).toEqual(positionSelection);
   expect(generator.next(10).value).toEqual(call(createLocalId));
 
-  const data = { name: expectedName, isCompleted: false, ...extras, position: 10 };
-  const localCard = { ...data, boardId: 'board', listId: 'list', id: 'local:1' };
+  const data = { name: expectedName, ...extras, position: 10 };
+  const localCard = { ...data, isCompleted: false, boardId: 'board', listId: 'list', id: 'local:1' };
   expect(generator.next('local:1').value).toEqual(put(actions.createCard(localCard)));
 
   const createRequest = call(request, api.createCard, 'list', data);

@@ -26,7 +26,7 @@ export const makeSelectAttachmentActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Attachment }, id, currentUserId) => {
+    ({ Attachment, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -41,7 +41,7 @@ export const makeSelectAttachmentActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
 
       return activities;
@@ -72,7 +72,7 @@ export const makeSelectCommentActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Comment }, id, currentUserId) => {
+    ({ Comment, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -87,7 +87,7 @@ export const makeSelectCommentActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
 
       return activities;
@@ -118,7 +118,7 @@ export const makeSelectTaskActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Task }, id, currentUserId) => {
+    ({ Task, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -133,7 +133,7 @@ export const makeSelectTaskActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
 
       return activities;
@@ -164,7 +164,7 @@ export const makeSelectCardActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Card }, id, currentUserId) => {
+    ({ Card, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -179,7 +179,7 @@ export const makeSelectCardActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -208,7 +208,7 @@ export const makeSelectListActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ List }, id, currentUserId) => {
+    ({ List, User }, id, currentUserId) => {
       const listModel = List.withId(id);
 
       if (!listModel) {
@@ -219,7 +219,7 @@ export const makeSelectListActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -252,7 +252,7 @@ export const makeSelectBoardActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Board }, id, currentUserId) => {
+    ({ Board, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -267,7 +267,7 @@ export const makeSelectBoardActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -300,7 +300,7 @@ export const makeSelectProjectActivitiesById = () =>
     orm,
     (_, id) => id,
     (state) => selectCurrentUserId(state),
-    ({ Project }, id, currentUserId) => {
+    ({ Project, User }, id, currentUserId) => {
       if (!id) {
         return id;
       }
@@ -315,7 +315,7 @@ export const makeSelectProjectActivitiesById = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -363,7 +363,7 @@ export const makeSelectUserActivitiesById = () =>
         .getOrderedUserActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -411,7 +411,7 @@ export const makeSelectUserAccountActivitiesById = () =>
         .getOrderedUserAccountActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );
@@ -435,7 +435,7 @@ export const makeSelectInstanceActivities = () =>
   createSelector(
     orm,
     (state) => selectCurrentUserId(state),
-    ({ Core }, currentUserId) => {
+    ({ Core, User }, currentUserId) => {
       const instanceModel = Core.withId(0);
 
       if (!instanceModel) {
@@ -446,7 +446,7 @@ export const makeSelectInstanceActivities = () =>
         .getOrderedActivitiesQuerySet()
         .toModelArray()
         .map((activityModel) => ({
-          ...getActivityDetails(activityModel, currentUserId),
+          ...getActivityDetails(activityModel, currentUserId, User),
         }));
     },
   );

@@ -35,7 +35,7 @@ const CardAdd = React.memo(({ isOpen, onCreate, onClose, boardLabels, boardMembe
         return;
       }
 
-      onCreate({ name, isCompleted: false, ...toExtras(submitData) }, autoOpen);
+      onCreate({ name, ...toExtras(submitData) }, autoOpen);
       resetValue();
 
       if (autoOpen) {

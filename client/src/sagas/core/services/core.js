@@ -1,21 +1,66 @@
-import { call, fork, put, select, take } from 'redux-saga/effects';
+import { eventChannel } from 'redux-saga';
+import { call, fork, put, race, select, take } from 'redux-saga/effects';
 
 import actions from '../../../actions';
 import api from '../../../api';
+import EntryActionTypes from '../../../constants/EntryActionTypes';
+import entryActions from '../../../entry-actions';
 import i18n from '../../../i18n';
 import selectors from '../../../selectors';
 import { initializeHyperDX, setHyperDXUserInfo } from '../../../utils/hyperdx-init';
-import { getPushNotificationsSubscriptionData } from '../../../utils/push-notifications';
+import { getPushNotificationsPromptKey, getPushNotificationsSubscriptionData, isPushNotificationSupported } from '../../../utils/push-notifications';
 import request from '../request';
 import requests from '../requests';
 
-function* reconcilePushNotificationsSubscription() {
+const createPushPermissionChannel = (promptKey) =>
+  eventChannel((emit) => {
+    const handleClick = (event) => {
+      try {
+        if (event.target instanceof window.Element && event.target.closest('[data-push-notification-control]')) return;
+        if (window.localStorage.getItem(promptKey)) return;
+        window.localStorage.setItem(promptKey, 'true');
+        emit({ permission: window.Notification.requestPermission() });
+      } catch (error) {
+        emit({ error });
+      }
+    };
+
+    document.addEventListener('click', handleClick, true);
+    return () => document.removeEventListener('click', handleClick, true);
+  });
+
+export function* reconcilePushNotificationsSubscription(userId, available) {
   try {
     const subscription = yield call(getPushNotificationsSubscriptionData);
-    if (!subscription) return;
+    if (subscription) {
+      yield call(request, api.subscribePushNotifications, subscription);
+      yield put(actions.updatePushNotificationsDevice(true));
+      return;
+    }
 
-    yield call(request, api.subscribePushNotifications, subscription);
-    yield put(actions.updatePushNotificationsDevice(true));
+    if (!available || !isPushNotificationSupported() || window.Notification.permission === 'denied') return;
+
+    const promptKey = getPushNotificationsPromptKey(userId);
+    if (window.localStorage.getItem(promptKey)) return;
+    const channel = yield call(createPushPermissionChannel, promptKey);
+    try {
+      const { result } = yield race({
+        result: take(channel),
+        changed: take(EntryActionTypes.CURRENT_USER_PUSH_NOTIFICATIONS_UPDATE),
+      });
+      if (!result) return;
+      if (result.error) throw result.error;
+
+      const { permission } = yield race({
+        permission: call(() => result.permission),
+        changed: take(EntryActionTypes.CURRENT_USER_PUSH_NOTIFICATIONS_UPDATE),
+      });
+      if (permission === 'granted') {
+        yield put(entryActions.updateCurrentUserPushNotifications(true));
+      }
+    } finally {
+      channel.close();
+    }
   } catch (error) {
     console.error('Failed to reconcile push notification subscription:', error); // eslint-disable-line no-console
   }
@@ -83,7 +128,7 @@ export function* initializeCore() {
     ),
   );
 
-  yield fork(reconcilePushNotificationsSubscription);
+  yield fork(reconcilePushNotificationsSubscription, user.id, core.item.pushNotificationsAvailable);
 }
 
 export function* changeCoreLanguage(language) {
@@ -135,7 +180,8 @@ export function* updateCoreSettings(data) {
 }
 
 export function* handleCoreSettingsUpdate(data) {
-  yield put(actions.handleCoreSettingsUpdate(data));
+  const { ssoUrls } = yield select(selectors.selectCoreSettings); // Preserve existing ssoUrls - might contain url for another client, we only accept the update directly from the user
+  yield put(actions.handleCoreSettingsUpdate({ ...data, ssoUrls }));
 }
 
 export default {

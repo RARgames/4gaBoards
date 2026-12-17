@@ -43,7 +43,7 @@ const Task = React.memo(
     rightClickContextMenu,
     selfAssignBySpacebar,
     currentUserId,
-    allBoardMemberships,
+    boardAndTaskMemberships,
     boardMemberships,
     users,
     activities,
@@ -269,7 +269,7 @@ const Task = React.memo(
             {users && (
               <MembershipsPopup
                 ref={taskMembershipsPopupRef}
-                items={allBoardMemberships}
+                items={boardAndTaskMemberships}
                 currentUserIds={users.map((user) => user.id)}
                 memberships={boardMemberships}
                 onUserSelect={onUserAdd}
@@ -296,7 +296,7 @@ const Task = React.memo(
                 cardName={cardName}
                 name={name}
                 dueDate={dueDate}
-                allBoardMemberships={allBoardMemberships}
+                boardAndTaskMemberships={boardAndTaskMemberships}
                 boardMemberships={boardMemberships}
                 users={users}
                 activities={activities}
@@ -345,7 +345,7 @@ Task.propTypes = {
   rightClickContextMenu: PropTypes.bool.isRequired,
   selfAssignBySpacebar: PropTypes.bool.isRequired,
   currentUserId: PropTypes.string.isRequired,
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   users: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   activities: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types

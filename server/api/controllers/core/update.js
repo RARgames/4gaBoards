@@ -1,3 +1,5 @@
+const { getRequestPublicUrl } = require('../../../utils/public-urls');
+
 const Errors = {
   CORE_NOT_FOUND: { coreNotFound: 'Core not found' },
   INSUFFICIENT_PERMISSIONS: { insufficientPermissions: 'Insufficient permissions' },
@@ -53,6 +55,12 @@ module.exports = {
       values.allowedRegisterDomains = _.uniq(inputs.allowedRegisterDomains.map((d) => d.trim().toLowerCase()).filter(Boolean));
     }
 
+    const publicUrl = getRequestPublicUrl(this.req, sails.config.custom.publicUrls, sails.config.custom.baseUrl);
+    const ssoUrls = {
+      ...sails.config.custom.ssoUrls,
+      ...(sails.config.custom.permissiveOidcProxy && { oidc: `${publicUrl}/auth/oidc` }),
+    };
+
     const prevCore = { ...core };
     core = await Core.updateOne({ id: 0 }).set({ updatedById: currentUser.id, ...values });
     const coreItem = {
@@ -64,7 +72,7 @@ module.exports = {
       syncSsoDataOnAuth: core.syncSsoDataOnAuth,
       syncSsoAdminOnAuth: core.syncSsoAdminOnAuth,
       allowedRegisterDomains: core.allowedRegisterDomains.join(';'),
-      ssoUrls: sails.config.custom.ssoUrls,
+      ssoUrls,
       ssoAvailable: sails.config.custom.ssoAvailable,
       oidcEnabledMethods: sails.config.custom.oidcEnabledMethods,
       demoMode: sails.config.custom.demoMode,

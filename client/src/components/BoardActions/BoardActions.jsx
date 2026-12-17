@@ -25,7 +25,7 @@ const BoardActions = React.memo(
     filteredCardCount,
     memberships,
     boardTemplates,
-    allBoardCardAndTaskMemberships,
+    boardAndCardAndTaskMemberships,
     labels,
     filterUsers,
     filterLabels,
@@ -119,7 +119,7 @@ const BoardActions = React.memo(
           <Filters
             users={filterUsers}
             labels={filterLabels}
-            allBoardMemberships={allBoardCardAndTaskMemberships}
+            boardAndCardAndTaskMemberships={boardAndCardAndTaskMemberships}
             boardMemberships={memberships}
             boardLabels={labels}
             canEdit={canEdit}
@@ -224,7 +224,7 @@ BoardActions.propTypes = {
   filteredCardCount: PropTypes.number.isRequired,
   memberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardTemplates: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
-  allBoardCardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndCardAndTaskMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   filterUsers: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   filterLabels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types

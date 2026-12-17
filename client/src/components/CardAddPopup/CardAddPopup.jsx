@@ -41,7 +41,7 @@ const CardAddStep = React.memo(({ lists, boardLabels, boardMemberships, forcedDe
         return;
       }
 
-      onCreate(selectedList ? selectedList.id : forcedDefaultListId, { name, isCompleted: false, ...toExtras(submitData) }, autoOpen);
+      onCreate(selectedList ? selectedList.id : forcedDefaultListId, { name, ...toExtras(submitData) }, autoOpen);
       resetValue();
       setIsError(false);
       setIsDropdownError(false);

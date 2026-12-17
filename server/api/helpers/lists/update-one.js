@@ -85,6 +85,19 @@ module.exports = {
           });
         });
 
+        if (values.isCompleted) {
+          const board = await Board.findOne(list.boardId);
+          await Promise.all(
+            cardsInList.map((card) =>
+              sails.helpers.cards.completeTasks.with({
+                card,
+                board,
+                currentUser,
+              }),
+            ),
+          );
+        }
+
         await Promise.all(
           cardsInList.map((cardInList) =>
             sails.helpers.actions.createOne.with({
@@ -105,6 +118,8 @@ module.exports = {
             }),
           ),
         );
+
+        await sails.helpers.boards.updateStats.with({ boardId: list.boardId });
       }
 
       await sails.helpers.actions.createOne.with({

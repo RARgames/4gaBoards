@@ -135,7 +135,7 @@ export const selectFilteredProjectsWithDetailsForCurrentUser = createSelector(
   orm,
   selectProjectsForCurrentUser,
   (state) => selectCurrentUserId(state),
-  ({ Project, Board }, projectsData, currentUserId) => {
+  ({ Project, Board, User }, projectsData, currentUserId) => {
     const filteredProjects = projectsData?.filteredProjects;
     if (!filteredProjects) {
       return filteredProjects;
@@ -145,7 +145,7 @@ export const selectFilteredProjectsWithDetailsForCurrentUser = createSelector(
       model
         .getOrderedActivitiesQuerySet()
         .toModelArray()
-        .map((activityModel) => getActivityDetails(activityModel, currentUserId));
+        .map((activityModel) => getActivityDetails(activityModel, currentUserId, User));
 
     return filteredProjects.map((project) => {
       const projectModel = Project.withId(project.id);
@@ -247,7 +247,7 @@ export const selectNotificationsForCurrentUser = createSelector(
       .toModelArray()
       .map((notificationModel) => ({
         ...notificationModel.ref,
-        activity: notificationModel.activity ? getActivityDetails(notificationModel.activity, id, true) : undefined,
+        activity: notificationModel.activity ? getActivityDetails(notificationModel.activity, id, User, true) : undefined,
       }));
 
     let filteredNotifications = notifications;

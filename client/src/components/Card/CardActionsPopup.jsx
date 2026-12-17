@@ -27,7 +27,7 @@ const CardActionsStep = React.memo(
   ({
     card,
     projectsToLists,
-    allBoardMemberships,
+    boardAndCardMemberships,
     boardMemberships,
     currentUserIds,
     labels,
@@ -139,7 +139,7 @@ const CardActionsStep = React.memo(
         case StepTypes.USERS:
           return (
             <MembershipsStep
-              items={allBoardMemberships}
+              items={boardAndCardMemberships}
               currentUserIds={currentUserIds}
               memberships={boardMemberships}
               onUserSelect={onUserAdd}
@@ -241,7 +241,7 @@ const CardActionsStep = React.memo(
 CardActionsStep.propTypes = {
   card: PropTypes.object.isRequired, // eslint-disable-line react/forbid-prop-types
   projectsToLists: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
-  allBoardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
+  boardAndCardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   boardMemberships: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   currentUserIds: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types
   labels: PropTypes.array.isRequired, // eslint-disable-line react/forbid-prop-types

@@ -25,12 +25,14 @@ export const getPushNotificationsSubscriptionData = async () => (await getPushNo
 
 export const getPushNotificationsEndpoint = async () => (await getPushNotificationsSubscription())?.endpoint || null;
 
+export const getPushNotificationsPromptKey = (userId) => `push_notifications_prompted:${userId}`;
+
 export const subscribeToPushNotifications = async (publicKey) => {
   if (!isPushNotificationSupported() || window.Notification.permission === 'denied') {
     throw new Error('Push notifications are unavailable or permission was denied');
   }
 
-  const permission = await window.Notification.requestPermission();
+  const permission = window.Notification.permission === 'granted' ? 'granted' : await window.Notification.requestPermission();
   if (permission !== 'granted') {
     throw new Error('Browser notification permission was not granted');
   }
