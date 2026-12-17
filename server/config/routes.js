@@ -91,6 +91,8 @@ module.exports.routes = {
   'POST /api/cards/:cardId/labels': 'card-labels/create',
   'DELETE /api/cards/:cardId/labels/:labelId': 'card-labels/delete',
 
+  'GET /api/projects/:projectId/card-links': 'card-links/index',
+
   'GET /api/mailTokens/:token/lists': 'mail-tokens/get-list-id',
   'POST /api/mailTokens': 'mail-tokens/create',
   'PATCH /api/mailTokens/:id': 'mail-tokens/update',

@@ -25,6 +25,7 @@ tags:
   - name: board-templates
   - name: boards
   - name: card-labels
+  - name: card-links
   - name: card-memberships
   - name: cards
   - name: comments
@@ -1352,6 +1353,36 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+        - clientId: []
+          clientSecret: []
+  /api/projects/{projectId}/card-links:
+    get:
+      tags:
+        - card-links
+      summary: 'card links: index'
+      operationId: cardLinksIndex
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9]+$
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemsWithIncludedEnvelope'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
       security:

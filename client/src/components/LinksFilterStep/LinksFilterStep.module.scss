@@ -1,0 +1,16 @@
+:global(#app) {
+  .title {
+    color: var(--text3);
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0 4px;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .checkboxWrapper {
+    padding: 4px 0;
+  }
+}

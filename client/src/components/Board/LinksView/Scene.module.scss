@@ -1,0 +1,90 @@
+:global(#app) {
+  .header {
+    align-items: center;
+    background: var(--backgroundBase0);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 20px;
+  }
+
+  .title {
+    color: var(--text0);
+    font-weight: bold;
+  }
+
+  .summary {
+    color: var(--textCounter);
+    font-size: 12px;
+    margin-right: auto;
+  }
+
+  .boards {
+    color: var(--text3);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  .board {
+    align-items: center;
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .boardColor {
+    border-radius: 3px;
+    height: 10px;
+    width: 10px;
+  }
+
+  .stage {
+    background: var(--backgroundBase1);
+    cursor: grab;
+    flex: 1;
+    min-height: 0;
+    overflow: clip; /* Unlike hidden, it is not scrolled when a card gets focus */
+    position: relative;
+    touch-action: none;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .world {
+    height: 0;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease-out;
+    width: 0;
+  }
+
+  .message {
+    color: var(--text3);
+    left: 50%;
+    position: absolute;
+    top: 20px;
+    transform: translateX(-50%);
+  }
+
+  .hint {
+    bottom: 12px;
+    color: var(--text3);
+    font-size: 12px;
+    left: 20px;
+    pointer-events: none;
+    position: absolute;
+    right: 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .world {
+      transition: none;
+    }
+  }
+}

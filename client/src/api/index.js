@@ -6,6 +6,7 @@ import boardMemberships from './board-memberships';
 import boardTemplates from './board-templates';
 import boards from './boards';
 import cardLabels from './card-labels';
+import cardLinks from './card-links';
 import cardMemberships from './card-memberships';
 import cards from './cards';
 import comments from './comments';
@@ -37,6 +38,7 @@ export default {
   ...boards,
   ...cardLabels,
   ...cardMemberships,
+  ...cardLinks,
   ...cards,
   ...comments,
   ...core,

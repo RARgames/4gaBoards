@@ -77,6 +77,8 @@ const Permissions = {
   CARDLABEL_CREATE: 'card-labels.create',
   CARDLABEL_DELETE: 'card-labels.delete',
 
+  CARDLINK_LIST: 'card-links.index',
+
   MAILTOKEN_LIST_ID: 'mail-tokens.get-list-id',
   MAILTOKEN_CREATE: 'mail-tokens.create',
   MAILTOKEN_UPDATE: 'mail-tokens.update',
