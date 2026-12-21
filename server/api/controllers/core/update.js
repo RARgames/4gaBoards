@@ -25,6 +25,9 @@ module.exports = {
     syncSsoAdminOnAuth: {
       type: 'boolean',
     },
+    hideLocalLogin: {
+      type: 'boolean',
+    },
     allowedRegisterDomains: {
       type: 'json',
     },
@@ -49,7 +52,7 @@ module.exports = {
     if (!core) {
       throw Errors.CORE_NOT_FOUND;
     }
-    const values = _.pick(inputs, ['registrationEnabled', 'localRegistrationEnabled', 'ssoRegistrationEnabled', 'projectCreationAllEnabled', 'syncSsoDataOnAuth', 'syncSsoAdminOnAuth']);
+    const values = _.pick(inputs, ['registrationEnabled', 'localRegistrationEnabled', 'ssoRegistrationEnabled', 'projectCreationAllEnabled', 'syncSsoDataOnAuth', 'syncSsoAdminOnAuth', 'hideLocalLogin']);
 
     if (inputs.allowedRegisterDomains !== undefined) {
       values.allowedRegisterDomains = _.uniq(inputs.allowedRegisterDomains.map((d) => d.trim().toLowerCase()).filter(Boolean));
@@ -71,6 +74,7 @@ module.exports = {
       projectCreationAllEnabled: core.projectCreationAllEnabled,
       syncSsoDataOnAuth: core.syncSsoDataOnAuth,
       syncSsoAdminOnAuth: core.syncSsoAdminOnAuth,
+      hideLocalLogin: core.hideLocalLogin,
       allowedRegisterDomains: core.allowedRegisterDomains.join(';'),
       ssoUrls,
       ssoAvailable: sails.config.custom.ssoAvailable,
@@ -120,6 +124,8 @@ module.exports = {
           syncSsoDataOnAuth: values.syncSsoDataOnAuth !== undefined ? core.syncSsoDataOnAuth : undefined,
           prevSyncSsoAdminOnAuth: values.syncSsoAdminOnAuth !== undefined ? prevCore.syncSsoAdminOnAuth : undefined,
           syncSsoAdminOnAuth: values.syncSsoAdminOnAuth !== undefined ? core.syncSsoAdminOnAuth : undefined,
+          prevHideLocalLogin: values.hideLocalLogin !== undefined ? prevCore.hideLocalLogin : undefined,
+          hideLocalLogin: values.hideLocalLogin !== undefined ? core.hideLocalLogin : undefined,
           prevAllowedRegisterDomains: inputs.allowedRegisterDomains !== undefined ? prevCore.allowedRegisterDomains : undefined,
           allowedRegisterDomains: inputs.allowedRegisterDomains !== undefined ? core.allowedRegisterDomains : undefined,
         },

@@ -26,6 +26,7 @@ const InstanceSettings = React.memo(
     projectCreationAllEnabled,
     syncSsoDataOnAuth,
     syncSsoAdminOnAuth,
+    hideLocalLogin,
     demoMode,
     allowedRegisterDomains,
     createdAt,
@@ -85,6 +86,12 @@ const InstanceSettings = React.memo(
         syncSsoAdminOnAuth: !syncSsoAdminOnAuth,
       });
     }, [onCoreSettingsUpdate, syncSsoAdminOnAuth]);
+
+    const handleHideLocalLoginChange = useCallback(() => {
+      onCoreSettingsUpdate({
+        hideLocalLogin: !hideLocalLogin,
+      });
+    }, [hideLocalLogin, onCoreSettingsUpdate]);
 
     const handleAllowedRegisterDomainsSubmit = useCallback(
       (e) => {
@@ -179,6 +186,14 @@ const InstanceSettings = React.memo(
           description: t('common.descriptionSyncSsoAdminOnAuth'),
         },
         {
+          id: 'hideLocalLogin',
+          instanceSettings: t('common.hideLocalLogin'),
+          modifySettings: hideLocalLogin,
+          modifySettingsProps: { onChange: handleHideLocalLoginChange, disabled: demoMode, title: t('common.toggleItem', { item: t('common.hideLocalLogin', { postProcess: 'lowercase' }) }) },
+          currentValue: hideLocalLogin ? t('common.enabled') : t('common.disabled'),
+          description: t('common.descriptionHideLocalLogin'),
+        },
+        {
           id: 'allowedRegisterDomains',
           instanceSettings: t('common.allowedRegisterDomains'),
           modifySettings: allowedRegisterDomainsData.text,
@@ -201,12 +216,14 @@ const InstanceSettings = React.memo(
         demoMode,
         handleAllowedRegisterDomainsChange,
         handleAllowedRegisterDomainsSubmit,
+        handleHideLocalLoginChange,
         handleLocalRegistrationEnabledChange,
         handleProjectCreationAllEnabledChange,
         handleRegistrationEnabledChange,
         handleSsoRegistrationEnabledChange,
         handleSyncSsoAdminOnAuthChange,
         handleSyncSsoDataOnAuthChange,
+        hideLocalLogin,
         isErrorAllowedRegisterDomains,
         localRegistrationEnabled,
         projectCreationAllEnabled,
@@ -344,6 +361,7 @@ InstanceSettings.propTypes = {
   projectCreationAllEnabled: PropTypes.bool.isRequired,
   syncSsoDataOnAuth: PropTypes.bool.isRequired,
   syncSsoAdminOnAuth: PropTypes.bool.isRequired,
+  hideLocalLogin: PropTypes.bool.isRequired,
   demoMode: PropTypes.bool.isRequired,
   allowedRegisterDomains: PropTypes.string.isRequired,
   createdAt: PropTypes.instanceOf(Date),

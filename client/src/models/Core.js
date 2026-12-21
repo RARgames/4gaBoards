@@ -23,6 +23,7 @@ export default class extends BaseModel {
     projectCreationAllEnabled: attr(),
     syncSsoDataOnAuth: attr(),
     syncSsoAdminOnAuth: attr(),
+    hideLocalLogin: attr(),
     allowedRegisterDomains: attr(),
     pushNotificationsAvailable: attr(),
     pushNotificationsPublicKey: attr(),

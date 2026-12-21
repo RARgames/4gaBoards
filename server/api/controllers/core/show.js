@@ -33,6 +33,7 @@ module.exports = {
         projectCreationAllEnabled: core.projectCreationAllEnabled,
         syncSsoDataOnAuth: core.syncSsoDataOnAuth,
         syncSsoAdminOnAuth: core.syncSsoAdminOnAuth,
+        hideLocalLogin: core.hideLocalLogin,
         allowedRegisterDomains,
         ssoUrls,
         ssoAvailable: sails.config.custom.ssoAvailable,

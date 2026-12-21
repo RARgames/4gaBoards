@@ -41,6 +41,11 @@ module.exports = {
       defaultsTo: false,
       columnName: 'sync_sso_admin_on_auth',
     },
+    hideLocalLogin: {
+      type: 'boolean',
+      defaultsTo: false,
+      columnName: 'hide_local_login',
+    },
     allowedRegisterDomains: {
       type: 'json',
       defaultsTo: [],

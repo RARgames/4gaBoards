@@ -34,6 +34,7 @@ export const selectCoreSettings = createSelector(orm, ({ Core }) => {
       projectCreationAllEnabled: false,
       syncSsoDataOnAuth: false,
       syncSsoAdminOnAuth: false,
+      hideLocalLogin: false,
       allowedRegisterDomains: '',
       ssoUrls,
       ssoAvailable,
