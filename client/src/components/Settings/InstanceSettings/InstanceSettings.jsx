@@ -23,11 +23,10 @@ const InstanceSettings = React.memo(
     registrationEnabled,
     localRegistrationEnabled,
     ssoRegistrationEnabled,
-    oidcOnlyRegistration,
-    oidcOnlyRegistrationEnforced,
     projectCreationAllEnabled,
     syncSsoDataOnAuth,
     syncSsoAdminOnAuth,
+    hideLocalLogin,
     demoMode,
     allowedRegisterDomains,
     createdAt,
@@ -64,12 +63,6 @@ const InstanceSettings = React.memo(
       });
     }, [localRegistrationEnabled, onCoreSettingsUpdate]);
 
-    const handleOidcOnlyRegistrationChange = useCallback(() => {
-      onCoreSettingsUpdate({
-        oidcOnlyRegistration: !oidcOnlyRegistration,
-      });
-    }, [oidcOnlyRegistration, onCoreSettingsUpdate]);
-
     const handleSsoRegistrationEnabledChange = useCallback(() => {
       onCoreSettingsUpdate({
         ssoRegistrationEnabled: !ssoRegistrationEnabled,
@@ -93,6 +86,12 @@ const InstanceSettings = React.memo(
         syncSsoAdminOnAuth: !syncSsoAdminOnAuth,
       });
     }, [onCoreSettingsUpdate, syncSsoAdminOnAuth]);
+
+    const handleHideLocalLoginChange = useCallback(() => {
+      onCoreSettingsUpdate({
+        hideLocalLogin: !hideLocalLogin,
+      });
+    }, [hideLocalLogin, onCoreSettingsUpdate]);
 
     const handleAllowedRegisterDomainsSubmit = useCallback(
       (e) => {
@@ -137,39 +136,26 @@ const InstanceSettings = React.memo(
         {
           id: 'enableLocalRegistration',
           instanceSettings: t('common.enableLocalRegistration'),
-          modifySettings: registrationEnabled && localRegistrationEnabled && !oidcOnlyRegistration,
+          modifySettings: registrationEnabled && localRegistrationEnabled,
           modifySettingsProps: {
             onChange: handleLocalRegistrationEnabledChange,
-            disabled: !registrationEnabled || oidcOnlyRegistration || demoMode,
+            disabled: !registrationEnabled || demoMode,
             title: t('common.toggleItem', { item: t('common.enableLocalRegistration', { postProcess: 'lowercase' }) }),
           },
-          currentValue: registrationEnabled && localRegistrationEnabled && !oidcOnlyRegistration ? t('common.enabled') : t('common.disabled'),
+          currentValue: registrationEnabled && localRegistrationEnabled ? t('common.enabled') : t('common.disabled'),
           description: t('common.descriptionLocalRegistration'),
         },
         {
           id: 'enableSsoRegistration',
           instanceSettings: t('common.enableSsoRegistration'),
-          modifySettings: registrationEnabled && (ssoRegistrationEnabled || oidcOnlyRegistration),
+          modifySettings: registrationEnabled && ssoRegistrationEnabled,
           modifySettingsProps: {
             onChange: handleSsoRegistrationEnabledChange,
-            disabled: !registrationEnabled || oidcOnlyRegistration || demoMode,
+            disabled: !registrationEnabled || demoMode,
             title: t('common.toggleItem', { item: t('common.enableSsoRegistration', { postProcess: 'lowercase' }) }),
           },
-          currentValue: registrationEnabled && (ssoRegistrationEnabled || oidcOnlyRegistration) ? t('common.enabled') : t('common.disabled'),
+          currentValue: registrationEnabled && ssoRegistrationEnabled ? t('common.enabled') : t('common.disabled'),
           description: t('common.descriptionSsoRegistration'),
-        },
-        {
-          id: 'oidcOnlyRegistration',
-          instanceSettings: t('common.enableOidcOnlyRegistration'),
-          modifySettings: oidcOnlyRegistration,
-          modifySettingsProps: {
-            onChange: handleOidcOnlyRegistrationChange,
-            // Forced on by OIDC_ONLY_REGISTRATION, so admins cannot switch it off here
-            disabled: !registrationEnabled || oidcOnlyRegistrationEnforced || demoMode,
-            title: t('common.toggleItem', { item: t('common.enableOidcOnlyRegistration', { postProcess: 'lowercase' }) }),
-          },
-          currentValue: oidcOnlyRegistration ? t('common.enabled') : t('common.disabled'),
-          description: oidcOnlyRegistrationEnforced ? `${t('common.descriptionOidcOnlyRegistration')} ${t('common.oidcOnlyRegistrationEnforced')}` : t('common.descriptionOidcOnlyRegistration'),
         },
         {
           id: 'enableProjectCreationAll',
@@ -200,6 +186,14 @@ const InstanceSettings = React.memo(
           description: t('common.descriptionSyncSsoAdminOnAuth'),
         },
         {
+          id: 'hideLocalLogin',
+          instanceSettings: t('common.hideLocalLogin'),
+          modifySettings: hideLocalLogin,
+          modifySettingsProps: { onChange: handleHideLocalLoginChange, disabled: demoMode, title: t('common.toggleItem', { item: t('common.hideLocalLogin', { postProcess: 'lowercase' }) }) },
+          currentValue: hideLocalLogin ? t('common.enabled') : t('common.disabled'),
+          description: t('common.descriptionHideLocalLogin'),
+        },
+        {
           id: 'allowedRegisterDomains',
           instanceSettings: t('common.allowedRegisterDomains'),
           modifySettings: allowedRegisterDomainsData.text,
@@ -222,17 +216,16 @@ const InstanceSettings = React.memo(
         demoMode,
         handleAllowedRegisterDomainsChange,
         handleAllowedRegisterDomainsSubmit,
+        handleHideLocalLoginChange,
         handleLocalRegistrationEnabledChange,
         handleProjectCreationAllEnabledChange,
         handleRegistrationEnabledChange,
-        handleOidcOnlyRegistrationChange,
         handleSsoRegistrationEnabledChange,
         handleSyncSsoAdminOnAuthChange,
         handleSyncSsoDataOnAuthChange,
+        hideLocalLogin,
         isErrorAllowedRegisterDomains,
         localRegistrationEnabled,
-        oidcOnlyRegistration,
-        oidcOnlyRegistrationEnforced,
         projectCreationAllEnabled,
         registrationEnabled,
         ssoRegistrationEnabled,
@@ -365,11 +358,10 @@ InstanceSettings.propTypes = {
   registrationEnabled: PropTypes.bool.isRequired,
   localRegistrationEnabled: PropTypes.bool.isRequired,
   ssoRegistrationEnabled: PropTypes.bool.isRequired,
-  oidcOnlyRegistration: PropTypes.bool.isRequired,
-  oidcOnlyRegistrationEnforced: PropTypes.bool.isRequired,
   projectCreationAllEnabled: PropTypes.bool.isRequired,
   syncSsoDataOnAuth: PropTypes.bool.isRequired,
   syncSsoAdminOnAuth: PropTypes.bool.isRequired,
+  hideLocalLogin: PropTypes.bool.isRequired,
   demoMode: PropTypes.bool.isRequired,
   allowedRegisterDomains: PropTypes.string.isRequired,
   createdAt: PropTypes.instanceOf(Date),

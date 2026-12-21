@@ -26,11 +26,6 @@ module.exports = {
       defaultsTo: true,
       columnName: 'sso_registration_enabled',
     },
-    oidcOnlyRegistration: {
-      type: 'boolean',
-      defaultsTo: false,
-      columnName: 'oidc_only_registration',
-    },
     projectCreationAllEnabled: {
       type: 'boolean',
       defaultsTo: true,
@@ -45,6 +40,11 @@ module.exports = {
       type: 'boolean',
       defaultsTo: false,
       columnName: 'sync_sso_admin_on_auth',
+    },
+    hideLocalLogin: {
+      type: 'boolean',
+      defaultsTo: false,
+      columnName: 'hide_local_login',
     },
     allowedRegisterDomains: {
       type: 'json',

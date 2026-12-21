@@ -90,7 +90,7 @@ const Login = React.memo(
     registrationEnabled,
     localRegistrationEnabled,
     ssoRegistrationEnabled,
-    oidcOnlyRegistration,
+    hideLocalLogin,
     onAuthenticate,
     onAuthenticateSso,
     onMessageDismiss,
@@ -114,10 +114,7 @@ const Login = React.memo(
     const passwordField = useRef(null);
 
     const mainTitle = '4ga Boards';
-
-    // With OIDC-only registration every account signs in through OIDC, so the password form is hidden.
-    // /login?local brings it back, so an account with a password can still get in.
-    const showLocalLogin = !oidcOnlyRegistration || !ssoAvailable[SsoTypes.OIDC] || new URLSearchParams(window.location.search).has('local');
+    const isLocalLoginShown = !hideLocalLogin || !Object.values(ssoAvailable).some(Boolean);
 
     useEffect(() => {
       document.title = `${t('common.login')} | ${mainTitle}`;
@@ -202,7 +199,7 @@ const Login = React.memo(
           <h1 className={s.formTitle}>{t('common.logInToBoards')}</h1>
           <div>
             {message && <Message variant={message.type === 'error' ? MessageVariant.Error : MessageVariant.Warning} content={t(message.content)} onDismiss={onMessageDismiss} className={s.message} />}
-            {showLocalLogin && (
+            {isLocalLoginShown && (
               <Form>
                 <div className={s.inputLabel}>{t('common.emailOrUsername')}</div>
                 <Input
@@ -240,7 +237,7 @@ const Login = React.memo(
             )}
             {Object.values(ssoAvailable).some(Boolean) && (
               <>
-                {showLocalLogin && (
+                {isLocalLoginShown && (
                   <div className={s.otherOptionsTextWrapper}>
                     <div className={s.otherOptionsLine} />
                     <div className={s.otherOptionsText}>{t('common.or')}</div>
@@ -280,7 +277,7 @@ const Login = React.memo(
                 </div>
               </>
             )}
-            {registrationEnabled && (oidcOnlyRegistration ? !!ssoAvailable[SsoTypes.OIDC] : localRegistrationEnabled || ssoRegistrationEnabled) && (
+            {registrationEnabled && (localRegistrationEnabled || ssoRegistrationEnabled) && (
               <>
                 <div className={s.alternateActionText}>{t('common.newToBoards')}</div>
                 <div className={s.alternateActionButtonContainer}>
@@ -304,7 +301,7 @@ Login.propTypes = {
   registrationEnabled: PropTypes.bool.isRequired,
   localRegistrationEnabled: PropTypes.bool.isRequired,
   ssoRegistrationEnabled: PropTypes.bool.isRequired,
-  oidcOnlyRegistration: PropTypes.bool.isRequired,
+  hideLocalLogin: PropTypes.bool.isRequired,
   onAuthenticate: PropTypes.func.isRequired,
   onAuthenticateSso: PropTypes.func.isRequired,
   onMessageDismiss: PropTypes.func.isRequired,

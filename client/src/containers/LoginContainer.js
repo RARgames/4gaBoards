@@ -11,7 +11,8 @@ const mapStateToProps = (state) => {
       authenticateForm: { data: defaultData, isSubmitting, error },
     },
   } = state;
-  const { ssoAvailable, oidcEnabledMethods, registrationEnabled, localRegistrationEnabled, ssoRegistrationEnabled, oidcOnlyRegistration } = selectors.selectCoreSettings(state);
+  const { ssoAvailable, oidcEnabledMethods, registrationEnabled, localRegistrationEnabled, ssoRegistrationEnabled, hideLocalLogin } = selectors.selectCoreSettings(state);
+  const search = selectors.selectSearch(state);
 
   return {
     defaultData,
@@ -21,7 +22,7 @@ const mapStateToProps = (state) => {
     registrationEnabled,
     localRegistrationEnabled,
     ssoRegistrationEnabled,
-    oidcOnlyRegistration: !!oidcOnlyRegistration,
+    hideLocalLogin: hideLocalLogin && !new URLSearchParams(search).has('local'),
     error,
   };
 };

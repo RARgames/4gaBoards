@@ -414,6 +414,8 @@ paths:
                   type: boolean
                 syncSsoAdminOnAuth:
                   type: boolean
+                hideLocalLogin:
+                  type: boolean
                 allowedRegisterDomains: {}
       responses:
         '200':

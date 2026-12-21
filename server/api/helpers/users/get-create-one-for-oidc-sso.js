@@ -108,8 +108,7 @@ module.exports = {
     if (!core.registrationEnabled) {
       throw 'registrationDisabled';
     }
-    // OIDC-only registration keeps OIDC open even with other SSO registration switched off
-    if (!core.ssoRegistrationEnabled && !sails.helpers.core.isOidcOnlyRegistration(core)) {
+    if (!core.ssoRegistrationEnabled) {
       throw 'ssoRegistrationDisabled';
     }
     if (core.allowedRegisterDomains.length > 0 && !core.allowedRegisterDomains.includes(email.split('@')[1])) {

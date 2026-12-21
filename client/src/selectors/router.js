@@ -13,6 +13,12 @@ export const selectPathname = ({
   },
 }) => pathname;
 
+export const selectSearch = ({
+  router: {
+    location: { search },
+  },
+}) => search;
+
 export const selectPathView = createReselectSelector(selectPathname, (pathname) => getPathView(pathname));
 
 export const selectPathsMatch = createReselectSelector(selectPathname, (pathname) => matchPaths(stripPathView(pathname), Object.values(Paths)));
@@ -82,6 +88,7 @@ export const selectPath = createReduxOrmSelector(
 
 export default {
   selectPathname,
+  selectSearch,
   selectPathView,
   selectPathsMatch,
   selectPathConstant,
