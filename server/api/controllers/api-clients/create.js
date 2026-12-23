@@ -21,7 +21,7 @@ module.exports = {
 
     const values = _.pick(inputs, ['name', 'permissions']);
 
-    if (values.permissions === null || (Array.isArray(values.permissions) && values.permissions.length === 0)) {
+    if (!Array.isArray(values.permissions) || values.permissions.length === 0) {
       throw Errors.INVALID_PERMISSIONS;
     }
 
