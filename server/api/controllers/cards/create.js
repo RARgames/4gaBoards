@@ -17,7 +17,7 @@ const timerValidator = (value) => {
     return false;
   }
 
-  if (!_.isFinite(value.total)) {
+  if (!_.isFinite(value.total) || value.total < 0) {
     return false;
   }
 
