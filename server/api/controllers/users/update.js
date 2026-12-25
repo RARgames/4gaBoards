@@ -18,6 +18,7 @@ module.exports = {
     name: {
       type: 'string',
       isNotEmptyString: true,
+      regex: /\S/,
     },
     avatarUrl: {
       type: 'json',

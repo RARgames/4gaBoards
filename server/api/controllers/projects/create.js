@@ -7,6 +7,7 @@ module.exports = {
   inputs: {
     name: {
       type: 'string',
+      regex: /\S/,
       required: true,
     },
   },

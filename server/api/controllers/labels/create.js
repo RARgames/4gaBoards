@@ -15,8 +15,8 @@ module.exports = {
     },
     name: {
       type: 'string',
-      isNotEmptyString: true,
-      allowNull: true,
+      regex: /\S/,
+      required: true,
     },
     color: {
       type: 'string',

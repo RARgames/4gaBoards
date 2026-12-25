@@ -16,6 +16,7 @@ module.exports = {
     },
     name: {
       type: 'string',
+      regex: /\S/,
       required: true,
     },
     isCollapsed: {

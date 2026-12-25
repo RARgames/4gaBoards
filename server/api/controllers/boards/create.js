@@ -10,6 +10,9 @@ const Errors = {
   USER_ALREADY_BOARD_MEMBER: { userAlreadyBoardMember: 'User already board member' },
 };
 
+// Imports send these fields as strings and ignore them, so only arrays are checked
+const namedItemsValidator = (value) => !Array.isArray(value) || value.every((item) => _.isString(item?.name) && /\S/.test(item.name));
+
 module.exports = {
   inputs: {
     projectId: {
@@ -23,6 +26,7 @@ module.exports = {
     },
     name: {
       type: 'string',
+      regex: /\S/,
       required: true,
     },
     isGithubConnected: {
@@ -42,9 +46,11 @@ module.exports = {
     },
     lists: {
       type: 'json',
+      custom: namedItemsValidator,
     },
     labels: {
       type: 'json',
+      custom: namedItemsValidator,
     },
     importNonExistingUsers: {
       type: 'boolean',

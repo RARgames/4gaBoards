@@ -44,6 +44,7 @@ module.exports = {
     name: {
       type: 'string',
       isNotEmptyString: true,
+      regex: /\S/,
     },
     background: {
       type: 'json',
