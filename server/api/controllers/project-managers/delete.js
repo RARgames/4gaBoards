@@ -1,5 +1,6 @@
 const Errors = {
   PROJECT_MANAGER_NOT_FOUND: { projectManagerNotFound: 'Project manager not found' },
+  LAST_PROJECT_MANAGER: { lastProjectManager: 'Cannot remove the last project manager' },
 };
 
 module.exports = {
@@ -13,6 +14,7 @@ module.exports = {
 
   exits: {
     projectManagerNotFound: { responseType: 'notFound' },
+    lastProjectManager: { responseType: 'conflict' },
   },
 
   async fn(inputs) {
@@ -30,7 +32,12 @@ module.exports = {
       throw Errors.PROJECT_MANAGER_NOT_FOUND; // Forbidden
     }
 
-    // TODO: check if the last one
+    const projectManagersCount = await ProjectManager.count({ projectId: projectManager.projectId });
+
+    if (projectManagersCount <= 1) {
+      throw Errors.LAST_PROJECT_MANAGER;
+    }
+
     projectManager = await sails.helpers.projectManagers.deleteOne.with({
       record: projectManager,
       currentUser,
