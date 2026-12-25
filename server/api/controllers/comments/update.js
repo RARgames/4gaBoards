@@ -13,6 +13,7 @@ module.exports = {
     text: {
       type: 'string',
       isNotEmptyString: true,
+      regex: /\S/,
     },
   },
 

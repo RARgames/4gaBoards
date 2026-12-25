@@ -20,6 +20,7 @@ module.exports = {
     name: {
       type: 'string',
       isNotEmptyString: true,
+      regex: /\S/,
     },
     isCompleted: {
       type: 'boolean',

@@ -351,6 +351,7 @@ paths:
                   type: string
                 name:
                   type: string
+                  pattern: \S
                 policy:
                   type: boolean
               required:
@@ -471,6 +472,7 @@ paths:
                   type: string
                 name:
                   type: string
+                  pattern: \S
                 username:
                   type:
                     - string
@@ -611,6 +613,7 @@ paths:
                   type: boolean
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 avatarUrl: {}
                 phone:
@@ -1152,6 +1155,7 @@ paths:
               properties:
                 name:
                   type: string
+                  pattern: \S
               required:
                 - name
       responses:
@@ -1223,6 +1227,7 @@ paths:
               properties:
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 background:
                   $ref: '#/components/schemas/BackgroundStyle'
@@ -1544,6 +1549,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                 isGithubConnected:
                   type: boolean
                 githubRepo:
@@ -1553,8 +1559,26 @@ paths:
                 requestId:
                   type: string
                   minLength: 1
-                lists: {}
-                labels: {}
+                lists:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        pattern: \S
+                    required:
+                      - name
+                labels:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        pattern: \S
+                    required:
+                      - name
                 importNonExistingUsers:
                   type: boolean
                 importProjectManagers:
@@ -1644,6 +1668,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 isGithubConnected:
                   type: boolean
@@ -2182,13 +2207,12 @@ paths:
               type: object
               properties:
                 name:
-                  type:
-                    - string
-                    - 'null'
-                  minLength: 1
+                  type: string
+                  pattern: \S
                 color:
                   type: string
               required:
+                - name
                 - color
       responses:
         '200':
@@ -2232,6 +2256,7 @@ paths:
                   type:
                     - string
                     - 'null'
+                  pattern: \S
                   minLength: 1
                 color:
                   type: string
@@ -2308,6 +2333,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                 isCollapsed:
                   type: boolean
                 isCompleted:
@@ -2359,6 +2385,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 isCollapsed:
                   type: boolean
@@ -2437,6 +2464,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                 description:
                   type:
                     - string
@@ -2536,6 +2564,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 description:
                   type:
@@ -3044,6 +3073,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                 isCompleted:
                   type: boolean
                 dueDate:
@@ -3092,6 +3122,7 @@ paths:
                   type: number
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
                 isCompleted:
                   type: boolean
@@ -3368,6 +3399,7 @@ paths:
               properties:
                 name:
                   type: string
+                  pattern: \S
                   minLength: 1
       responses:
         '200':
@@ -3829,6 +3861,7 @@ paths:
               properties:
                 text:
                   type: string
+                  pattern: \S
               required:
                 - text
       responses:
@@ -3918,6 +3951,7 @@ paths:
               properties:
                 text:
                   type: string
+                  pattern: \S
                   minLength: 1
       responses:
         '200':

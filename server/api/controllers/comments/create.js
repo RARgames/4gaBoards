@@ -12,6 +12,7 @@ module.exports = {
     },
     text: {
       type: 'string',
+      regex: /\S/,
       required: true,
     },
   },
