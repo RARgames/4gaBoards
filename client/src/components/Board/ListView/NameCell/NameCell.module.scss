@@ -1,5 +1,6 @@
 :global(#app) {
   .nameCell {
+    position: relative;
     display: -webkit-box;
     width: auto;
     -webkit-line-clamp: 3;
@@ -8,6 +9,17 @@
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.3em;
+  }
+
+  .editButton {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+
+  // Keep links in the name above the edit target.
+  .nameLink {
+    position: relative;
   }
 
   .field {

@@ -5,6 +5,19 @@
     width: calc(100% - 650px - 40px);
     display: flex;
     padding-top: 4px;
+
+    :focus-visible {
+      outline: 2px solid var(--text1);
+      outline-offset: -2px;
+    }
+  }
+
+  .sortButton {
+    display: inline-flex;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    white-space: inherit;
   }
 
   .wrapper {

@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import PropTypes from 'prop-types';
 
-import { Dropdown, DropdownVariant } from '../../../Utils';
+import { Button, Dropdown, DropdownVariant } from '../../../Utils';
 
-import * as gs from '../../../../global.module.scss';
 import * as s from './ListNameCell.module.scss';
 
 const ListNameCell = React.memo(({ cellClassName, projectId, boardId, listId, allProjectsToLists, canEdit, onMove }) => {
   const [t] = useTranslation();
   const dropdown = useRef(null);
+  const trigger = useRef(null);
 
   const selectedProject = useMemo(() => allProjectsToLists.find((project) => project.id === projectId) || null, [allProjectsToLists, projectId]);
   const selectedBoard = useMemo(() => (selectedProject && selectedProject.boards.find((board) => board.id === boardId)) || null, [selectedProject, boardId]);
@@ -38,13 +38,18 @@ const ListNameCell = React.memo(({ cellClassName, projectId, boardId, listId, al
         isSearchable
         onChange={(list) => onMove(list.id)}
         selectFirstOnSearch
+        aria-label={t('common.list')}
+        onKeyDownCapture={(e) => {
+          if (['Escape', 'Enter', 'Tab'].includes(e.key)) {
+            requestAnimationFrame(() => {
+              if (document.activeElement === document.body) trigger.current?.focus();
+            });
+          }
+        }}
       >
-        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-        <div className={clsx(canEdit && gs.cursorPointer)} onClick={handleDropdownClick} data-prevent-card-switch>
-          <div className={clsx(s.headerListField)} title={selectedListName}>
-            {selectedListName}
-          </div>
-        </div>
+        <Button ref={trigger} className={s.headerListField} onClick={handleDropdownClick} title={selectedListName} data-prevent-card-switch disabled={!canEdit}>
+          {selectedListName}
+        </Button>
       </Dropdown>
     </div>
   );
