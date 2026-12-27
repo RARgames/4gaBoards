@@ -4,6 +4,11 @@
   }
 
   .headerListField {
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+
     display: -webkit-box;
     width: 100%;
     -webkit-line-clamp: 3;
@@ -12,5 +17,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.3em;
+
+    &:disabled {
+      cursor: inherit;
+    }
   }
 }

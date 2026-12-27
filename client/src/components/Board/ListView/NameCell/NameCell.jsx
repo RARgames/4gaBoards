@@ -4,10 +4,9 @@ import clsx from 'clsx';
 import PropTypes from 'prop-types';
 
 import { focusToEnd } from '../../../../hooks';
-import { MentionTextArea, LinkifiedTextRenderer } from '../../../Utils';
+import { Button, MentionTextArea, LinkifiedTextRenderer } from '../../../Utils';
 import { useMentionTriggers, useMentionValue, getCleanName, hasMentions, applyMentionExtras } from '../../../Utils/Mention';
 
-import * as gs from '../../../../global.module.scss';
 import * as s from './NameCell.module.scss';
 
 const NameCell = React.forwardRef(({ id, cellClassName, defaultValue, canEdit, boardMemberships, boardLabels, currentUserIds, currentLabelIds, onUpdate, onUserAdd, onLabelAdd, onSetNameCellFns }, ref) => {
@@ -15,6 +14,8 @@ const NameCell = React.forwardRef(({ id, cellClassName, defaultValue, canEdit, b
   const [isOpen, setIsOpen] = useState(false);
   const [value, submitData, handleChange, resetValue] = useMentionValue(defaultValue);
   const field = useRef(null);
+  const editButton = useRef(null);
+  const returnFocus = useRef(false);
   const mentionTriggers = useMentionTriggers({ memberships: boardMemberships, labels: boardLabels, excludeUserIds: currentUserIds, excludeLabelIds: currentLabelIds });
 
   const open = useCallback(() => {
@@ -68,9 +69,11 @@ const NameCell = React.forwardRef(({ id, cellClassName, defaultValue, canEdit, b
       switch (e.key) {
         case 'Enter':
           e.preventDefault(); // Prevent adding new line in TextArea
+          returnFocus.current = true;
           submit();
           break;
         case 'Escape':
+          returnFocus.current = true;
           close();
           break;
         default:
@@ -86,14 +89,17 @@ const NameCell = React.forwardRef(({ id, cellClassName, defaultValue, canEdit, b
   useEffect(() => {
     if (isOpen) {
       field.current?.focus();
+    } else if (returnFocus.current) {
+      returnFocus.current = false;
+      editButton.current?.focus();
     }
   }, [isOpen]);
 
   if (!isOpen) {
     return (
-      // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
-      <div className={clsx(cellClassName, s.nameCell, canEdit && gs.cursorPointer)} onClick={open} title={defaultValue} data-prevent-card-switch>
-        <LinkifiedTextRenderer text={defaultValue} />
+      <div className={clsx(cellClassName, s.nameCell)} title={defaultValue} data-prevent-card-switch>
+        {canEdit && <Button ref={editButton} className={s.editButton} onClick={open} aria-label={`${t('common.edit')} ${defaultValue}`} />}
+        <LinkifiedTextRenderer text={defaultValue} linkClassName={s.nameLink} />
       </div>
     );
   }

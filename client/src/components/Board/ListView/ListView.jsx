@@ -168,6 +168,7 @@ const ListView = React.memo(
       if (!card?.isPersisted) return undefined;
 
       const handleKeyDown = (e) => {
+        if (e.target.closest?.('button, a')) return; // Space belongs to the focused control, even when the pointer is over another card.
         const row = rowRefs.current[card.id];
         if (!row?.matches(':hover')) return; // extra check if mouse is over
         if (!consumeSpaceKey(e, row)) return;
@@ -439,6 +440,7 @@ const ListView = React.memo(
     const table = useTable({
       features,
       data: filteredCards,
+      getRowId: (card) => card.id,
       columns,
       autoResetPageIndex: false,
       enableMultiSort: true,
@@ -499,21 +501,32 @@ const ListView = React.memo(
                 {table.getHeaderGroups().map((headerGroup) => (
                   <Table.HeaderRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
+                      const canSort = header.column.getCanSort();
                       const sortedState = header.column.getIsSorted();
+                      const sortDirection = sortedState === 'asc' ? 'ascending' : 'descending';
                       const sortIndex = sorting.length > 1 ? sorting.findIndex((so) => so.id === header.column.id) + 1 : null;
+
+                      const heading = flexRender(header.column.columnDef.header, header.getContext());
 
                       return (
                         <Table.HeaderCell
                           key={header.id}
                           style={{ width: `${header.getSize()}px` }}
                           colSpan={header.colSpan}
-                          onClick={(e) => handleSortingChange(e, header.column.getCanSort(), { id: header.column.id, desc: sortedState === 'asc' })}
-                          className={clsx(header.column.getCanSort() && gs.cursorPointer)}
+                          onClick={(e) => handleSortingChange(e, canSort, { id: header.column.id, desc: sortedState === 'asc' })}
+                          className={clsx(canSort && gs.cursorPointer)}
                           title={header.column.columnDef.meta?.headerTitle}
                           aria-label={header.column.columnDef.meta?.headerAriaLabel}
+                          aria-sort={sortedState && (!sortIndex || sortIndex === 1) ? sortDirection : undefined}
                           isCentered
                         >
-                          {flexRender(header.column.columnDef.header, header.getContext())}
+                          {canSort ? (
+                            <Button className={s.sortButton} aria-label={header.column.columnDef.meta?.headerTitle}>
+                              {heading}
+                            </Button>
+                          ) : (
+                            heading
+                          )}
                           <Table.SortingIndicator sortedState={sortedState} sortIndex={sortIndex} />
                           {header.column.getCanResize() && <Table.Resizer data-prevent-sorting onMouseDown={(e) => handleResizerMouseDown(e, header)} title={t('common.resizeColumn')} />}
                         </Table.HeaderCell>
@@ -529,6 +542,10 @@ const ListView = React.memo(
                     ref={(el) => (rowRefs.current[row.original.id] = el)}
                     key={row.id}
                     selected={row.original.id === currentCardId}
+                    tabIndex={row.original.isPersisted ? 0 : undefined}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && e.key === 'Enter') e.currentTarget.click();
+                    }}
                     onClick={(e) => {
                       if (!row.original.isPersisted) return;
                       handleClick(e, row.original.id);
